@@ -37,3 +37,8 @@ Briefing lido e registrado; plano de etapas em rascunho. **Dados (`shift-copilot
 | `05-hipoteses-riscos/` | suposições vs. validado, riscos |
 | `06-entregaveis/` | rascunhos e versões finais |
 | `inbox/` | anotações soltas |
+
+## Contexto já acumulado
+- Leitura do produto, vendas, CSM e segmentos: `01-empresa-mercado/contexto-produto-vendas-segmentos.md`
+- Plano priorizado: `plano-de-acao.md` · Plano por etapas: `plano-de-etapas.md`
+- Próximo passo: receber `shift-copilot-case-data.xlsx` em `03-dados/` e iniciar a EDA (P1 do plano).
