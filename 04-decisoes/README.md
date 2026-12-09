@@ -1,6 +1,6 @@
 # Log de decisões
 
-Um arquivo por decisão: `AAAA-MM-DD-titulo.md`.
+Decisões são **suas**. Registre aqui quando decidir: um arquivo por decisão, `AAAA-MM-DD-titulo.md`.
 
 Modelo:
 ```
