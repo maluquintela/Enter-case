@@ -19,8 +19,11 @@ Case de **Product Manager** do processo seletivo da **Enter**, sobre a **Shift**
 ## Regra de ouro de colaboração
 **O usuário decide.** A IA planeja, levanta dados, organiza contexto e dá sparring, mas não escolhe o problema, a aposta, nem o que despriorizar. Decisões ficam marcadas como 🔶 e são registradas em `04-decisoes/` só quando o usuário decide.
 
-## Status atual
-Briefing lido e registrado; plano de etapas em rascunho. **Dados (`shift-copilot-case-data.xlsx`) ainda não recebidos no repo.** Nenhuma decisão tomada.
+## Status atual (2026-12-13)
+- Briefing, plano, EDA (`03-dados/eda-inicial.md`) e dados (`03-dados/shift-copilot-case-data.xlsx`) no repo. Página-guia dos 8 passos de Product Sense: `06-entregaveis/estrutura-do-case.html`.
+- **Decidido pelo usuário:** foco em retenção de seats, segmento SMB (MM como spillover), hipótese-núcleo de hábito nas 2–3 primeiras semanas. Ver `04-decisoes/2026-12-13-foco-smb-e-hipotese-habito.md`.
+- **Em andamento:** passo 5 (brainstorm feito) → passo 6 (escolher 1 solução, decisão do usuário). Ver `05-hipoteses-riscos/hipoteses-e-solucoes.md` (funil SMB, alavancas FV/hábito/sponsor, 24 ideias, análises pendentes).
+- Próximas análises sugeridas: o que separa seats SMB com FV que ficam dos que saem; sponsor × FV × semana 1.
 
 ## Perguntas em aberto
 - Data em que o briefing foi recebido (calendário dos 7 dias).
@@ -41,4 +44,4 @@ Briefing lido e registrado; plano de etapas em rascunho. **Dados (`shift-copilot
 ## Contexto já acumulado
 - Leitura do produto, vendas, CSM e segmentos: `01-empresa-mercado/contexto-produto-vendas-segmentos.md`
 - Plano priorizado: `plano-de-acao.md` · Plano por etapas: `plano-de-etapas.md`
-- Próximo passo: receber `shift-copilot-case-data.xlsx` em `03-dados/` e iniciar a EDA (P1 do plano).
+- Hipóteses e brainstorm: `05-hipoteses-riscos/hipoteses-e-solucoes.md`
