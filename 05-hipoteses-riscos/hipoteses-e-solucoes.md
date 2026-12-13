@@ -36,7 +36,7 @@ Organizado pelo ciclo do hábito: gatilho → ação fácil → recompensa → i
 
 Pontuação provisória do assistente (●/◐/○ nos critérios: ataca o retorno, sinal em 2–3 semanas, funciona sem CSM, cabe no protótipo, serve também a MM, evidência): maiores combinações 1, 7, 16, 17, 3. Sugestão de fluxo único para protótipo: bom primeiro uso → produto propõe repetir → agendar o recap no onboarding (16) → recap chega mostrando o que o agente fez (1+11). Ressalva: a evidência do recap vem de uma conta Enterprise com CSM (INT-02); a transferência para SMB é suposição.
 
-## 3. Pendências e análises a rodar (nenhuma foi executada ainda)
+## 3. Pendências e análises (itens 1 e 3 executados em 2026-12-13: ver `analise-cadencia-e-fv.md`)
 1. Entre seats SMB COM FV, o que separa os que ficaram (32%) dos que saíram (68%)? (uso nas semanas 1–3 → valida o proxy de hábito). Primeiro confirmar quais colunas permitem medir uso por semana.
 2. Sponsor × FV × uso na semana 1: se seats com sponsor já diferem na semana 1, é seleção; se divergem só depois da semana 2, o sponsor pode agir ao longo do tempo.
 3. Definir métrica de hábito candidata (ex.: ação em 2 semanas distintas nas primeiras 3 semanas) e confirmar se é calculável.
