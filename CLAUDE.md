@@ -45,3 +45,5 @@ Case de **Product Manager** do processo seletivo da **Enter**, sobre a **Shift**
 - Leitura do produto, vendas, CSM e segmentos: `01-empresa-mercado/contexto-produto-vendas-segmentos.md`
 - Plano priorizado: `plano-de-acao.md` · Plano por etapas: `plano-de-etapas.md`
 - Hipóteses e brainstorm: `05-hipoteses-riscos/hipoteses-e-solucoes.md`
+
+- Referências de hábito/retenção: `01-empresa-mercado/referencias-retencao-habito.md` · Skill do projeto: `.claude/skills/habit-retention-playbook/SKILL.md`
