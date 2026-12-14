@@ -1,3 +1,5 @@
+> SUBSTITUÍDO pelo `documento-v1.md`. Atenção: as frases sobre o efeito pequeno da qualidade foram corrigidas na v1 (ver `05-hipoteses-riscos/correcao-efeito-qualidade-mm.md`).
+
 # Shift Copilot: onde a retenção é ganha ou perdida, e a única aposta
 
 > RASCUNHO v0, em português para trabalho (a entrega final precisa estar em inglês; versão inicial em inglês: `documento-v0-en.md`). Números: `shift-copilot-case-data.xlsx` (extração de 2026-05-31), recalculados; scripts em `03-dados/analises/`.

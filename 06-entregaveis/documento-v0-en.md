@@ -1,3 +1,5 @@
+> SUBSTITUÍDO pelo `documento-v1.md`. Atenção: as frases sobre o efeito pequeno da qualidade foram corrigidas na v1 (ver `05-hipoteses-riscos/correcao-efeito-qualidade-mm.md`).
+
 # Shift Copilot: where retention is won or lost, and the one bet
 
 > DRAFT v0. Items marked 🔶 are the author's decisions and are currently proposals. Numbers: `shift-copilot-case-data.xlsx` (extract 2026-05-31), recomputed; scripts in `03-dados/analises/`.
