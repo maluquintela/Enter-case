@@ -18,7 +18,10 @@ Custo baixo e atuam exatamente no primeiro resultado. Protegem o que a aposta cr
 - 9 (confiança calibrada / "não tenho certeza"): grande, exige calibração; motivo de qualidade seguir em NOT to pursue.
 - 4 (chips de fonte), 10 (disjuntor), 12 (medição por resultado): ainda em aberto.
 
+## Decidido depois
+- **Sem chips de fonte (4):** o protótipo usa só o escopo declarado (3); sem dependência de capacidade nova.
+- **Contrapeso de qualidade (recomendação da IA, a confirmar pelo usuário):** manter "% de seats MM que reportaram resposta errada", hoje 40%, retirada em 45%, como contrapeso oficial. A taxa por resultado marcado como errado (gerada pelo botão 8) entra como instrumentação, sem valor de hoje, e vira gatilho mais sensível após 2 semanas de dados.
+
 ## Pendente
-- Chips de fonte como capacidade nova no protótipo, ou só escopo declarado (3)?
-- Contrapeso: manter "% de seats que reportam erro" (40%), trocar por "% de resultados marcados como errados", ou os dois?
+- Confirmar o contrapeso acima.
 - Pergunta para o live: o Copilot já mostra fontes?
