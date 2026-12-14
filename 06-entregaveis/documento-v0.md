@@ -21,11 +21,33 @@ Entre os seats que nunca chegaram ao ritmo, o primeiro valor até o dia 7 (FV@D7
 
 **Sintoma e causa.** FV baixo (50% dos seats MM), logos em risco (16 de 30) e reclamações de qualidade (40% dos seats) são sintomas. A causa mais próxima é que o seat nunca forma um padrão recorrente de uso. Ressalva: os dados não têm série semanal por seat, e a média de ações por semana é em parte consequência de ficar (quem fica acumula ações). Trato o ritmo como uma associação forte e coloco a parcela causal no modelo como premissa explícita.
 
-**Tamanho dos grupos.** 216 seats de Mid-Market perdidos. O Mid-Market tem R$ 65,0 mil de MRR atual (33% da empresa); 54% dele (R$ 35,1 mil) está em 16 logos em risco, 9 dos quais renovam em até 180 dias (R$ 24,5 mil).
-
 ## 2. Onde vou focar (Where you will focus)
 
-**Por que este problema.** Foco nos seats de Mid-Market nas três primeiras semanas. (a) Volume que ainda vai chegar: cerca de 21,5 seats novos de MM por mês, estável, contra 4 a 9 em SMB, que caiu de 35 em março de 2025 para 4 em maio de 2026. (b) Dinheiro ainda a proteger: R$ 65,0 mil de MRR contra R$ 30,2 mil em SMB. (c) Dá para medir: cerca de 64 seats em 90 dias. (d) O mesmo mecanismo de saída precoce de SMB: 69% das perdas em até três semanas e 86% dos seats perdidos nunca passaram de seis ações por semana. (e) A maior sensibilidade ao FV (47% ativos com FV contra 30% sem). SMB é mais grave por seat (25% de survival contra 38%), mas os logos novos de SMB caíram de 44 para 23 e para 5 por semestre, e não sei se isso é escolha comercial ou resultado da retenção ruim (🔶 pergunta para o live).
+**Por que este problema, e por que Mid-Market.** Esta foi a decisão mais difícil do caso: o SMB é o segmento mais doente por seat. Comparei os três segmentos com os mesmos critérios, e o Mid-Market é onde a perda futura é maior, mais mensurável e mais recuperável.
+
+| | Mid-Market | SMB | Enterprise |
+|---|---|---|---|
+| Seats onboarded / perdidos | 350 / 216 | 296 / 223 | 353 / 94 |
+| Retenção na semana 8 | 38,4% | 27,2% | 77,9% |
+| Perdas nas 4 primeiras semanas | 69% | 83% | 31% |
+| Seats novos por mês (últimos 6 meses) | 21,5, estável | 9,2, caindo (4 em maio) | 33,2 (65 em maio) |
+| Logos novos por semestre | 10 → 11 → 9 | 44 → 23 → 5 | 2 → 6 → 6 |
+| Seats novos esperados em 90 dias | 64 | 28 | 100 |
+| MRR atual (parcela da empresa) | R$ 65,0 mil (33%) | R$ 30,2 mil (15%) | R$ 103,9 mil (52%) |
+| MRR atual em logos em risco | R$ 35,1 mil (54%) | R$ 21,6 mil (71%) | zero |
+| Vazamento de MRR contra o contratado | 20% | 43% | 7,5% |
+| Logos com CSM | 40% | 10% | 64% |
+| Ativos com FV contra sem FV | 47% contra 30% (+17,2 pts) | 32% contra 17% (+15,5) | 78% contra 65% (+12,8) |
+| Seats onboarded por logo | 11,7 | 4,1 | 25 |
+| **Perda esperada por coorte de 90 dias, sem a aposta** | **39 seats (R$ 85 mil por ano)** | 20 seats (R$ 34 mil) | 22 seats (R$ 64 mil) |
+
+*A última linha é entrada × (1 − retenção na semana 8), a preço de lista por seat (R$ 180, R$ 140 e R$ 240 por mês, por 12 meses).*
+
+**O que favorece o SMB, e por que não basta.** Pior survival (25% contra 38%), saída mais cedo (mediana de 1 semana ativa contra 2), perda precoce sem CSM de 63% contra 48%, vazamento de MRR de 43% (R$ 23,1 mil perdidos contra R$ 16,6 mil em MM) e 17 dos 18 logos cancelados. Mas a aposta age sobre os seats que ainda vão entrar, e o SMB entra pouco e cada vez menos (28 em 90 dias pela média de seis meses, 13 a 17 olhando só os dois ou três últimos meses). Em duas a três semanas a leitura seria de uns 5 seats, contra uns 15 em MM. A queda de logos novos tem causa desconhecida (🔶 pergunta para o live: decisão comercial ou resultado da retenção ruim?). E o dinheiro que ainda dá para proteger é o de MM: R$ 65,0 mil contra R$ 30,2 mil, com 9 logos de MM em risco renovando em até 180 dias (R$ 24,5 mil). O mecanismo de saída precoce é o mesmo nos dois (86% dos seats perdidos nunca passaram de seis ações por semana), então o que for aprendido em MM é reaproveitável em SMB (hipótese: as contas de SMB têm 4 seats, não 11,7).
+
+**Por que não Enterprise.** É onde está o dinheiro (52% do MRR), mas hoje a retenção não é o problema dele: 73% de survival, 78% de retenção na semana 8, nenhum logo em risco, CSM em 64% dos logos e sponsor em 86% dos seats. Só 8% dos seats saem nas quatro primeiras semanas, e o FV pesa pouco (simulado a 70%, soma 0,6 ponto). Com a mesma aposta, o ganho em seats seria parecido com o de MM (cerca de 2,0 contra 2,3 por coorte, por causa da entrada de 100 seats), mas sobre uma base em que a causalidade é a menos plausível: seats sem ritmo ainda ficam 58% em Enterprise (18% em MM), o que indica que outros fatores seguram esses seats. A pergunta de Enterprise é expansão (o Feature Y é pedido por 9 contas saudáveis). Um sinal a monitorar: as coortes de 2026T1 estão mais fracas nas semanas 8 e 12 (63% e 61% contra uns 85% e 82%; amostras pequenas, 81 e 56 seats).
+
+**Onde o impacto cai.** Sem a aposta, o Mid-Market deve perder cerca de 39 dos 64 seats que entram a cada 90 dias (R$ 85 mil por ano a preço de lista), o maior volume futuro de perda entre os três segmentos. Os seats em risco já estão identificados (97 seats com FV e sem ritmo, dos quais 85% saem).
 
 **A aposta.** *Uma primeira rotina que nasce na primeira sessão, volta com o consentimento do usuário e se espalha pela conta.* Para seats de Mid-Market recém-onboarded, nas três primeiras semanas, a mudança de comportamento é passar do uso pontual para uma rotina semanal (mais de 10 ações por semana até o fim da semana 3). Sete partes, uma regra: o Copilot só age quando o usuário diz sim.
 1. Primeira tarefa guiada por função, em vez da tela em branco.
@@ -53,7 +75,7 @@ Entre os seats que nunca chegaram ao ritmo, o primeiro valor até o dia 7 (FV@D7
 | Base | +10 pts | 50% | +3,6 pts | +2,3 | R$ 4,2 mil | +1,2 pts |
 | Otimista | +15 pts | 100% | +10,9 pts | +7,0 | R$ 12,7 mil | +3,6 pts |
 
-O tamanho absoluto é modesto porque o Mid-Market recebe uns 64 seats por trimestre; o efeito se repete a cada coorte. Todas as entradas são editáveis no modelo: entrada de seats, ritmo-base, aumento, parcela causal, persistência e preço. 🔶 O aumento e a parcela causal são propostas.
+Leitura: o caso base recupera 6% da perda esperada de MM por coorte (o conservador, 3%; o otimista, 18%). Todas as entradas são editáveis no modelo: entrada de seats, ritmo-base, aumento, parcela causal, persistência e preço. 🔶 O aumento e a parcela causal são propostas.
 
 **Indicador antecedente.** Parcela de seats novos de MM que chegam ao ritmo (mais de 10 ações por semana) até o fim da semana 3. Hoje: 29% (proxy a partir da média de ações por semana de seats observados por pelo menos três semanas, n=333; é preciso instrumentar a série semanal). 🔶 Meta: 39%. Secundário: taxa de aceite dos convites (sem linha de base, é novo). Com cerca de 15 seats a cada três semanas, a leitura é de direção, não estatística.
 
@@ -70,7 +92,7 @@ O tamanho absoluto é modesto porque o Mid-Market recebe uns 64 seats por trimes
 
 🔶 Propostas.
 
-**SMB como segmento principal.** É o pior por seat (25% de survival; 17 dos 18 logos cancelados). Deixo de lado porque a entrada está em colapso (35 seats por mês em março de 2025, 4 em maio de 2026), então um sinal de 2 a 3 semanas é ilegível (uns 5 seats), e a causa da queda é desconhecida. O mecanismo da rotina se transfere para SMB se as primeiras coortes funcionarem; eu voltaria a isso quando o live esclarecer se SMB está sendo despriorizado de propósito.
+**SMB como segmento principal.** É o pior por seat, e escolher o Mid-Market foi a decisão mais difícil do caso (evidências na seção 2). Deixo de lado porque a entrada está em colapso (35 seats por mês em março de 2025, 4 em maio de 2026), um sinal de 2 a 3 semanas é ilegível e a causa da queda é desconhecida. O mecanismo da rotina se transfere para SMB se as primeiras coortes funcionarem (hipótese, com contas de 4 seats); eu voltaria a isso quando o live esclarecer se SMB está sendo despriorizado de propósito.
 
 **Qualidade das respostas e citações de fonte.** Importa: 40% dos seats de Mid-Market reportaram resposta errada e 11 contas pedem citações. Deixo de lado como alavanca porque o efeito sobre o ritmo é pequeno (26% dos seats que reportam problema chegam ao ritmo contra 32%; 43% contra 49% ativos com o mesmo FV), a perda é mais tardia (29% das perdas deles caem nas semanas 4 a 8 contra 17%) e a correção (recuperação e calibração) é grande demais para a primeira versão. Fica como métrica de contrapeso com limite de recuo; ultrapassar o limite a reabre.
 
