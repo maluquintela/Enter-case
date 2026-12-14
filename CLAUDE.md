@@ -47,3 +47,4 @@ Case de **Product Manager** do processo seletivo da **Enter**, sobre a **Shift**
 - Hipóteses e brainstorm: `05-hipoteses-riscos/hipoteses-e-solucoes.md`
 
 - Referências de hábito/retenção: `01-empresa-mercado/referencias-retencao-habito.md` · Skill do projeto: `.claude/skills/habit-retention-playbook/SKILL.md`
+- Documento em rascunho: `06-entregaveis/documento-v0.md` (trabalho em português por decisão do usuário; a entrega final deve estar em inglês; versão inicial em inglês: `documento-v0-en.md`).

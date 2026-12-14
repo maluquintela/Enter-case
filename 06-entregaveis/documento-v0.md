@@ -1,77 +1,77 @@
-# Shift Copilot: where retention is won or lost, and the one bet
+# Shift Copilot: onde a retenção é ganha ou perdida, e a única aposta
 
-> DRAFT v0. Items marked 🔶 are the author's decisions and are currently proposals. Numbers: `shift-copilot-case-data.xlsx` (extract 2026-05-31), recomputed; scripts in `03-dados/analises/`.
+> RASCUNHO v0, em português para trabalho (a entrega final precisa estar em inglês; versão inicial em inglês: `documento-v0-en.md`). Itens com 🔶 são decisões do autor e hoje são propostas. Números: `shift-copilot-case-data.xlsx` (extração de 2026-05-31), recalculados; scripts em `03-dados/analises/`.
 
-## 1. Diagnosis
+## 1. Diagnóstico (Diagnosis)
 
-**One-line reading.** Retention is a Mid-Market and SMB problem decided in the first three weeks of a seat's life, and what separates seats that stay from seats that leave is a recurring usage rhythm, not first value alone.
+**Leitura em uma linha.** A retenção é um problema de Mid-Market e SMB, decidido nas três primeiras semanas de vida do seat, e o que separa os seats que ficam dos que saem é um ritmo recorrente de uso, não apenas o primeiro valor.
 
-**Where the leak is.** Of 999 onboarded seats, 466 are active and 533 are lost. 82% of the losses are Mid-Market (216) and SMB (223). Enterprise loses 94 seats and keeps 73%: its question is expansion, not retention. In Mid-Market, 43% of lost seats leave in their first week, 69% within three weeks and 91% within eight; after week 8 the curve flattens (38% retained at week 8, about 30% at week 24).
+**Onde está o vazamento.** Dos 999 seats onboarded, 466 estão ativos e 533 foram perdidos. 82% das perdas são de Mid-Market (216) e SMB (223). O Enterprise perde 94 seats e mantém 73%: a pergunta dele é expansão, não retenção. Em Mid-Market, 43% dos seats perdidos saem na primeira semana, 69% em até três semanas e 91% em até oito; depois da semana 8 a curva se achata (38% retidos na semana 8 e cerca de 30% na semana 24).
 
-**What moves the numbers: usage rhythm.** Mid-Market seats observed for at least eight weeks (n=310):
+**O que move os números: o ritmo de uso.** Seats de Mid-Market observados por pelo menos oito semanas (n=310):
 
-| Seats that… | Seats | Still active at week 8 |
+| Seats que… | Seats | Ainda ativos na semana 8 |
 |---|---|---|
-| reached rhythm (more than 10 actions per week) | 87 | 91% |
-| did not | 223 | 18% |
+| chegaram ao ritmo (mais de 10 ações por semana) | 87 | 91% |
+| não chegaram | 223 | 18% |
 
-Among seats that never reached rhythm, first value by day 7 (FV@D7) makes no difference: 15% with it and 19% without it are still active. FV is a gateway, not a cause: 45% of seats with FV reach rhythm, against 14% without. Of the 216 lost Mid-Market seats, 203 never reached rhythm (121 without FV, 82 with it).
+Entre os seats que nunca chegaram ao ritmo, o primeiro valor até o dia 7 (FV@D7) não faz diferença: 15% com FV e 19% sem FV continuam ativos. O FV é uma porta de entrada, não uma causa: 45% dos seats com FV chegam ao ritmo, contra 14% sem FV. Dos 216 seats MM perdidos, 203 nunca chegaram ao ritmo (121 sem FV e 82 com FV).
 
-**What does not move them.** CSM coverage (37% of covered seats active vs 39% of uncovered). Breadth of features used, once rhythm is controlled. Persona (rhythm ranges 17% to 36%, on groups of 42 to 56 seats). Quality complaints matter modestly (43% vs 49% active at equal FV status). The most requested features (Salesforce write-back, bulk export) come from healthy accounts or are convenience asks.
+**O que não move os números.** Cobertura de CSM (37% dos seats cobertos ativos contra 39% dos não cobertos). Amplitude de features usadas, depois de controlar o ritmo. Persona (o ritmo varia de 17% a 36%, em grupos de 42 a 56 seats). Reclamações de qualidade pesam pouco (43% contra 49% ativos, com o mesmo status de FV). As funcionalidades mais pedidas (write-back no Salesforce, exportação em massa) vêm de contas saudáveis ou são pedidos de conveniência.
 
-**Symptom vs cause.** Low FV (50% of MM seats), at-risk logos (16 of 30) and quality complaints (40% of seats) are symptoms. The proximate cause is that seats never form a recurring pattern of use. Caveat: the data has no weekly series per seat, and average weekly actions is partly an outcome (seats that stay accumulate actions). I treat rhythm as a strong association and build the causal share into the model as an explicit assumption.
+**Sintoma e causa.** FV baixo (50% dos seats MM), logos em risco (16 de 30) e reclamações de qualidade (40% dos seats) são sintomas. A causa mais próxima é que o seat nunca forma um padrão recorrente de uso. Ressalva: os dados não têm série semanal por seat, e a média de ações por semana é em parte consequência de ficar (quem fica acumula ações). Trato o ritmo como uma associação forte e coloco a parcela causal no modelo como premissa explícita.
 
-**Size of the pools.** 216 Mid-Market seats lost. Mid-Market holds R$65.0k of current MRR (33% of the company); 54% of it (R$35.1k) sits in 16 at-risk logos, 9 of which renew within 180 days (R$24.5k).
+**Tamanho dos grupos.** 216 seats de Mid-Market perdidos. O Mid-Market tem R$ 65,0 mil de MRR atual (33% da empresa); 54% dele (R$ 35,1 mil) está em 16 logos em risco, 9 dos quais renovam em até 180 dias (R$ 24,5 mil).
 
-## 2. Where I will focus
+## 2. Onde vou focar (Where you will focus)
 
-**Why this problem.** I focus on Mid-Market seats in their first three weeks. (a) Volume that is still arriving: about 21.5 new Mid-Market seats a month, steady, against 4 to 9 for SMB, which fell from 35 in March 2025 to 4 in May 2026. (b) Money still to protect: R$65.0k of MRR vs R$30.2k in SMB. (c) Readable: about 64 seats in 90 days. (d) The same early-exit mechanism as SMB: 69% of losses within three weeks, 86% of lost seats never above six actions a week. (e) The largest FV sensitivity (active 47% with FV vs 30% without). SMB is more severe per seat (25% survival vs 38%), but new SMB logos fell from 44 to 23 to 5 per half-year, and I cannot tell whether that is a commercial choice or a result of poor retention (🔶 a question for the live session).
+**Por que este problema.** Foco nos seats de Mid-Market nas três primeiras semanas. (a) Volume que ainda vai chegar: cerca de 21,5 seats novos de MM por mês, estável, contra 4 a 9 em SMB, que caiu de 35 em março de 2025 para 4 em maio de 2026. (b) Dinheiro ainda a proteger: R$ 65,0 mil de MRR contra R$ 30,2 mil em SMB. (c) Dá para medir: cerca de 64 seats em 90 dias. (d) O mesmo mecanismo de saída precoce de SMB: 69% das perdas em até três semanas e 86% dos seats perdidos nunca passaram de seis ações por semana. (e) A maior sensibilidade ao FV (47% ativos com FV contra 30% sem). SMB é mais grave por seat (25% de survival contra 38%), mas os logos novos de SMB caíram de 44 para 23 e para 5 por semestre, e não sei se isso é escolha comercial ou resultado da retenção ruim (🔶 pergunta para o live).
 
-**The bet.** *A first routine that is born in the first session, comes back with the user's consent and spreads through the account.* For newly onboarded Mid-Market seats, in their first three weeks, the change in behavior is from one-off use to a weekly routine (more than 10 actions a week by the end of week 3). Seven parts, one rule: Copilot acts only when the user says yes.
-1. First task guided by role instead of a blank canvas.
-2. That task is chosen because the work repeats it (weekly summary, meeting prep).
-3. One click to schedule it ("every Monday, 9am").
-4. Return invitations on days 2 to 10 that propose a concrete action ("Want me to prepare your summary?"); the product runs only after one tap.
-5. Event-based invitations, such as an upcoming meeting.
-6. A weekly recap, delivered by the routine the user scheduled.
-7. A team library, where one seat's routine becomes a one-click start for colleagues.
+**A aposta.** *Uma primeira rotina que nasce na primeira sessão, volta com o consentimento do usuário e se espalha pela conta.* Para seats de Mid-Market recém-onboarded, nas três primeiras semanas, a mudança de comportamento é passar do uso pontual para uma rotina semanal (mais de 10 ações por semana até o fim da semana 3). Sete partes, uma regra: o Copilot só age quando o usuário diz sim.
+1. Primeira tarefa guiada por função, em vez da tela em branco.
+2. Essa tarefa é escolhida porque o trabalho a repete (resumo semanal, preparação de reunião).
+3. Um clique para agendá-la ("toda segunda, 9h").
+4. Convites de retorno nos dias 2 a 10 que propõem uma ação concreta ("Quer que eu prepare seu resumo?"); o produto só executa depois de um toque.
+5. Convites por evento, como uma reunião próxima.
+6. Um recap semanal, entregue pela rotina que o usuário agendou.
+7. Uma biblioteca do time, em que a rotina de um seat vira um ponto de partida de um clique para os colegas.
 
-**What ships first.** 🔶 Three non-negotiables: (1) the first-session routine (parts 1 to 3); (2) time-based return invitations with consent (part 4); (3) the weekly recap as the output of the scheduled routine (part 6), which is cheap once routines exist. Deferred: event-based invitations (part 5), safe to postpone because time-based invitations cover the same window without a calendar or e-mail integration; the team library (part 7), safe because the routine works for a single seat and its evidence is weakest (association only). Also out of the first version: memory, Slack or extension integrations, and agent actions without the user's command.
+**O que vai primeiro.** 🔶 Três itens inegociáveis: (1) a rotina da primeira sessão (partes 1 a 3); (2) os convites de retorno por tempo, com consentimento (parte 4); (3) o recap semanal como saída da rotina agendada (parte 6), barato depois que as rotinas existem. Adiados: os convites por evento (parte 5), seguros de adiar porque os convites por tempo cobrem a mesma janela sem integração de calendário ou e-mail; e a biblioteca do time (parte 7), segura porque a rotina funciona para um seat sozinho e a evidência dela é a mais fraca (só associação). Ficam fora da primeira versão também: memória, integrações com Slack ou extensão, e qualquer ação do agente sem comando do usuário.
 
-**The impact math.** Outcome metric: *week-8 retention of newly onboarded Mid-Market seats*: the share of seats onboarded in the window that are still active (used the product in the last 21 days) 56 days after onboarding. Baseline 38.4% (seats observed at least 8 weeks, n=310; the cohort table gives 37.6%).
-- New Mid-Market seats in 90 days: 64 (21.5 a month, last six months; assumption).
-- Share of seats reaching rhythm by week 3: 28% today (proxy); +10 points in the base case (assumption).
-- Retention at week 8: 91% with rhythm vs 18% without, so each point of rhythm adds 0.73 points of retention.
-- Causal share: 50% (assumption: rhythm is partly an outcome).
-- Base case: +10 × 0.73 × 50% = +3.6 points: 38.4% to 42.0%, or +2.3 seats per 90-day cohort.
-- Company level: about 192 new seats in 90 days (Enterprise 100, Mid-Market 64, SMB 28), blended week-8 retention 57.3%; base case +1.2 points.
-- Revenue: R$180 per seat a month, R$2,160 a year, times 0.84 persistence from week 8 to week 24 (30.5% / 36.3%, assumption), about R$1.8k per seat saved.
+**A conta de impacto.** Métrica de resultado: *retenção na semana 8 dos seats de Mid-Market recém-onboarded*, ou seja, a parcela dos seats onboarded na janela que ainda está ativa (usou o produto nos últimos 21 dias) 56 dias depois do onboarding. Linha de base de 38,4% (seats observados por pelo menos 8 semanas, n=310; a tabela de coortes dá 37,6%).
+- Seats novos de MM em 90 dias: 64 (21,5 por mês, média dos últimos seis meses; premissa).
+- Parcela de seats que chegam ao ritmo até a semana 3: 28% hoje (proxy); +10 pontos no caso base (premissa).
+- Retenção na semana 8: 91% com ritmo contra 18% sem, então cada ponto de ritmo soma 0,73 ponto de retenção.
+- Parcela causal: 50% (premissa: o ritmo é em parte consequência).
+- Caso base: +10 × 0,73 × 50% = +3,6 pontos: de 38,4% para 42,0%, ou +2,3 seats por coorte de 90 dias.
+- Nível da empresa: cerca de 192 seats novos em 90 dias (Enterprise 100, MM 64, SMB 28), retenção combinada de 57,3% na semana 8; o caso base soma +1,2 ponto.
+- Receita: R$ 180 por seat por mês, R$ 2.160 por ano, vezes 0,84 de persistência entre a semana 8 e a semana 24 (30,5% / 36,3%, premissa), cerca de R$ 1,8 mil por seat salvo.
 
-| Scenario | Rhythm uplift | Causal share | Week-8 retention (MM) | Seats per 90 days | Annual revenue | Blended retention |
+| Cenário | Aumento de ritmo | Parcela causal | Retenção sem. 8 (MM) | Seats em 90 dias | Receita anual | Retenção combinada |
 |---|---|---|---|---|---|---|
-| Conservative | +5 pts | 50% | +1.8 pts | +1.2 | R$2.1k | +0.6 pts |
-| Base | +10 pts | 50% | +3.6 pts | +2.3 | R$4.2k | +1.2 pts |
-| Upside | +15 pts | 100% | +10.9 pts | +7.0 | R$12.7k | +3.6 pts |
+| Conservador | +5 pts | 50% | +1,8 pts | +1,2 | R$ 2,1 mil | +0,6 pts |
+| Base | +10 pts | 50% | +3,6 pts | +2,3 | R$ 4,2 mil | +1,2 pts |
+| Otimista | +15 pts | 100% | +10,9 pts | +7,0 | R$ 12,7 mil | +3,6 pts |
 
-The absolute size is modest because Mid-Market receives about 64 seats a quarter; the effect repeats with every cohort. All inputs are editable in the model: inflow, baseline rhythm, uplift, causal share, persistence, price. 🔶 The uplift and causal share are proposals.
+O tamanho absoluto é modesto porque o Mid-Market recebe uns 64 seats por trimestre; o efeito se repete a cada coorte. Todas as entradas são editáveis no modelo: entrada de seats, ritmo-base, aumento, parcela causal, persistência e preço. 🔶 O aumento e a parcela causal são propostas.
 
-**Leading indicator.** Share of new Mid-Market seats reaching rhythm (more than 10 actions a week) by the end of week 3. Today: 29% (proxy from average weekly actions of seats observed at least three weeks, n=333; weekly instrumentation is needed). 🔶 Target: 39%. Secondary: invitation acceptance rate (no baseline, new). With about 15 seats per three weeks, the read is directional, not statistical.
+**Indicador antecedente.** Parcela de seats novos de MM que chegam ao ritmo (mais de 10 ações por semana) até o fim da semana 3. Hoje: 29% (proxy a partir da média de ações por semana de seats observados por pelo menos três semanas, n=333; é preciso instrumentar a série semanal). 🔶 Meta: 39%. Secundário: taxa de aceite dos convites (sem linha de base, é novo). Com cerca de 15 seats a cada três semanas, a leitura é de direção, não estatística.
 
-**Counter-metrics.** 🔶 Thresholds are proposals.
+**Métricas de contrapeso.** 🔶 Os limites são propostas.
 
-| Guardrail | Today | Retreat if |
+| Contrapeso | Hoje | Recuar se |
 |---|---|---|
-| FV@D7, Mid-Market | 50% | below 45% |
-| Week-8 retention of seats already at rhythm | 91% | below 85% |
-| Seats reporting a wrong or unreliable answer | 40% | above 45% |
-| Invitation mute or opt-out rate | not measured (new) | set after the pilot baseline |
+| FV@D7, Mid-Market | 50% | abaixo de 45% |
+| Retenção na semana 8 de seats que já estão no ritmo | 91% | abaixo de 85% |
+| Seats que reportam resposta errada ou pouco confiável | 40% | acima de 45% |
+| Taxa de silenciamento ou opt-out dos convites | não medida (novo) | definir após a linha de base do piloto |
 
-## 3. What I decided NOT to pursue
+## 3. O que decidi NÃO perseguir (What I decided NOT to pursue)
 
-🔶 Proposals.
+🔶 Propostas.
 
-**SMB as the primary segment.** It is the worst per seat (25% survival; 17 of the 18 cancelled logos). I park it because the inflow is collapsing (35 seats a month in March 2025, 4 in May 2026), so a 2 to 3 week signal is unreadable (about 5 seats), and the cause of the decline is unknown. The routine mechanism carries over to SMB if the first cohorts work; I would revisit it once the live session clarifies whether SMB is being deprioritized on purpose.
+**SMB como segmento principal.** É o pior por seat (25% de survival; 17 dos 18 logos cancelados). Deixo de lado porque a entrada está em colapso (35 seats por mês em março de 2025, 4 em maio de 2026), então um sinal de 2 a 3 semanas é ilegível (uns 5 seats), e a causa da queda é desconhecida. O mecanismo da rotina se transfere para SMB se as primeiras coortes funcionarem; eu voltaria a isso quando o live esclarecer se SMB está sendo despriorizado de propósito.
 
-**Answer quality and source citations.** It matters: 40% of Mid-Market seats reported a wrong answer, and 11 accounts ask for citations. I park it as a lever because its effect on rhythm is small (26% of seats reporting an issue reach rhythm vs 32%; 43% vs 49% active at equal FV), its loss skews later (29% of their losses fall in weeks 4 to 8 vs 17%), and the fix (retrieval and calibration) is too large for the first version. It stays a guardrail with a retreat threshold; a breach reopens it.
+**Qualidade das respostas e citações de fonte.** Importa: 40% dos seats de Mid-Market reportaram resposta errada e 11 contas pedem citações. Deixo de lado como alavanca porque o efeito sobre o ritmo é pequeno (26% dos seats que reportam problema chegam ao ritmo contra 32%; 43% contra 49% ativos com o mesmo FV), a perda é mais tardia (29% das perdas deles caem nas semanas 4 a 8 contra 17%) e a correção (recuperação e calibração) é grande demais para a primeira versão. Fica como métrica de contrapeso com limite de recuo; ultrapassar o limite a reabre.
 
-**Human coverage: more CSMs or an executive sponsor program.** Sponsored seats stay at 56% vs 36% in Mid-Market, but only 41 seats have one, and they start better (FV 61% vs 49%; 12.7 vs 7.0 actions a week), which points to selection. CSM-covered seats do not retain better (37% vs 39%). It does not scale at Mid-Market economics (CAC R$6k per logo). The bet productizes what a sponsor does (a recurring ritual and a visible owner) rather than hiring it.
+**Cobertura humana: mais CSMs ou um programa de sponsor executivo.** Seats com sponsor ficam 56% contra 36% em Mid-Market, mas só 41 seats têm um, e eles começam melhor (FV 61% contra 49%; 12,7 contra 7,0 ações por semana), o que indica seleção. Seats cobertos por CSM não retêm melhor (37% contra 39%). Não escala na economia do Mid-Market (CAC de R$ 6 mil por logo). A aposta transforma em produto o que um sponsor faz (um ritual recorrente e um dono visível) em vez de contratá-lo.
