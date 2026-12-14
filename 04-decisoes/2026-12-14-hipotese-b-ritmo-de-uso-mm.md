@@ -1,0 +1,9 @@
+# Hipótese priorizada: H-B (ritmo de uso) em Mid-Market
+- Data: 2026-12-14
+- Decisão (do usuário): priorizar a **H-B**. O usuário separou a hipótese anterior em duas e aceitou a recomendação de seguir com a H-B.
+  - **H-A (primeiro valor):** Se eu garantir que o seat MM chegue a um primeiro resultado útil até o dia 7 (FV@D7), então mais seats chegam a um ritmo de uso e a retenção de MM na semana 8 sobe.
+  - **H-B (ritmo de uso) — ESCOLHIDA:** Se eu levar o seat MM (e o time) a repetir um uso valioso nas semanas 2–3, então ele alcança um ritmo recorrente até o fim da semana 3 e a retenção de MM na semana 8 sobe.
+- Por quê (dados de MM, `03-dados/analises/07_hA_vs_hB_mm.py`; "ritmo" = >10 ações/semana em média, premissa a validar): com ritmo ficam 86% (com FV) e 92% (sem FV); sem ritmo ficam 15% (com FV) e 19% (sem FV), ou seja, o FV não distingue além do ritmo. 203 dos 216 seats MM perdidos (94%) nunca passaram de 10 ações/semana; 123 (57%) não tiveram FV. FV é porta de entrada (45% dos seats com FV chegam ao ritmo contra 14% sem FV). Tetos otimistas (assumem causalidade): H-A FV 50%→70% = +3,4 pp (12 seats); H-B p(active|FV) 46,9%→60% = +6,6 pp (23 seats), →70% = +11,6 pp (40 seats).
+- Alternativas descartadas: H-A como hipótese própria (o primeiro valor passa a ser a etapa inicial da solução da H-B); sponsor artificial, qualidade/confiança e persona, ainda não confirmadas como *NOT to pursue*.
+- Ressalvas: o ritmo é em parte consequência de ficar (circularidade); só 25 seats MM tiveram ritmo sem FV; sem série semanal por seat; o corte de 10 ações/semana é premissa. Resultado proposto: retenção na semana 8 (cobre 91% das perdas MM); indicador antecipado: ritmo até a semana 3.
+- Atribuição de mecanismos: efeito de conta (a survival varia mais que o dobro do esperado entre as 30 contas MM; variância 0,067 vs 0,024) sustenta ideias de equipe/conta dentro da solução.

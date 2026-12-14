@@ -19,11 +19,11 @@ Case de **Product Manager** do processo seletivo da **Enter**, sobre a **Shift**
 ## Regra de ouro de colaboração
 **O usuário decide.** A IA planeja, levanta dados, organiza contexto e dá sparring, mas não escolhe o problema, a aposta, nem o que despriorizar. Decisões ficam marcadas como 🔶 e são registradas em `04-decisoes/` só quando o usuário decide.
 
-## Status atual (2026-12-13)
+## Status atual (2026-12-14)
 - Briefing, plano, EDA (`03-dados/eda-inicial.md`) e dados (`03-dados/shift-copilot-case-data.xlsx`) no repo. Página-guia dos 8 passos de Product Sense: `06-entregaveis/estrutura-do-case.html`.
-- **Decidido pelo usuário:** foco em retenção de seats; **segmento Mid-Market (mudou de SMB em 2026-12-14)**; hipótese-núcleo de hábito nas 2–3 primeiras semanas. Ver `04-decisoes/2026-12-14-foco-muda-para-mm.md` (substitui a decisão de segmento de `2026-12-13-...`).
-- **Em andamento:** passo 5 (brainstorm feito) → passo 6 (escolher 1 solução, decisão do usuário). Ver `05-hipoteses-riscos/hipoteses-e-solucoes.md` (funil SMB, alavancas FV/hábito/sponsor, 24 ideias, análises pendentes).
-- Próximas análises sugeridas: o que separa seats SMB com FV que ficam dos que saem; sponsor × FV × semana 1.
+- **Decidido pelo usuário:** foco em retenção de seats; **segmento Mid-Market (mudou de SMB em 2026-12-14)**; **hipótese priorizada: H-B (ritmo de uso nas semanas 2–3)**, com o primeiro valor como etapa inicial da solução. Ver `04-decisoes/2026-12-14-foco-muda-para-mm.md` e `04-decisoes/2026-12-14-hipotese-b-ritmo-de-uso-mm.md`.
+- **Em andamento:** passo 5 (brainstorm de soluções para a H-B em MM) → passo 6 (escolher 1 solução, decisão do usuário). Ver `05-hipoteses-riscos/hipoteses-e-solucoes.md` (histórico SMB, 24 ideias) e `05-hipoteses-riscos/analise-cadencia-e-fv.md`.
+- Scripts das análises: `03-dados/analises/`.
 
 ## Perguntas em aberto
 - Data em que o briefing foi recebido (calendário dos 7 dias).

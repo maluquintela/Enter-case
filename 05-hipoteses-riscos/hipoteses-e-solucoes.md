@@ -1,3 +1,5 @@
+> **Atualização 2026-12-14 (2):** a hipótese foi separada em H-A (primeiro valor) e H-B (ritmo de uso); o usuário escolheu a H-B. Ver `04-decisoes/2026-12-14-hipotese-b-ritmo-de-uso-mm.md`.
+>
 > **Atualização 2026-12-14:** o usuário mudou o foco de SMB para Mid-Market (ver `04-decisoes/2026-12-14-foco-muda-para-mm.md`). Os números de SMB abaixo ficam como histórico e como argumento para *NOT to pursue*; o funil de MM está em `03-dados/analises/05_funil_e_timing_mm.py`.
 
 # Hipóteses, brainstorm de soluções e análises de sensibilidade (estado em 2026-12-13)
