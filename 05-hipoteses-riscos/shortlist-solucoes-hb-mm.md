@@ -19,7 +19,7 @@ Cortadas: 29 e 30 (CSM sem efeito; preço); 15 (Goodhart); 23–25 (investimento
 
 ## Opções que restaram
 1. **Primeira tarefa que já nasce rotina** (ideias 1, 3, 10, 11, 7): guiar ao primeiro resultado com uma tarefa que se repete e agendar a volta já na sessão. Pool: os 203 perdidos sem ritmo.
-2. **Sequência de retorno nos dias 2–10 com resultado pronto** (6, 9, 14): dispara para seats com FV e sem repetição. Pool: 97 seats em risco.
+2. **Sequência de convites de retorno nos dias 2–10, com consentimento** (6 revisada, 9): dispara para seats com FV e sem repetição; o produto só executa após o aceite do usuário. Pool: 97 seats em risco. (A ideia 14, que age sem comando, está em conflito com o princípio e pendente.)
 3. **Recap semanal de valor** (5): tem pedido (6 contas) e INT-02, mas chega depois da semana 1 (39–47% das perdas já ocorreram).
 4. **Time e conta** (16, 18, 20, 21): compartilhar, convidar colegas inativos, painel de adoção, kickoff guiado. Indício moderado, construção maior.
 Guardrail: primeiro resultado com fonte citada (versão leve de 2/26).

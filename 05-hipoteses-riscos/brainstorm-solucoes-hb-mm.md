@@ -18,7 +18,7 @@ Fatos de MM que condicionam as ideias (fonte: `03-dados/analises/`, `03-dados/ed
 
 ## B. Trazer de volta e criar ritmo (núcleo da H-B)
 5. Recap semanal automático feito pelo produto (digest de valor).
-6. Sequência dos dias 2/4/7/10, cada mensagem com um resultado concreto e não um lembrete.
+6. **(revisada em 2026-12-14, decisão do usuário)** Convites de retorno com consentimento nos dias 2–10: mensagens em cadência definida, cada uma propondo uma ação concreta no contexto do usuário (ex.: "Você tem uma reunião em breve. Quer que eu prepare um resumo?"). O produto só executa depois que o usuário aceita (1 toque), mostra o que vai preparar e as fontes, e permite adiar ou silenciar. Princípio: o produto não opera sem comando do usuário. Parâmetro novo do modelo: taxa de aceite do convite (premissa editável, sem dado hoje). Exemplo de reunião exige integração de calendário; versão sem integração: convite ligado à rotina agendada pelo próprio usuário.
 7. Rotina com um clique ("toda segunda, 9h").
 8. Gatilho por evento (calendário/e-mail → preparação ou rascunho pronto).
 9. Retomar o trabalho parado ("você deixou isso pela metade").
@@ -26,7 +26,7 @@ Fatos de MM que condicionam as ideias (fonte: `03-dados/analises/`, `03-dados/ed
 11. Agendar a volta no onboarding ("quando quer seu recap?").
 12. Mensagem onde a pessoa já está (Slack, Teams, e-mail).
 13. Extensão/atalho dentro do fluxo de trabalho.
-14. "O que o Copilot fez enquanto você estava fora" (reativação com contexto).
+14. "O que o Copilot fez enquanto você estava fora" (reativação com contexto). ⚠ conflita com o princípio acima (o produto agiria sem comando); pendente de decisão do usuário.
 15. Meta semanal pessoal visível (risco de Goodhart).
 
 ## C. Equipe e conta (específico de MM)
