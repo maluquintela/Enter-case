@@ -21,7 +21,7 @@ Case de **Product Manager** do processo seletivo da **Enter**, sobre a **Shift**
 
 ## Status atual (2026-12-13)
 - Briefing, plano, EDA (`03-dados/eda-inicial.md`) e dados (`03-dados/shift-copilot-case-data.xlsx`) no repo. Página-guia dos 8 passos de Product Sense: `06-entregaveis/estrutura-do-case.html`.
-- **Decidido pelo usuário:** foco em retenção de seats, segmento SMB (MM como spillover), hipótese-núcleo de hábito nas 2–3 primeiras semanas. Ver `04-decisoes/2026-12-13-foco-smb-e-hipotese-habito.md`.
+- **Decidido pelo usuário:** foco em retenção de seats; **segmento Mid-Market (mudou de SMB em 2026-12-14)**; hipótese-núcleo de hábito nas 2–3 primeiras semanas. Ver `04-decisoes/2026-12-14-foco-muda-para-mm.md` (substitui a decisão de segmento de `2026-12-13-...`).
 - **Em andamento:** passo 5 (brainstorm feito) → passo 6 (escolher 1 solução, decisão do usuário). Ver `05-hipoteses-riscos/hipoteses-e-solucoes.md` (funil SMB, alavancas FV/hábito/sponsor, 24 ideias, análises pendentes).
 - Próximas análises sugeridas: o que separa seats SMB com FV que ficam dos que saem; sponsor × FV × semana 1.
 

@@ -1,3 +1,5 @@
+> **Atualização 2026-12-14:** o usuário mudou o foco de SMB para Mid-Market (ver `04-decisoes/2026-12-14-foco-muda-para-mm.md`). Os números de SMB abaixo ficam como histórico e como argumento para *NOT to pursue*; o funil de MM está em `03-dados/analises/05_funil_e_timing_mm.py`.
+
 # Hipóteses, brainstorm de soluções e análises de sensibilidade (estado em 2026-12-13)
 
 > Regra do projeto: o usuário decide. Este arquivo registra o que foi levantado e o que ele já decidiu. Itens marcados 🔶 ainda são decisão dele.

@@ -1,0 +1,7 @@
+# Foco muda de SMB para Mid-Market (substitui 2026-12-13-foco-smb-e-hipotese-habito.md quanto ao segmento)
+- Data: 2026-12-14
+- Decisão (do usuário): priorizar **Mid-Market**. A hipótese-núcleo continua a mesma, trocando o segmento: "Se eu resolver o começo e o ritmo do uso do seat MM (guiá-lo até um primeiro resultado útil na semana 1 e levá-lo a repetir esse uso nas semanas 2–3), então ele alcança um ritmo recorrente de uso até o fim da semana 3 e a survival de MM sobe."
+- Por quê (argumentos que o usuário adotou): (1) a melhoria vale para os seats que ainda vão entrar: MM recebe ~21,5 seats/mês (últimos 6 meses) contra 4–9 de SMB; (2) com SMB não dá para ler sinal em 2–3 semanas; (3) clientes novos de SMB por semestre caíram 44 → 23 → 5 (MM: 10 → 11 → 9), causa desconhecida (decisão comercial ou consequência da retenção); (4) SMB tem perda precoce maior sem CSM (63% vs 48%; 167 vs 99 seats), mas isso é histórico.
+- Alternativas descartadas: SMB primeiro; SMB+MM "sem CSM" (descartada por exigir priorizar um segmento).
+- Impacto / o que muda: baseline e pool do modelo passam a ser MM (survival 38,3%; FV 50%; p(active|FV) 46,9% vs 29,7% sem FV; ~64 seats em 90 dias, premissa). SMB-only vira candidato a *What I decided NOT to pursue*. Pergunta para o live: a queda de SMB é decisão comercial ou consequência da retenção?
+- Riscos novos em MM: qualidade/confiança pesa mais (40% dos seats reportaram problema; 43% dos perdidos); 31% das perdas MM acontecem depois da semana 3; CSM não mostra efeito (37% com CSM vs 39% sem).
