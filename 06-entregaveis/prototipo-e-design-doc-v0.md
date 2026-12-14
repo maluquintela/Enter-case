@@ -27,3 +27,6 @@ Regra do projeto: as decisões de design são do usuário. Abaixo estão o que s
 
 ## Material do documento que passa para cá
 As sete partes da aposta em detalhe (primeira tarefa por função, recorrente, agendar, convites por tempo, convites por evento, recap, biblioteca do time), com os dados de apoio: 121 perdidos sem FV nem ritmo (47% saem em 1 semana), 97 seats com FV e sem ritmo (85% saem), 8 contas pedem starter prompts, 6 contas pedem digest.
+
+## Princípios de qualidade da primeira tarefa (decididos pelo usuário, 2026-12-14)
+Opções 1, 2, 3, 7, 8 e 11: tarefa ancorada em material do usuário; sem tarefas de alto risco no início; escopo declarado; "conferir fonte"; "isso está errado"; nunca enviar a terceiros automaticamente. Ver `04-decisoes/2026-12-14-principios-qualidade-primeira-tarefa.md`. Em aberto: chips de fonte e contrapeso.
