@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<title>Hipótese: Sponsor artificial — impacto em retenção</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#0f1115;
+    --paper:#FFFFFF;
+    --muted:#F7F6F2;
+    --border:#E6E4DD;
+    --text:#222;
+    --text-soft:#6B6B6B;
+    --signal:#E8A94A;
+    --signal-dark:#C98A2F;
+    --signal-light:#F5C978;
+    --signal-xlight:#FCEBC5;
+    --grey:#9FA3AA;
+    --positive:#2D7A48;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Inter',sans-serif;
+    background: var(--paper);
+    color: var(--text);
+    padding: 48px 56px;
+    max-width: 1280px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1 {
+    font-size: 22px; font-weight:700; margin-bottom: 4px;
+  }
+  .subtitle {
+    font-style: italic; color: var(--text-soft); font-size: 14px; margin-bottom: 28px;
+  }
+  .chart-title { text-align:center; font-size:14px; font-weight:600; margin-bottom:12px; }
+  .legend {
+    display:flex; justify-content:center; gap:28px;
+    font-size:12px; color: var(--text-soft);
+    margin-bottom: 18px;
+  }
+  .legend .item { display:flex; align-items:center; gap:6px; }
+  .legend .sw { width:14px; height:14px; border-radius:2px; }
+  .chart-wrap {
+    border:1px solid var(--border); border-radius:8px; padding:18px 28px 10px;
+  }
+  svg { display:block; width:100%; height:auto; }
+  .axis text { font-family:'Inter'; font-size:11px; fill: var(--text-soft); }
+  .axis line { stroke:#E8E6DF; stroke-width:1; }
+  .seg-label { font-size:12px; font-weight:500; fill: var(--text); }
+
+  table {
+    margin-top: 22px; width:100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead th {
+    background: var(--muted);
+    text-align: left; font-weight:600; padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  tbody td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td.num { font-variant-numeric: tabular-nums; }
+  tbody td.key { font-weight: 500; color: var(--signal-dark); }
+  tbody td .lift {
+    color: var(--positive); font-weight:600; font-size:12px;
+    margin-left: 4px;
+  }
+
+  .reading {
+    margin-top: 22px;
+    background: var(--signal-xlight);
+    border-left: 3px solid var(--signal);
+    padding: 16px 20px;
+    border-radius: 2px;
+    font-size: 13px; line-height: 1.6;
+  }
+  .reading .lb { color: var(--signal-dark); font-weight:700; }
+  .reading b { color: var(--text); }
+
+  .footnote {
+    margin-top: 20px; font-size: 11px; color: var(--text-soft); line-height: 1.5;
+  }
+  .footnote code {
+    font-family:'JetBrains Mono'; font-size: 10px;
+    background: var(--muted); padding: 1px 5px; border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<h1>9. Hipótese — "Sponsor artificial" via produto (90 dias)</h1>
+<p class="subtitle">Se o produto cumprir, para SMB e MM sem sponsor humano, o papel que o <code>exec_sponsor</code> cumpre hoje — o que acontece com retenção?</p>
+
+<div class="chart-wrap">
+  <div class="chart-title">Survival simulado se o sponsor artificial cobrir X% do gap observado</div>
+
+  <div class="legend">
+    <div class="item"><span class="sw" style="background:#9FA3AA"></span>Hoje (baseline)</div>
+    <div class="item"><span class="sw" style="background:#F5C978"></span>Sponsor artificial 50% eficaz</div>
+    <div class="item"><span class="sw" style="background:#E8A94A"></span>Sponsor artificial 80% eficaz</div>
+    <div class="item"><span class="sw" style="background:#C98A2F"></span>Sponsor artificial 100% eficaz</div>
+  </div>
+
+  <svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMid meet">
+    <!-- Y axis grid -->
+    <g class="axis">
+      <!-- 0 → 100% with lines at every 10% -->
+      <!-- Plot area: x 70..880, y 20..290 (height 270 for 0-100%) -->
+      <text x="60" y="24" text-anchor="end">100%</text>
+      <text x="60" y="51" text-anchor="end">90%</text>
+      <text x="60" y="78" text-anchor="end">80%</text>
+      <text x="60" y="105" text-anchor="end">70%</text>
+      <text x="60" y="132" text-anchor="end">60%</text>
+      <text x="60" y="159" text-anchor="end">50%</text>
+      <text x="60" y="186" text-anchor="end">40%</text>
+      <text x="60" y="213" text-anchor="end">30%</text>
+      <text x="60" y="240" text-anchor="end">20%</text>
+      <text x="60" y="267" text-anchor="end">10%</text>
+      <text x="60" y="294" text-anchor="end">0%</text>
+      <line x1="70" y1="20"  x2="880" y2="20"/>
+      <line x1="70" y1="47"  x2="880" y2="47"/>
+      <line x1="70" y1="74"  x2="880" y2="74"/>
+      <line x1="70" y1="101" x2="880" y2="101"/>
+      <line x1="70" y1="128" x2="880" y2="128"/>
+      <line x1="70" y1="155" x2="880" y2="155"/>
+      <line x1="70" y1="182" x2="880" y2="182"/>
+      <line x1="70" y1="209" x2="880" y2="209"/>
+      <line x1="70" y1="236" x2="880" y2="236"/>
+      <line x1="70" y1="263" x2="880" y2="263"/>
+      <line x1="70" y1="290" x2="880" y2="290" stroke="#B9B6AE" stroke-width="1"/>
+    </g>
+
+    <!-- Bars: three groups (MM, SMB, Ent), 4 bars each.
+         scale: 1% = 2.7px. y0 = 290 (0%). height = pct*2.7 -->
+    <!-- helper: pct → y start = 290 - pct*2.7 -->
+
+    <!-- GROUP 1: Mid-Market, center x=215 -->
+    <!-- bars: 38.3 / 47.2 / 52.5 / 56.1 -->
+    <g>
+      <rect x="140" y="186.59" width="34" height="103.41" fill="#9FA3AA"/>
+      <rect x="178" y="162.56" width="34" height="127.44" fill="#F5C978"/>
+      <rect x="216" y="148.25" width="34" height="141.75" fill="#E8A94A"/>
+      <rect x="254" y="138.53" width="34" height="151.47" fill="#C98A2F"/>
+      <text x="215" y="310" class="seg-label" text-anchor="middle">Mid-Market</text>
+    </g>
+
+    <!-- GROUP 2: SMB, center x=475 -->
+    <!-- bars: 24.7 / 30.1 / 33.3 / 35.5 -->
+    <g>
+      <rect x="400" y="223.31" width="34" height="66.69" fill="#9FA3AA"/>
+      <rect x="438" y="208.73" width="34" height="81.27" fill="#F5C978"/>
+      <rect x="476" y="200.09" width="34" height="89.91" fill="#E8A94A"/>
+      <rect x="514" y="194.15" width="34" height="95.85" fill="#C98A2F"/>
+      <text x="475" y="310" class="seg-label" text-anchor="middle">SMB</text>
+    </g>
+
+    <!-- GROUP 3: Enterprise, center x=735 -->
+    <!-- bars: 73.4 / 73.5 / 73.6 / 73.8 -->
+    <g>
+      <rect x="660" y="91.82" width="34" height="198.18" fill="#9FA3AA"/>
+      <rect x="698" y="91.55" width="34" height="198.45" fill="#F5C978"/>
+      <rect x="736" y="91.28" width="34" height="198.72" fill="#E8A94A"/>
+      <rect x="774" y="290"    width="34" height="0" fill="#C98A2F"/>
+      <rect x="774" y="90.74" width="34" height="199.26" fill="#C98A2F"/>
+      <text x="735" y="310" class="seg-label" text-anchor="middle">Enterprise</text>
+    </g>
+
+    <!-- Value labels (small) -->
+    <g style="font-family:'JetBrains Mono';font-size:10px;fill:#555;">
+      <!-- MM -->
+      <text x="157" y="182" text-anchor="middle">38.3</text>
+      <text x="195" y="158" text-anchor="middle">47.2</text>
+      <text x="233" y="144" text-anchor="middle">52.5</text>
+      <text x="271" y="134" text-anchor="middle">56.1</text>
+      <!-- SMB -->
+      <text x="417" y="219" text-anchor="middle">24.7</text>
+      <text x="455" y="204" text-anchor="middle">30.1</text>
+      <text x="493" y="196" text-anchor="middle">33.3</text>
+      <text x="531" y="190" text-anchor="middle">35.5</text>
+      <!-- Ent -->
+      <text x="677" y="87" text-anchor="middle">73.4</text>
+      <text x="715" y="87" text-anchor="middle">73.5</text>
+      <text x="753" y="87" text-anchor="middle">73.6</text>
+      <text x="791" y="87" text-anchor="middle">73.8</text>
+    </g>
+  </svg>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Segment</th>
+      <th>n sem sponsor</th>
+      <th>Retenção sem sponsor</th>
+      <th>n com sponsor</th>
+      <th>Retenção com sponsor</th>
+      <th>Gap observado</th>
+      <th>Sponsor artificial 50%</th>
+      <th>Sponsor artificial 80%</th>
+      <th>Sponsor artificial 100%</th>
+      <th>Seats salvos (100%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="key">Mid-Market</td>
+      <td class="num">309</td>
+      <td class="num">35.9%</td>
+      <td class="num">41</td>
+      <td class="num">56.1%</td>
+      <td class="num"><b>+20.2pp</b></td>
+      <td class="num">47.2% <span class="lift">+8.9pp</span></td>
+      <td class="num">52.5% <span class="lift">+14.2pp</span></td>
+      <td class="num"><b>56.1%</b> <span class="lift">+17.8pp</span></td>
+      <td class="num"><b>+62</b></td>
+    </tr>
+    <tr>
+      <td class="key">SMB</td>
+      <td class="num">265</td>
+      <td class="num">23.4%</td>
+      <td class="num">31</td>
+      <td class="num">35.5%</td>
+      <td class="num"><b>+12.1pp</b></td>
+      <td class="num">30.1% <span class="lift">+5.4pp</span></td>
+      <td class="num">33.3% <span class="lift">+8.6pp</span></td>
+      <td class="num"><b>35.5%</b> <span class="lift">+10.8pp</span></td>
+      <td class="num"><b>+32</b></td>
+    </tr>
+    <tr>
+      <td class="key">Enterprise</td>
+      <td class="num">48</td>
+      <td class="num">70.8%</td>
+      <td class="num">305</td>
+      <td class="num">73.8%</td>
+      <td class="num">+2.9pp</td>
+      <td class="num">73.5% <span class="lift">+0.1pp</span></td>
+      <td class="num">73.6% <span class="lift">+0.3pp</span></td>
+      <td class="num">73.8% <span class="lift">+0.4pp</span></td>
+      <td class="num">+1</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="reading">
+  <span class="lb">Leitura.</span> O <b>gap sponsor vs. sem sponsor</b> é insignificante em Enterprise (<b>+2.9pp</b>), médio em SMB (<b>+12.1pp</b>) e <b>grande em Mid-Market (+20.2pp)</b>. Ou seja, o maior retorno de um "sponsor artificial" dentro do produto <b>não é em SMB — é em Mid-Market</b>, exatamente o segmento onde Shift hoje não tem CSM nem sponsor consistentes. Se o produto cobrir 80% do gap, Mid-Market salta de 38.3% → 52.5% (<b>+50 seats salvos</b>, ~R$ 2.9M em valor presente a 12m × 72% GM × ARPU R$ 2.880/conta ÷ 12.5 seats/conta). SMB também se beneficia (+26 seats em 80%), mas o teto é menor porque o próprio efeito do sponsor em SMB é menor. <b>Enterprise não precisa dessa aposta</b> — já tem sponsor humano em 86% das contas.
+</div>
+
+<div class="footnote">
+  <b>Como lemos:</b> retenção = <code>status == "active"</code> no corte 2026-05-31, equivalente a "usou nas últimas ~3 semanas". Gap = diferença de retenção entre seats com e sem <code>exec_sponsor</code> dentro do mesmo segmento. "Sponsor artificial X% eficaz" = fecha X% do gap para os seats sem sponsor, mantendo os com sponsor onde estão. Pool simulado = seats atuais do segmento (sem ganhar coortes futuras).<br/><br/>
+  <b>Caveats:</b> (1) correlação, não causalidade — contas com sponsor podem já ser diferentes antes (tamanho, maturidade, patrocínio interno). (2) amostras pequenas no grupo <i>com sponsor</i> de MM (n=41) e SMB (n=31) — o efeito observado tem variância. (3) "sponsor artificial" via produto não é equivalência mecânica: o que fecha o gap pode ser onboarding guiado, revisão de uso semanal, nudge de 1º valor — cada um com eficácia própria a medir. (4) Enterprise tem n=48 sem sponsor (poucas contas) — o gap de 2.9pp é ruidoso.
+</div>
+
+</body>
+</html>

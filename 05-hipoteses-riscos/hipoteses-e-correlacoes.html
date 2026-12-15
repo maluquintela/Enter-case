@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8"><title>Hipóteses e correlações — Shift Copilot</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 48px 32px 96px; color: #1a1a1a; line-height: 1.6; background: #fafafa; }
+h1 { font-size: 30px; margin: 0 0 24px; border-bottom: 2px solid #1a1a1a; padding-bottom: 12px; }
+h2 { font-size: 22px; margin: 36px 0 12px; color: #0a0a0a; border-bottom: 1px solid #ddd; padding-bottom: 6px; }
+h3 { font-size: 17px; margin: 24px 0 8px; color: #0a0a0a; }
+h4 { font-size: 15px; margin: 18px 0 6px; color: #2a2a2a; }
+p, li { font-size: 14.5px; }
+code { background: #f0f0f0; padding: 1px 6px; border-radius: 3px; font-size: 13px; font-family: "SF Mono", Menlo, monospace; }
+pre { background: #f4f4f4; padding: 12px; border-radius: 6px; overflow-x: auto; }
+table { border-collapse: collapse; margin: 14px 0; font-size: 13.5px; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 7px 10px; text-align: left; }
+th { background: #f6f6f6; font-weight: 600; }
+tr:nth-child(even) td { background: #fafafa; }
+hr { border: none; border-top: 1px solid #ddd; margin: 32px 0; }
+blockquote { border-left: 4px solid #2563eb; padding: 4px 16px; margin: 16px 0; background: #eff6ff; }
+strong { color: #0a0a0a; }
+ul, ol { padding-left: 24px; }
+li { margin: 3px 0; }
+a { color: #2563eb; }
+/* numeric cells in tables */
+td:has(> em) { text-align: right; }
+</style></head>
+<body>
+<h1 id="hipoteses-e-correlacoes-mapa-completo">Hipóteses e correlações — mapa completo</h1>
+<p><strong>Objetivo:</strong> listar tudo que saiu da EDA para priorização. Separa <strong>fatos</strong> (correlações observadas) de <strong>hipóteses</strong> (leituras possíveis). Sem decisão.</p>
+<hr />
+<h2 id="parte-1-correlacoes-observadas-fatos">Parte 1 — Correlações observadas (fatos)</h2>
+<p>Correlação = o que está nos dados. <strong>Não implica causa.</strong></p>
+<h3 id="c1-segment-survival">C1. Segment ↔ survival</h3>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th style="text-align: right;">Active share</th>
+<th style="text-align: right;">Churn median (weeks)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td style="text-align: right;">73.4%</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Mid-Market</td>
+<td style="text-align: right;">38.3%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>SMB</td>
+<td style="text-align: right;">24.7%</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c2-first_value_by_day7-survival-sinal-mais-forte">C2. <code>first_value_by_day7</code> ↔ survival (sinal mais forte)</h3>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th style="text-align: right;">p(active | FV=T)</th>
+<th style="text-align: right;">p(active | FV=F)</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td style="text-align: right;">77.8%</td>
+<td style="text-align: right;">65.0%</td>
+<td style="text-align: right;">+12.8 pp</td>
+</tr>
+<tr>
+<td>Mid-Market</td>
+<td style="text-align: right;">46.9%</td>
+<td style="text-align: right;">29.7%</td>
+<td style="text-align: right;"><strong>+17.2 pp</strong></td>
+</tr>
+<tr>
+<td>SMB</td>
+<td style="text-align: right;">32.2%</td>
+<td style="text-align: right;">16.7%</td>
+<td style="text-align: right;"><strong>+15.5 pp</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Taxa atual de FV@D7: Enterprise 65%, MM 50%, SMB 51%.</p>
+<h3 id="c3-reported_quality_issue-survival-negativa">C3. <code>reported_quality_issue</code> ↔ survival (negativa)</h3>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th style="text-align: right;">p(active | QI=T)</th>
+<th style="text-align: right;">p(active | QI=F)</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td style="text-align: right;">72.1%</td>
+<td style="text-align: right;">74.7%</td>
+<td style="text-align: right;">−2.6 pp</td>
+</tr>
+<tr>
+<td>Mid-Market</td>
+<td style="text-align: right;">34.3%</td>
+<td style="text-align: right;">41.0%</td>
+<td style="text-align: right;">−6.7 pp</td>
+</tr>
+<tr>
+<td>SMB</td>
+<td style="text-align: right;">18.8%</td>
+<td style="text-align: right;">26.9%</td>
+<td style="text-align: right;"><strong>−8.1 pp</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Em MM/SMB, mesmo quem ativou (FV=T) tem survival menor se reportou quality issue (42.5% vs 34.9%).</p>
+<h3 id="c4-has_csm-survival-nula-ou-levemente-negativa">C4. <code>has_csm</code> ↔ survival (nula ou levemente negativa)</h3>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th style="text-align: right;">p(active | CSM=T)</th>
+<th style="text-align: right;">p(active | CSM=F)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td style="text-align: right;">73.6%</td>
+<td style="text-align: right;">73.0%</td>
+</tr>
+<tr>
+<td>Mid-Market</td>
+<td style="text-align: right;">36.5%</td>
+<td style="text-align: right;">39.3%</td>
+</tr>
+<tr>
+<td>SMB</td>
+<td style="text-align: right;">21.4%</td>
+<td style="text-align: right;">25.0%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c5-exec_sponsor-survival">C5. <code>exec_sponsor</code> ↔ survival</h3>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th style="text-align: right;">p(active | sp=T)</th>
+<th style="text-align: right;">p(active | sp=F)</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td style="text-align: right;">73.8%</td>
+<td style="text-align: right;">70.8%</td>
+<td style="text-align: right;">+3.0 pp</td>
+</tr>
+<tr>
+<td>Mid-Market</td>
+<td style="text-align: right;">56.1%</td>
+<td style="text-align: right;">35.9%</td>
+<td style="text-align: right;"><strong>+20.2 pp</strong></td>
+</tr>
+<tr>
+<td>SMB</td>
+<td style="text-align: right;">35.5%</td>
+<td style="text-align: right;">23.4%</td>
+<td style="text-align: right;">+12.1 pp</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mas:</strong> n baixo (MM=41 seats sponsor, SMB=31). Em SMB, 0 contas têm sponsor+CSM simultâneo.</p>
+<h3 id="c6-uses_feature_x-survival-pequena">C6. <code>uses_feature_x</code> ↔ survival (pequena)</h3>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th style="text-align: right;">Δ pp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td style="text-align: right;">+4.2</td>
+</tr>
+<tr>
+<td>Mid-Market</td>
+<td style="text-align: right;">+8.1</td>
+</tr>
+<tr>
+<td>SMB</td>
+<td style="text-align: right;">+9.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c7-features_used_count-status-contagem-de-features-usadas">C7. <code>features_used_count</code> ↔ status (contagem de features usadas)</h3>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th style="text-align: right;">active (média)</th>
+<th style="text-align: right;">churned (média)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td style="text-align: right;">5.83</td>
+<td style="text-align: right;">5.06</td>
+</tr>
+<tr>
+<td>Mid-Market</td>
+<td style="text-align: right;">5.27</td>
+<td style="text-align: right;">3.97</td>
+</tr>
+<tr>
+<td>SMB</td>
+<td style="text-align: right;">5.33</td>
+<td style="text-align: right;">4.00</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c8-avg_weekly_actions-status">C8. <code>avg_weekly_actions</code> ↔ status</h3>
+<p>Churned (todos os segmentos): 2.7–3.5 ações/sem históricas. Active: 15–17. <strong>Não é uso leve, é colapso.</strong></p>
+<h3 id="c9-churn-timing-por-segmento">C9. Churn timing por segmento</h3>
+<p>Mediana de <code>weeks_active</code> até churn: SMB 1, MM 2, Enterprise 6. P75: SMB 3, MM 5, Enterprise 12.
+Em SMB/MM a maioria morre <strong>antes de w4</strong>.</p>
+<h3 id="c10-funnel-contracted-onboarded-active">C10. Funnel contracted → onboarded → active</h3>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th style="text-align: right;">Contracted</th>
+<th style="text-align: right;">Onboarded</th>
+<th style="text-align: right;">Active</th>
+<th style="text-align: right;">Leak total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td style="text-align: right;">468</td>
+<td style="text-align: right;">353</td>
+<td style="text-align: right;">259</td>
+<td style="text-align: right;">45%</td>
+</tr>
+<tr>
+<td>Mid-Market</td>
+<td style="text-align: right;">453</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">70%</td>
+</tr>
+<tr>
+<td>SMB</td>
+<td style="text-align: right;">381</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;"><strong>81%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>SMB vaza mais no <strong>onboarding</strong> (contracted→onboarded = 22% já perdido). MM/SMB vazam muito na <strong>ativação</strong>.</p>
+<h3 id="c11-cobertura-de-csm-por-segmento">C11. Cobertura de CSM por segmento</h3>
+<p>Enterprise 65% dos seats têm CSM; MM 36%; SMB 9%.</p>
+<h3 id="c12-cobertura-de-exec_sponsor">C12. Cobertura de exec_sponsor</h3>
+<p>Enterprise 86% das contas têm sponsor; MM 13%; SMB 8%. Consistência accounts↔seats = 100%.</p>
+<h3 id="c13-padroes-qualitativos-consistentes-com-o-quant">C13. Padrões qualitativos consistentes com o quant</h3>
+<ul>
+<li><strong>Cluster A</strong> (blank canvas): INT-08/14/15/19 + CS notes 1066/1074/1086 + tickets de onboarding → casa com FV@D7 baixo em MM/SMB + mediana 1–2 sem.</li>
+<li><strong>Cluster B</strong> (hallucination/trust): INT-03/06/07/16 + CS notes 1003/1053/1058 + 10 de 20 tickets <code>accuracy</code>/<code>wrong_answer</code>/<code>trust</code> → casa com <code>reported_quality_issue</code> negativo.</li>
+<li><strong>Cluster C</strong> (expand): INT-01/04/05 + CS note 1006 + Feature Y (9 contas healthy) → explicitamente marcado "expansion lever, not churn driver".</li>
+</ul>
+<h3 id="c14-feature-requests-contagem-vs-intensidade">C14. Feature requests — contagem vs. intensidade</h3>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th style="text-align: right;">Contas</th>
+<th>Perfil</th>
+<th>Nota interna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bulk export</td>
+<td style="text-align: right;">14</td>
+<td>Todos segmentos</td>
+<td>"Low intensity, no clear link to retention"</td>
+</tr>
+<tr>
+<td>Source citations</td>
+<td style="text-align: right;">11</td>
+<td>MM+Ent, at_risk/churned</td>
+<td>"Requested by accounts that churned or went internal-only"</td>
+</tr>
+<tr>
+<td>Salesforce write-back</td>
+<td style="text-align: right;">9</td>
+<td>Ent healthy</td>
+<td><strong>"NOT most requested, most VISIBLE. Expansion, not retention"</strong></td>
+</tr>
+<tr>
+<td>Onboarding templates</td>
+<td style="text-align: right;">8</td>
+<td>SMB+MM low-activation</td>
+<td>"Accounts that never reached first value"</td>
+</tr>
+<tr>
+<td>Admin dashboard</td>
+<td style="text-align: right;">7</td>
+<td>Enterprise</td>
+<td>"Supports expansion/renewal in big logos"</td>
+</tr>
+<tr>
+<td>Weekly digest</td>
+<td style="text-align: right;">6</td>
+<td>All</td>
+<td>"Mirrors what CSMs do manually"</td>
+</tr>
+<tr>
+<td>Latency fix</td>
+<td style="text-align: right;">6</td>
+<td>Enterprise</td>
+<td>"Concentrated in heavy document users"</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td style="text-align: right;">5</td>
+<td>Mostly SMB</td>
+<td>"Rarely used where shipped at peers"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="parte-2-hipoteses-leituras-possiveis">Parte 2 — Hipóteses (leituras possíveis)</h2>
+<p>Cada hipótese: <strong>O que afirma · Evidência a favor · Evidência contra · Alvo · Impacto · Esforço · Fit com 90 dias.</strong></p>
+<h3 id="h1-ativacao-guiada-por-persona-d0d14-salva-mmsmb">H1. Ativação guiada por persona (D0–D14) salva MM+SMB</h3>
+<p><strong>Afirma:</strong> Levar o seat à "primeira tarefa relevante da função" em até 7 dias eleva FV@D7 → survival em MM/SMB.
+- <strong>A favor:</strong> C2 (sinal mais forte), C9 (morte em 1–2 semanas), C13 Cluster A, feature request "Onboarding templates", funnel C10 vaza na ativação.
+- <strong>Contra:</strong> Correlação ≠ causa. Pode haver confounders (persona já engajada ativa cedo). FV@D7 pode estar marcado por heurística enviesada.
+- <strong>Alvo:</strong> MM+SMB, 646 seats atuais + coortes futuras.
+- <strong>Impacto:</strong> Mover FV@D7 50% → 70% ≈ +3 pp survival em MM e SMB. ~20–32 seats salvos no pool atual.
+- <strong>Esforço:</strong> Médio (gerar starter prompts por persona, scaffolding leve, usa IA). ~1 squad em 90 dias.
+- <strong>Fit 90 dias:</strong> ✅ Alto. Leading indicator claro (FV@D7 rate).</p>
+<h3 id="h2-source-grounding-confidence-reduz-trust-collapse-mmenterprise">H2. Source-grounding + confidence reduz "trust collapse" (MM+Enterprise)</h3>
+<p><strong>Afirma:</strong> Mostrar fonte/trecho exato e sinal de confiança por resposta reduz <code>reported_quality_issue</code> e protege survival de quem já ativou.
+- <strong>A favor:</strong> C3 (quality issue negativo), C13 Cluster B, 11 contas pedindo citações, 10 de 20 tickets são accuracy/trust, CS note 1003 (marquee at_risk).
+- <strong>Contra:</strong> Problema de foundation (retrieval, calibration) — meses, não 90 dias. Difícil "mostrar" o momento em que usuário sente diferença no protótipo. Não ataca o churn de 1–2 semanas de MM/SMB (esses nem chegaram a ter trust).
+- <strong>Alvo:</strong> Enterprise (renewal protection) + MM at-risk que ativou.
+- <strong>Impacto:</strong> Em MM+SMB, se zerado quality_issue, survival sobe 5–8 pp (teto hipotético).
+- <strong>Esforço:</strong> Alto. Infra de retrieval/evaluation.
+- <strong>Fit 90 dias:</strong> ⚠️ Baixo. Candidato a "guardrail" ou "constraint explícita", não aposta.</p>
+<h3 id="h3-digest-de-re-engagement-produtizado-reativa-quem-nao-formou-habito">H3. Digest de re-engagement produtizado reativa quem não formou hábito</h3>
+<p><strong>Afirma:</strong> Email/in-app semanal com "valor da semana passada + 3 próximas coisas a tentar" reativa seats que caíram para uso baixo — replica o que CSM faz manual.
+- <strong>A favor:</strong> INT-02/09/14/18 ("sem a CSM eu esqueceria"), CS team pede, feature request "Weekly digest" (6 contas), C4 (CSM não move stat porque cobertura é desigual — ao produtizar, cobre todos).
+- <strong>Contra:</strong> Se seat nunca ativou, email não traz (C9 mostra morte em w1–w2). Pode ser <strong>subcomponente da H1</strong>, não aposta isolada.
+- <strong>Alvo:</strong> MM principalmente; SMB com qualificação.
+- <strong>Impacto:</strong> Difícil estimar sem baseline. Pode melhorar persistência a partir da w4.
+- <strong>Esforço:</strong> Baixo-Médio.
+- <strong>Fit 90 dias:</strong> ✅ Alto se combinado com H1.</p>
+<h3 id="h4-admin-dashboard-para-o-buyer-reduz-churn-em-enterprisemm">H4. Admin dashboard para o buyer reduz churn em Enterprise/MM</h3>
+<p><strong>Afirma:</strong> Dashboard que o champion/sponsor usa para "provar ROI internamente" protege renewal.
+- <strong>A favor:</strong> 7 feature requests (Enterprise), INT-04 ("basically sells the renewal"), nota interna "supports expansion/renewal in big logos".
+- <strong>Contra:</strong> Enterprise já tem 73% survival. Esta é uma alavanca de <strong>expansão/renewal</strong>, não de retenção de seat. Pode ser parte de C/D strategy.
+- <strong>Alvo:</strong> Enterprise sponsors + MM at-risk.
+- <strong>Impacto:</strong> Não mensurável em survival direto; plausível em renewal rate.
+- <strong>Esforço:</strong> Médio.
+- <strong>Fit 90 dias:</strong> ⚠️ Médio. Métrica de outcome diferente da que o case pede (survival de seat).</p>
+<h3 id="h5-feature-y-salesforce-write-back-e-expansao-nao-retencao">H5. Feature Y (Salesforce write-back) é expansão, não retenção</h3>
+<p><strong>Afirma:</strong> Construir Feature Y amplia expansão em Enterprise healthy mas não move retenção.
+- <strong>A favor:</strong> Nota interna explícita, requesters são healthy, Cluster C, INT-01/04 pedem para expandir.
+- <strong>Contra:</strong> Bonito politicamente. Fundadores podem gostar.
+- <strong>Alvo:</strong> Enterprise healthy.
+- <strong>Impacto em retenção:</strong> Essencialmente zero.
+- <strong>Impacto em expansão:</strong> Potencialmente alto (1006 e 1001 citam).
+- <strong>Fit 90 dias:</strong> ❌ como aposta de retenção. ✅ como "NOT pursue" no doc.</p>
+<h3 id="h6-latency-fix-e-problema-real-mas-segmentado">H6. Latency fix é problema real mas segmentado</h3>
+<p><strong>Afirma:</strong> Melhorar latência em docs longos reduz abandono em Enterprise heavy users.
+- <strong>A favor:</strong> TK-2007 (25–40s), 6 feature requests concentrados em Enterprise, INT-01 implícito.
+- <strong>Contra:</strong> Enterprise não é o alvo de retenção. Problema localizado. Engenharia pesada, difícil quadrar com 90 dias de PM.
+- <strong>Fit 90 dias:</strong> ❌ como aposta principal. ⚠️ como melhoria contínua.</p>
+<h3 id="h7-mobile-app-e-falso-sinal">H7. Mobile app é falso sinal</h3>
+<p><strong>Afirma:</strong> Pedido vem mas não é usado quando entregue (benchmark de peers).
+- <strong>A favor:</strong> Nota interna direta, 5 contas, mostly SMB.
+- <strong>Fit:</strong> ❌ Classic NOT pursue.</p>
+<h3 id="h8-bulk-export-e-falso-sinal-de-volume">H8. Bulk export é falso sinal de volume</h3>
+<p><strong>Afirma:</strong> Mais pedida (14 contas) mas "low intensity", convenience ask sem link com retenção.
+- <strong>A favor:</strong> Nota interna direta, pedido espalhado sem padrão de churn.
+- <strong>Fit:</strong> ❌ Classic NOT pursue — útil para mostrar que você não confunde volume com importância.</p>
+<h3 id="h9-csm-productization-substituir-ter-csm-pelo-valor-que-csm-entrega">H9. CSM productization: substituir "ter CSM" pelo valor que CSM entrega</h3>
+<p><strong>Afirma:</strong> CSM não move survival (C4) porque ter/não ter é binário barato — o que importa é a ação (check-in, nudge, recomendação). Produtizar essas ações funciona para todos.
+- <strong>A favor:</strong> C4, C13 (interviews explicitamente dizem "o email da CSM é o que me traz de volta"), CS team pede digest.
+- <strong>Contra:</strong> Risco de "humanizar fake" — se piora a experiência, aliena.
+- <strong>Overlap com H1 e H3:</strong> grande. Pode ser a mesma coisa.
+- <strong>Fit 90 dias:</strong> ✅ Médio-Alto se framing claro.</p>
+<h3 id="h10-exec-sponsor-e-condicao-nao-intervencao-mas-e-a-maior">H10. Exec sponsor é condição, não intervenção (mas é a maior Δ)</h3>
+<p><strong>Afirma:</strong> Sponsors fecham loop de adoção organizacional. Em MM, +20 pp Δ survival.
+- <strong>A favor:</strong> C5 em MM.
+- <strong>Contra:</strong> n=4 contas em MM com sponsor. Sponsor é seleção (quem fecha sponsor já tende a ser conta engajada). Produto não "cria" sponsor — isso é sales.
+- <strong>Fit 90 dias:</strong> ❌ não é intervenção de produto. Pode virar sinal de risco (contas sem sponsor merecem tratamento diferenciado).</p>
+<h3 id="h11-smb-self-serve-puro-ou-nada">H11. SMB = self-serve puro ou nada</h3>
+<p><strong>Afirma:</strong> CAC R$800, ARPU R$140/seat, 81% leak — qualquer solução com mão humana explode a economia. SMB precisa de ativação <strong>100% automática</strong> ou deve ser deprioritizada.
+- <strong>A favor:</strong> Unit economics, C10, C11 (9% CSM em SMB).
+- <strong>Contra:</strong> Dor altíssima; abandonar segmento é decisão GTM.
+- <strong>Implicação:</strong> SMB entra na aposta de ativação <strong>se</strong> ela for produto puro.</p>
+<h3 id="h12-buyer-user-causa-leak-de-contracted-onboarded">H12. "Buyer ≠ user" causa leak de contracted → onboarded</h3>
+<p><strong>Afirma:</strong> Em SMB/MM, quem compra não convoca time — seats contratados morrem antes de logar.
+- <strong>A favor:</strong> C10 (SMB 22% nunca onboarded; MM 23%), INT-10 ("couple used heavily, rest logged once"), CS 1071 (promo, nunca ativou).
+- <strong>Contra:</strong> Pode ser falha de GTM, não de produto.
+- <strong>Fit 90 dias:</strong> ⚠️ Mixed — superfície de ativação para buyer (convidar time guiado) resolve parte.</p>
+<h3 id="h13-enterprise-tem-curva-estavel-porque-tem-exec_sponsor-csm-comite">H13. Enterprise tem curva estável porque tem exec_sponsor + CSM + comitê</h3>
+<p><strong>Afirma:</strong> O "high retention" de Enterprise é consequência de GTM (sponsor+CSM+contrato grande), não do produto.
+- <strong>A favor:</strong> C11+C12 (86% sponsor, 65% CSM).
+- <strong>Contra:</strong> Não é testável com o pack. Hipótese explicativa.
+- <strong>Implicação:</strong> Replicar o "efeito sponsor/CSM" via produto é a aposta subjacente de várias hipóteses.</p>
+<hr />
+<h2 id="parte-3-mapa-de-correlacoes-cruzadas-interacoes">Parte 3 — Mapa de correlações cruzadas (interações)</h2>
+<ul>
+<li><strong>FV@D7 × quality_issue (MM+SMB):</strong> quem ativa + tem QI tem survival 34.9% vs quem ativa sem QI 42.5%. Qualidade <strong>destrói valor recém-conquistado</strong> → H1 sozinha pode não bastar se qualidade não melhora.</li>
+<li><strong>Sponsor × CSM:</strong> em SMB 0 overlap; em Enterprise forte overlap. GTM diferente por segmento.</li>
+<li><strong>Segment × churn timing:</strong> Enterprise morre tarde (trust/qualidade), MM/SMB cedo (ativação).</li>
+<li><strong>Onboarded seats × contracted (SMB):</strong> 85/381 contracted viram ativos. Dois gaps em série (onboarding + ativação).</li>
+</ul>
+<hr />
+<h2 id="parte-4-framework-de-priorizacao">Parte 4 — Framework de priorização</h2>
+<p>Para cada hipótese, 4 critérios:</p>
+<table>
+<thead>
+<tr>
+<th>H</th>
+<th>Impacto (seats/MRR)</th>
+<th>Evidência</th>
+<th>Esforço</th>
+<th>Fit 90 dias</th>
+<th>Fit "intervention, not foundation"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1 Ativação guiada</td>
+<td><strong>Alto</strong> (646 seats + coortes)</td>
+<td><strong>Forte</strong> (C2, C9, C13-A)</td>
+<td>Médio</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>H2 Source-grounding</td>
+<td>Médio (renewal)</td>
+<td>Forte (C3, C13-B)</td>
+<td>Alto</td>
+<td>❌</td>
+<td>❌ (foundation)</td>
+</tr>
+<tr>
+<td>H3 Digest produtizado</td>
+<td>Médio</td>
+<td>Média (C13, qual)</td>
+<td>Baixo</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>H4 Admin dashboard</td>
+<td>Médio (renewal Ent)</td>
+<td>Média</td>
+<td>Médio</td>
+<td>⚠️</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>H5 Feature Y</td>
+<td>Zero em retenção</td>
+<td>—</td>
+<td>—</td>
+<td>❌</td>
+<td>→ NOT pursue</td>
+</tr>
+<tr>
+<td>H6 Latency</td>
+<td>Baixo (Ent niche)</td>
+<td>Média</td>
+<td>Alto</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>H7 Mobile</td>
+<td>Zero</td>
+<td>—</td>
+<td>—</td>
+<td>❌</td>
+<td>→ NOT pursue</td>
+</tr>
+<tr>
+<td>H8 Bulk export</td>
+<td>Zero</td>
+<td>—</td>
+<td>—</td>
+<td>❌</td>
+<td>→ NOT pursue</td>
+</tr>
+<tr>
+<td>H9 CSM productization</td>
+<td>Alto (overlap H1+H3)</td>
+<td>Forte</td>
+<td>Médio</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>H10 Sponsor como sinal</td>
+<td>—</td>
+<td>Correlacional</td>
+<td>—</td>
+<td>GTM, não produto</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H11 SMB = self-serve</td>
+<td>Depende</td>
+<td>Forte (unit econ)</td>
+<td>—</td>
+<td>Constraint, não aposta</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H12 Buyer ≠ user</td>
+<td>Médio</td>
+<td>Média</td>
+<td>Baixo</td>
+<td>⚠️ (subset H1)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>H13 Enterprise = GTM</td>
+<td>Não testável</td>
+<td>Hipótese</td>
+<td>—</td>
+<td>Framing</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="parte-5-o-que-voce-precisa-decidir">Parte 5 — O que você precisa decidir</h2>
+<ol>
+<li><strong>Qual pool atacar:</strong> MM só, SMB só, ou MM+SMB? (H1/H3/H9 mudam de forma)</li>
+<li><strong>Aposta "simples" (H1 pura, D0–D14) ou "ambiciosa" (H1+H3+H9 integradas em "activation + retention engine")?</strong></li>
+<li><strong>H2 (trust) entra como:</strong> aposta paralela, constraint no doc, ou NOT pursue explícito?</li>
+<li><strong>NOT pursue:</strong> H5 (Feature Y) é a decisão mais política — mantém?</li>
+<li><strong>Impacto math se baseia em qual métrica:</strong> FV@D7 rate (leading) ou direct cohort survival w12 (outcome)?</li>
+</ol>
+<p><strong>Minha leitura (não decisão sua):</strong> H1+H3+H9 em MM primeiro, SMB como extensão se der self-serve puro. H2 como guardrail. H5+H7+H8 como NOT pursue explícito.</p>
+</body></html>
