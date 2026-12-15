@@ -12,9 +12,9 @@
 
 **Onde está o vazamento.** Dos 999 seats onboarded, 466 estão ativos e 533 foram perdidos; 82% das perdas são de Mid-Market (216) e SMB (223). O Enterprise perde 94 seats e mantém 73%: a pergunta dele é expansão, não retenção. Em Mid-Market, 43% dos seats perdidos saem na primeira semana, 69% em até três e 91% em até oito; depois da semana 8 a curva se achata (38% retidos na semana 8, cerca de 30% na semana 24).
 
-**O que move os números: o ritmo de uso.** Seats de Mid-Market observados por pelo menos oito semanas (n=310):
+**O que move os números: o ritmo de uso.** A tabela usa os 310 seats de Mid-Market que já tinham oito semanas ou mais desde o onboarding, isto é, que já tiveram tempo de mostrar se ficam. Seats mais novos ficam de fora porque ainda estão ativos só por serem novos.
 
-| Seats que… | Seats | Ativos na semana 8 |
+| Seats MM com 8+ semanas (n = 310), por ritmo de uso | Seats | Ativos na semana 8 |
 |---|---|---|
 | chegaram ao ritmo (mais de 10 ações por semana) | 87 | 91% |
 | não chegaram | 223 | 18% |
