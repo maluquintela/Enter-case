@@ -27,7 +27,7 @@ A alavanca da retenção está em Mid-Market, e é um ritmo de uso que precisa n
 
 ## 2. Onde vou focar (Where you will focus)
 
-**Por que este problema, e por que Mid-Market.** O problema é a perda de usuários nas primeiras semanas, e o segmento é Mid-Market. Foi a decisão mais difícil do caso, porque o SMB perde mais usuários em proporção. Comparei os três segmentos com os mesmos critérios (aba "Escolha de segmento", com todas as provas):
+O problema é que o Copilot não entra na rotina do usuário na primeira semana. O usuário novo de Mid-Market testa o produto, resolve uma tarefa e nada o faz voltar amanhã. Em três semanas, ele já foi embora: 7 em cada 10 saídas acontecem nesse prazo. Quem cria o hábito fica (91 em cada 100), e quem não cria quase sempre sai (só 18 em cada 100 ficam). Por isso a estratégia é resolver um problema real já na primeira sessão: entre os usuários com um bom primeiro resultado, 45 em cada 100 chegam ao hábito, contra 14 em cada 100 entre os que não têm. Mid-Market é onde essa perda mais pesa, como mostra a comparação dos três segmentos (aba "Escolha de segmento", com todas as provas):
 
 | | Mid-Market | SMB | Enterprise |
 |---|---|---|---|
