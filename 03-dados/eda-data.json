@@ -1,0 +1,525 @@
+{
+  "cohort_by_segment": {
+    "Enterprise": {
+      "w4": 0.904,
+      "w8": 0.821,
+      "w12": 0.771,
+      "w24": 0.701
+    },
+    "Mid-Market": {
+      "w4": 0.502,
+      "w8": 0.363,
+      "w12": 0.349,
+      "w24": 0.305
+    },
+    "SMB": {
+      "w4": 0.355,
+      "w8": 0.272,
+      "w12": 0.259,
+      "w24": 0.234
+    },
+    "All": {
+      "w4": 0.533,
+      "w8": 0.429,
+      "w12": 0.411,
+      "w24": 0.371
+    }
+  },
+  "cohort_over_time": {
+    "months": [
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05"
+    ],
+    "w4": [
+      0.438,
+      0.568,
+      0.422,
+      0.372,
+      0.574,
+      0.55,
+      0.513,
+      0.518,
+      0.641,
+      0.569,
+      0.7,
+      0.691,
+      0.719,
+      0.618,
+      0.729,
+      0.842,
+      null
+    ],
+    "w8": [
+      0.312,
+      0.486,
+      0.333,
+      0.233,
+      0.426,
+      0.45,
+      0.397,
+      0.446,
+      0.59,
+      0.523,
+      0.52,
+      0.564,
+      0.453,
+      0.436,
+      0.559,
+      null,
+      null
+    ],
+    "w12": [
+      0.312,
+      0.486,
+      0.333,
+      0.233,
+      0.377,
+      0.417,
+      0.372,
+      0.434,
+      0.564,
+      0.508,
+      0.48,
+      0.545,
+      0.438,
+      0.436,
+      null,
+      null,
+      null
+    ],
+    "w24": [
+      0.312,
+      0.459,
+      0.311,
+      0.233,
+      0.344,
+      0.3,
+      0.359,
+      0.422,
+      0.5,
+      0.385,
+      0.46,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "pools": [
+    {
+      "segment": "Enterprise",
+      "logos": 14,
+      "contracted": 468,
+      "onboarded": 353,
+      "active": 259,
+      "mrr": 103920,
+      "mrr_contracted": 112320
+    },
+    {
+      "segment": "Mid-Market",
+      "logos": 30,
+      "contracted": 453,
+      "onboarded": 350,
+      "active": 134,
+      "mrr": 64980,
+      "mrr_contracted": 81540
+    },
+    {
+      "segment": "SMB",
+      "logos": 72,
+      "contracted": 381,
+      "onboarded": 296,
+      "active": 73,
+      "mrr": 30240,
+      "mrr_contracted": 53340
+    }
+  ],
+  "funnel": [
+    {
+      "segment": "Enterprise",
+      "contracted": 468,
+      "onboarded": 353,
+      "active": 259
+    },
+    {
+      "segment": "Mid-Market",
+      "contracted": 453,
+      "onboarded": 350,
+      "active": 134
+    },
+    {
+      "segment": "SMB",
+      "contracted": 381,
+      "onboarded": 296,
+      "active": 73
+    }
+  ],
+  "signals": {
+    "first_value_by_day7": {
+      "Enterprise": {
+        "true": 0.778,
+        "false": 0.65,
+        "n_true": 230,
+        "n_false": 123
+      },
+      "Mid-Market": {
+        "true": 0.469,
+        "false": 0.297,
+        "n_true": 175,
+        "n_false": 175
+      },
+      "SMB": {
+        "true": 0.322,
+        "false": 0.167,
+        "n_true": 152,
+        "n_false": 144
+      }
+    },
+    "has_csm": {
+      "Enterprise": {
+        "true": 0.736,
+        "false": 0.73,
+        "n_true": 231,
+        "n_false": 122
+      },
+      "Mid-Market": {
+        "true": 0.365,
+        "false": 0.393,
+        "n_true": 126,
+        "n_false": 224
+      },
+      "SMB": {
+        "true": 0.214,
+        "false": 0.25,
+        "n_true": 28,
+        "n_false": 268
+      }
+    },
+    "exec_sponsor": {
+      "Enterprise": {
+        "true": 0.738,
+        "false": 0.708,
+        "n_true": 305,
+        "n_false": 48
+      },
+      "Mid-Market": {
+        "true": 0.561,
+        "false": 0.359,
+        "n_true": 41,
+        "n_false": 309
+      },
+      "SMB": {
+        "true": 0.355,
+        "false": 0.234,
+        "n_true": 31,
+        "n_false": 265
+      }
+    },
+    "uses_feature_x": {
+      "Enterprise": {
+        "true": 0.742,
+        "false": 0.7,
+        "n_true": 283,
+        "n_false": 70
+      },
+      "Mid-Market": {
+        "true": 0.439,
+        "false": 0.358,
+        "n_true": 107,
+        "n_false": 243
+      },
+      "SMB": {
+        "true": 0.316,
+        "false": 0.223,
+        "n_true": 76,
+        "n_false": 220
+      }
+    },
+    "reported_quality_issue": {
+      "Enterprise": {
+        "true": 0.721,
+        "false": 0.747,
+        "n_true": 183,
+        "n_false": 170
+      },
+      "Mid-Market": {
+        "true": 0.343,
+        "false": 0.41,
+        "n_true": 140,
+        "n_false": 210
+      },
+      "SMB": {
+        "true": 0.188,
+        "false": 0.269,
+        "n_true": 80,
+        "n_false": 216
+      }
+    }
+  },
+  "churn_timing": {
+    "labels": [
+      "1w",
+      "2w",
+      "3-4w",
+      "5-8w",
+      "9-12w",
+      "13-24w",
+      "25w+"
+    ],
+    "data": {
+      "Enterprise": [
+        0,
+        15,
+        14,
+        32,
+        8,
+        15,
+        10
+      ],
+      "Mid-Market": [
+        0,
+        93,
+        56,
+        48,
+        5,
+        9,
+        5
+      ],
+      "SMB": [
+        0,
+        116,
+        70,
+        24,
+        2,
+        6,
+        5
+      ]
+    }
+  },
+  "survival_by_seg": {
+    "Enterprise": {
+      "active": 259,
+      "churned": 94,
+      "rate": 0.734
+    },
+    "Mid-Market": {
+      "active": 134,
+      "churned": 216,
+      "rate": 0.383
+    },
+    "SMB": {
+      "active": 73,
+      "churned": 223,
+      "rate": 0.247
+    }
+  },
+  "engagement": {
+    "months": [
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05"
+    ],
+    "active_seats": [
+      15,
+      45,
+      69,
+      80,
+      113,
+      142,
+      186,
+      219,
+      242,
+      265,
+      285,
+      311,
+      345,
+      364,
+      380,
+      402,
+      466
+    ],
+    "new_seats": [
+      16,
+      37,
+      45,
+      43,
+      61,
+      60,
+      78,
+      83,
+      78,
+      65,
+      50,
+      55,
+      64,
+      55,
+      59,
+      57,
+      93
+    ],
+    "actions": [
+      443,
+      1889,
+      3280,
+      3970,
+      5635,
+      7103,
+      9025,
+      11527,
+      14237,
+      15860,
+      17133,
+      19132,
+      21416,
+      22691,
+      24402,
+      27848,
+      33345
+    ]
+  },
+  "acct_status": {
+    "Enterprise": {
+      "at_risk": 0,
+      "churned": 0,
+      "healthy": 14
+    },
+    "Mid-Market": {
+      "at_risk": 16,
+      "churned": 1,
+      "healthy": 13
+    },
+    "SMB": {
+      "at_risk": 38,
+      "churned": 17,
+      "healthy": 17
+    }
+  },
+  "ticket_categories": {
+    "accuracy": 4,
+    "wrong answer": 4,
+    "confusing": 3,
+    "trust": 3,
+    "onboarding": 3,
+    "integration": 2,
+    "latency": 1
+  },
+  "feature_requests": [
+    {
+      "request": "Salesforce / CRM write-back ('Feature Y')",
+      "accounts_requesting": 9
+    },
+    {
+      "request": "Source citations / confidence on every answer",
+      "accounts_requesting": 11
+    },
+    {
+      "request": "Onboarding starter prompts / templates by role",
+      "accounts_requesting": 8
+    },
+    {
+      "request": "Weekly value digest / re-engagement email",
+      "accounts_requesting": 6
+    },
+    {
+      "request": "Bulk export to Excel",
+      "accounts_requesting": 14
+    },
+    {
+      "request": "Mobile app",
+      "accounts_requesting": 5
+    },
+    {
+      "request": "Admin usage dashboard for buyers",
+      "accounts_requesting": 7
+    },
+    {
+      "request": "Faster responses on long documents",
+      "accounts_requesting": 6
+    }
+  ],
+  "churn_median": {
+    "Enterprise": 6,
+    "Mid-Market": 2,
+    "SMB": 1
+  },
+  "impact": {
+    "Mid-Market": {
+      "cur_fv_rate": 0.5,
+      "cur_survival": 0.383,
+      "p_active_if_fv": 0.469,
+      "p_active_if_nofv": 0.297,
+      "sim_60": 0.4,
+      "sim_70": 0.417,
+      "sim_80": 0.434
+    },
+    "SMB": {
+      "cur_fv_rate": 0.514,
+      "cur_survival": 0.247,
+      "p_active_if_fv": 0.322,
+      "p_active_if_nofv": 0.167,
+      "sim_60": 0.26,
+      "sim_70": 0.276,
+      "sim_80": 0.291
+    },
+    "Enterprise": {
+      "cur_fv_rate": 0.652,
+      "cur_survival": 0.734,
+      "p_active_if_fv": 0.778,
+      "p_active_if_nofv": 0.65,
+      "sim_60": 0.727,
+      "sim_70": 0.74,
+      "sim_80": 0.753
+    }
+  },
+  "ue": {
+    "Seat price \u2014 Enterprise (R$/seat/mo)": 240,
+    "Seat price \u2014 Mid-Market (R$/seat/mo)": 180,
+    "Seat price \u2014 SMB (R$/seat/mo)": 140,
+    "Blended ARPU per active seat (R$/mo)": 207.1,
+    "Total active seats (extract)": 466,
+    "Total onboarded seats (12 mo)": 999,
+    "Current billed MRR (R$)": 199140,
+    "Gross margin (%)": 72,
+    "CAC per logo \u2014 Enterprise (R$)": 45000,
+    "CAC per logo \u2014 Mid-Market (R$)": 6000,
+    "CAC per logo \u2014 SMB (R$)": 800,
+    "Avg contract length (months)": 12,
+    "Seat survival rate \u2014 mature logos >=12mo (active/onboarded, %)": 29.2,
+    "Logo gross retention \u2014 mature logos >=12mo (% not lapsed, %)": 62.5,
+    "Logos \u2014 total": 116,
+    "Logos \u2014 healthy": 44,
+    "Logos \u2014 at risk": 54,
+    "Logos \u2014 churned (lapsed, past renewal)": 18
+  }
+}

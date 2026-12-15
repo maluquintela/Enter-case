@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>EDA Dashboard — Shift Copilot</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+<style>
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 1500px; margin: 0 auto; padding: 32px 24px; background: #fafafa; color: #1a1a1a; line-height: 1.5; }
+h1 { font-size: 28px; margin: 0 0 4px; }
+.sub { color: #666; font-size: 14px; margin-bottom: 32px; }
+.block { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 24px; margin-bottom: 20px; display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
+.block > .body { min-width: 0; }
+.block > .notes { border-left: 1px solid #eee; padding-left: 20px; display: flex; flex-direction: column; }
+.notes label { font-size: 12px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.notes .editor { flex: 1; min-height: 280px; border: 1px solid #ddd; border-radius: 6px; padding: 10px 12px; font-family: inherit; font-size: 13px; line-height: 1.5; background: #fcfcfc; overflow-y: auto; outline: none; white-space: pre-wrap; }
+.notes .editor:focus { border-color: #2563eb; background: white; }
+.notes .editor:empty::before { content: attr(data-placeholder); color: #aaa; }
+.notes .editor mark { padding: 1px 3px; border-radius: 2px; }
+.notes .saved { font-size: 11px; color: #10b981; margin-top: 6px; height: 14px; }
+.toolbar { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; align-items: center; }
+.toolbar button { font-size: 12px; padding: 3px 8px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer; min-width: 24px; }
+.toolbar button:hover { background: #f0f0f0; }
+.toolbar button.bold { font-weight: 700; }
+.toolbar .swatch { width: 20px; height: 20px; padding: 0; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; }
+.toolbar .swatch:hover { transform: scale(1.1); }
+.toolbar .divider { width: 1px; height: 18px; background: #ddd; margin: 0 4px; }
+.notes-actions { margin-top: 8px; display: flex; gap: 8px; }
+.notes-actions button { font-size: 12px; padding: 4px 10px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer; }
+.notes-actions button:hover { background: #f5f5f5; }
+@media (max-width: 1100px) { .block { grid-template-columns: 1fr; } .block > .notes { border-left: none; border-top: 1px solid #eee; padding-left: 0; padding-top: 16px; } }
+.block h2 { font-size: 18px; margin: 0 0 4px; color: #0a0a0a; }
+.block .q { color: #666; font-size: 13px; font-style: italic; margin-bottom: 16px; }
+.reading { background: #fff8e1; border-left: 3px solid #f5b800; padding: 12px 16px; margin-top: 16px; font-size: 14px; }
+.reading strong { color: #8a6a00; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.chart-wrap { position: relative; height: 320px; }
+.chart-wrap.tall { height: 380px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #f6f6f6; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-right: 6px; }
+.b-high { background: #d4edda; color: #155724; }
+.b-med { background: #fff3cd; color: #856404; }
+.b-low { background: #f8d7da; color: #721c24; }
+.toc { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+.toc ol { margin: 8px 0 0 20px; padding: 0; font-size: 14px; }
+.toc a { color: #0066cc; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.top-actions { margin-bottom: 16px; }
+.top-actions button { font-size: 13px; padding: 6px 14px; border: 1px solid #2563eb; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; }
+.top-actions button:hover { background: #1e40af; }
+</style>
+</head>
+<body>
+<h1>EDA Dashboard — Shift Copilot</h1>
+<div class="sub">Extração 2026-05-31 · 116 logos · 999 seats · 17 meses de histórico</div>
+
+<div class="top-actions">
+  <button onclick="exportNotes()">Exportar todas as anotações (.md)</button>
+</div>
+
+<div class="toc">
+<strong>Mapa:</strong>
+<ol>
+  <li><a href="#p1">Onde está a retenção hoje (coorte × segmento)</a></li>
+  <li><a href="#p2">Qual pool importa mais (peso × dor)</a></li>
+  <li><a href="#p3">Gap contracted → onboarded → active</a></li>
+  <li><a href="#p4">Sinais correlacionados com survival</a></li>
+  <li><a href="#p5">Momento que mais mata (churn timing)</a></li>
+  <li><a href="#p6">Triangulação qualitativa</a></li>
+  <li><a href="#p7">Qualidade dos dados — o que confiar</a></li>
+  <li><a href="#p8">Baseline do modelo de impacto (90 dias)</a></li>
+  <li><a href="#p9">Distribuição de exec_sponsor por segmento</a></li>
+</ol>
+</div>
+
+<div class="block" id="p1">
+  <div class="body">
+    <h2>1. Onde está a retenção hoje</h2>
+    <div class="q">Curva de retenção por coorte e segmento (w4 → w24). Onde cai mais forte?</div>
+    <div class="grid-2">
+      <div><div class="chart-wrap"><canvas id="c_cohort"></canvas></div></div>
+      <div><div class="chart-wrap"><canvas id="c_cohort_time"></canvas></div></div>
+    </div>
+    <div class="reading"><strong>Leitura:</strong> Enterprise retém 70% em w24; Mid-Market colapsa de 50% em w4 para 30% em w24; SMB nunca passa de 36% nem no w4. <strong>A queda mais abrupta é entre w4 e w8</strong> em MM/SMB — ou seja, o leak acontece antes de virar hábito, não no fim do contrato.</div>
+  </div>
+  <div class="notes">
+    <label for="n1">Anotações</label>
+    <textarea id="n1" data-key="notes-p1" placeholder="Suas notas sobre este bloco..."></textarea>
+    <div class="saved" id="s1"></div>
+    <div class="notes-actions"><button onclick="clearNote('p1')">Limpar</button></div>
+  </div>
+</div>
+
+<div class="block" id="p2">
+  <div class="body">
+    <h2>2. Qual pool importa mais</h2>
+    <div class="q">Peso em seats × peso em MRR × tamanho da dor. A alavanca está no produto dos três.</div>
+    <div class="grid-2">
+      <div><div class="chart-wrap"><canvas id="c_pool_seats"></canvas></div></div>
+      <div><div class="chart-wrap"><canvas id="c_pool_mrr"></canvas></div></div>
+    </div>
+    <div class="reading"><strong>Leitura:</strong> SMB tem 62% dos logos mas só 15% do MRR — CAC baixo (R$800) exige self-serve. Mid-Market é o <strong>alvo mais denso</strong>: 33% do MRR, 62% de dor, 16 contas at_risk prestes a renovar. Enterprise = 52% do MRR mas sem dor de retenção; é alavanca de <strong>expansão</strong>.</div>
+  </div>
+  <div class="notes">
+    <label for="n2">Anotações</label>
+    <textarea id="n2" data-key="notes-p2" placeholder="Suas notas sobre este bloco..."></textarea>
+    <div class="saved" id="s2"></div>
+    <div class="notes-actions"><button onclick="clearNote('p2')">Limpar</button></div>
+  </div>
+</div>
+
+<div class="block" id="p3">
+  <div class="body">
+    <h2>3. Gap contracted → onboarded → active</h2>
+    <div class="q">Onde cada segmento perde seats no funil.</div>
+    <div class="chart-wrap tall"><canvas id="c_funnel"></canvas></div>
+    <div class="reading"><strong>Leitura:</strong> Em Enterprise só 25% dos seats contratados somem no funil; em SMB, <strong>81% nunca viram "active"</strong> (381 contratados → 73 ativos). O leak é duplo: onboarding (contracted → onboarded) + ativação (onboarded → active). SMB vaza mais no onboarding; MM vaza mais na ativação.</div>
+  </div>
+  <div class="notes">
+    <label for="n3">Anotações</label>
+    <textarea id="n3" data-key="notes-p3" placeholder="Suas notas sobre este bloco..."></textarea>
+    <div class="saved" id="s3"></div>
+    <div class="notes-actions"><button onclick="clearNote('p3')">Limpar</button></div>
+  </div>
+</div>
+
+<div class="block" id="p4">
+  <div class="body">
+    <h2>4. Sinais correlacionados com survival</h2>
+    <div class="q">Qual flag divide a curva de forma clara? (correlação, não causa)</div>
+    <div class="grid-2">
+      <div><div class="chart-wrap tall"><canvas id="c_fv"></canvas></div></div>
+      <div><div class="chart-wrap tall"><canvas id="c_other_signals"></canvas></div></div>
+    </div>
+    <div class="reading"><strong>Leitura:</strong> <strong>first_value_by_day7 é o sinal mais forte</strong>: +15–17 pp de survival em MM/SMB. CSM não move MM (identical com/sem). Exec sponsor dá +20 pp em MM mas só 12% dos seats têm. Quality issue derruba survival mesmo em quem ativou. Em Enterprise, nada discrimina forte — todos sobrevivem.</div>
+  </div>
+  <div class="notes">
+    <label for="n4">Anotações</label>
+    <textarea id="n4" data-key="notes-p4" placeholder="Suas notas sobre este bloco..."></textarea>
+    <div class="saved" id="s4"></div>
+    <div class="notes-actions"><button onclick="clearNote('p4')">Limpar</button></div>
+  </div>
+</div>
+
+<div class="block" id="p5">
+  <div class="body">
+    <h2>5. Momento do ciclo de vida que mais mata</h2>
+    <div class="q">Quando as pessoas morrem? Onboarding, w2–4, ou renewal?</div>
+    <div class="chart-wrap tall"><canvas id="c_churn_timing"></canvas></div>
+    <div class="reading"><strong>Leitura:</strong> Mediana de weeks_active no churn: <strong>SMB 1 semana, MM 2 semanas, Enterprise 6 semanas</strong>. SMB e MM morrem antes de virar hábito — a janela D0–D14 é onde a batalha é vencida ou perdida. Enterprise que morre, morre tarde (perfil diferente — provavelmente trust/qualidade).</div>
+  </div>
+  <div class="notes">
+    <label for="n5">Anotações</label>
+    <textarea id="n5" data-key="notes-p5" placeholder="Suas notas sobre este bloco..."></textarea>
+    <div class="saved" id="s5"></div>
+    <div class="notes-actions"><button onclick="clearNote('p5')">Limpar</button></div>
+  </div>
+</div>
+
+<div class="block" id="p6">
+  <div class="body">
+    <h2>6. Triangulação qualitativa</h2>
+    <div class="q">O que tickets, CS notes, interviews e feature requests dizem sobre os segmentos piores no quantitativo?</div>
+    <div class="grid-2">
+      <div><div class="chart-wrap"><canvas id="c_tickets"></canvas></div></div>
+      <div><div class="chart-wrap"><canvas id="c_requests"></canvas></div></div>
+    </div>
+    <div class="reading"><strong>Leitura:</strong> Dois temas dominam o texto: <strong>"blank canvas / no first value"</strong> (Cluster A, bate com FV@D7 baixo em MM/SMB) e <strong>"trust broken by hallucination"</strong> (Cluster B, bate com reported_quality_issue). Feature Y (Salesforce write-back) vem de contas <em>healthy/expanding</em> Enterprise — "<strong>most visible, not tied to retention</strong>" (nota interna). Bulk export: alto count, baixa intensidade.</div>
+  </div>
+  <div class="notes">
+    <label for="n6">Anotações</label>
+    <textarea id="n6" data-key="notes-p6" placeholder="Suas notas sobre este bloco..."></textarea>
+    <div class="saved" id="s6"></div>
+    <div class="notes-actions"><button onclick="clearNote('p6')">Limpar</button></div>
+  </div>
+</div>
+
+<div class="block" id="p7">
+  <div class="body">
+    <h2>7. Qualidade dos dados — o que confiar</h2>
+    <div class="q">Cada aba tem caveat. O que normalizar, o que descartar como base-rate?</div>
+    <table>
+      <tr><th>Aba</th><th>Confiança</th><th>Nota prática</th></tr>
+      <tr><td>accounts</td><td><span class="badge b-high">Alta</span></td><td>Schema limpo. account_status "aplicado inconsistentemente no passado" — usar direcional.</td></tr>
+      <tr><td>seats</td><td><span class="badge b-high">Alta</span></td><td>Segment sujo (ENT/MM/Smb/Mid Market) — normalizei para 3. 23 nulos em last_active_date.</td></tr>
+      <tr><td>cohort_retention</td><td><span class="badge b-med">Média</span></td><td>Compilado por analista que saiu, não re-validado. Enterprise só existe a partir de 2025-05.</td></tr>
+      <tr><td>engagement_trends</td><td><span class="badge b-med">Média</span></td><td>total_actions_est é estimativa. Direcional, útil para trend.</td></tr>
+      <tr><td>support_tickets</td><td><span class="badge b-low">Baixa p/ base-rate</span></td><td>Amostra 3 meses, hand-typed. Usar para <em>cores de dor</em>, não contagem.</td></tr>
+      <tr><td>cs_churn_notes</td><td><span class="badge b-low">Baixa</span></td><td>Subjetivo, 12 notas. Ótimo para triangular.</td></tr>
+      <tr><td>user_interviews</td><td><span class="badge b-low">Baixa p/ base-rate</span></td><td>"Research-selected, NOT random". Cruzar fala × account data.</td></tr>
+      <tr><td>feature_requests</td><td><span class="badge b-med">Média</span></td><td>Contagens aproximadas. internal_note já traz leitura editorial.</td></tr>
+      <tr><td>unit_economics</td><td><span class="badge b-high">Alta</span></td><td>Benchmarks são estimativas internas. Seat survival ≠ NRR.</td></tr>
+    </table>
+    <div class="reading"><strong>Leitura:</strong> Para quant forte: <em>accounts, seats, unit_economics</em>. Para trend direcional: <em>cohort, engagement</em>. Para cores/dor: <em>tickets, cs_notes, interviews, requests</em> — nunca como base-rate.</div>
+  </div>
+  <div class="notes">
+    <label for="n7">Anotações</label>
+    <textarea id="n7" data-key="notes-p7" placeholder="Suas notas sobre este bloco..."></textarea>
+    <div class="saved" id="s7"></div>
+    <div class="notes-actions"><button onclick="clearNote('p7')">Limpar</button></div>
+  </div>
+</div>
+
+<div class="block" id="p8">
+  <div class="body">
+    <h2>8. Baseline do modelo de impacto (90 dias)</h2>
+    <div class="q">Números que alimentam a planilha: survival hoje, FV@D7 hoje, ARPU, pool.</div>
+    <div class="chart-wrap tall"><canvas id="c_impact"></canvas></div>
+    <table>
+      <tr><th>Segment</th><th class="num">Survival hoje</th><th class="num">FV@D7 hoje</th><th class="num">p(active|FV)</th><th class="num">p(active|~FV)</th><th class="num">FV→70%</th><th class="num">FV→80%</th></tr>
+      <tr><td>Mid-Market</td><td class="num">38.3%</td><td class="num">50.0%</td><td class="num">46.9%</td><td class="num">29.7%</td><td class="num"><strong>41.7% (+3.4pp)</strong></td><td class="num">43.4% (+5.1pp)</td></tr>
+      <tr><td>SMB</td><td class="num">24.7%</td><td class="num">51.4%</td><td class="num">32.2%</td><td class="num">16.7%</td><td class="num"><strong>27.6% (+2.9pp)</strong></td><td class="num">29.1% (+4.4pp)</td></tr>
+      <tr><td>Enterprise</td><td class="num">73.4%</td><td class="num">65.2%</td><td class="num">77.8%</td><td class="num">65.0%</td><td class="num">74.0% (+0.6pp)</td><td class="num">75.3% (+1.9pp)</td></tr>
+    </table>
+    <div class="reading"><strong>Leitura:</strong> Mover FV@D7 de 50% → 70% em MM+SMB gera ~3 pp de survival em cada, ≈ 20–32 seats salvos no pool atual (sem contar coortes futuras). ARPU R$207, GM 72%, contratos 12 meses — <strong>valor presente de cada seat salvo ≈ R$1.8k em 12 meses × 0.72 margem</strong>. Efeito composto com novas coortes.</div>
+  </div>
+  <div class="notes">
+    <label for="n8">Anotações</label>
+    <textarea id="n8" data-key="notes-p8" placeholder="Suas notas sobre este bloco..."></textarea>
+    <div class="saved" id="s8"></div>
+    <div class="notes-actions"><button onclick="clearNote('p8')">Limpar</button></div>
+  </div>
+</div>
+
+<div class="block" id="p9">
+  <div class="body">
+    <h2>9. Distribuição de <code>exec_sponsor</code> por segmento</h2>
+    <div class="q">Cobertura, tamanho das contas, consistência entre abas e cruzamento com has_csm. Sem leitura causal.</div>
+
+    <div class="grid-2">
+      <div><div class="chart-wrap"><canvas id="c_sp_acc"></canvas></div></div>
+      <div><div class="chart-wrap"><canvas id="c_sp_seats"></canvas></div></div>
+    </div>
+
+    <h3 style="font-size:14px; margin-top:20px;">Contas e seats com sponsor</h3>
+    <table>
+      <tr><th>Segment</th><th class="num">n contas</th><th class="num">% contas c/ sp</th><th class="num">n seats</th><th class="num">% seats c/ sp</th></tr>
+      <tr><td>Enterprise</td><td class="num">14</td><td class="num"><strong>85.7%</strong></td><td class="num">353</td><td class="num"><strong>86.4%</strong></td></tr>
+      <tr><td>Mid-Market</td><td class="num">30</td><td class="num">13.3%</td><td class="num">350</td><td class="num">11.7%</td></tr>
+      <tr><td>SMB</td><td class="num">72</td><td class="num">8.3%</td><td class="num">296</td><td class="num">10.5%</td></tr>
+      <tr><td><strong>Total</strong></td><td class="num"><strong>116</strong></td><td class="num"><strong>19.0%</strong></td><td class="num"><strong>999</strong></td><td class="num"><strong>37.7%</strong></td></tr>
+    </table>
+
+    <h3 style="font-size:14px; margin-top:20px;">Tamanho mediano das contas: com sponsor vs. sem sponsor</h3>
+    <table>
+      <tr><th>Segment</th><th>Grupo</th><th class="num">n</th><th class="num">Mediana seats contratados</th><th class="num">Mediana MRR (R$)</th></tr>
+      <tr><td rowspan="2">Enterprise</td><td>Com sponsor</td><td class="num">12</td><td class="num">37.5</td><td class="num">9.000</td></tr>
+      <tr><td>Sem sponsor</td><td class="num">2</td><td class="num">34.0</td><td class="num">8.160</td></tr>
+      <tr><td rowspan="2">Mid-Market</td><td>Com sponsor</td><td class="num">4</td><td class="num">12.5</td><td class="num">2.250</td></tr>
+      <tr><td>Sem sponsor</td><td class="num">26</td><td class="num">16.5</td><td class="num">2.970</td></tr>
+      <tr><td rowspan="2">SMB</td><td>Com sponsor</td><td class="num">6</td><td class="num">6.0</td><td class="num">840</td></tr>
+      <tr><td>Sem sponsor</td><td class="num">66</td><td class="num">5.0</td><td class="num">700</td></tr>
+    </table>
+
+    <h3 style="font-size:14px; margin-top:20px;">Consistência accounts ↔ seats</h3>
+    <table>
+      <tr><th>Segment</th><th class="num">n seats</th><th class="num">Inconsistentes</th><th class="num">%</th></tr>
+      <tr><td>Enterprise</td><td class="num">353</td><td class="num">0</td><td class="num">0.0%</td></tr>
+      <tr><td>Mid-Market</td><td class="num">350</td><td class="num">0</td><td class="num">0.0%</td></tr>
+      <tr><td>SMB</td><td class="num">296</td><td class="num">0</td><td class="num">0.0%</td></tr>
+    </table>
+
+    <h3 style="font-size:14px; margin-top:20px;">Cruzamento <code>exec_sponsor</code> × <code>has_csm</code> (contas)</h3>
+    <div class="grid-2" style="margin-top:12px;">
+      <div>
+        <strong style="font-size:13px;">Enterprise (n=14)</strong>
+        <table style="margin-top:4px;">
+          <tr><th></th><th class="num">CSM=F</th><th class="num">CSM=T</th><th class="num">Total</th></tr>
+          <tr><td>sp=F</td><td class="num">2</td><td class="num">0</td><td class="num">2</td></tr>
+          <tr><td>sp=T</td><td class="num">3</td><td class="num">9</td><td class="num">12</td></tr>
+        </table>
+      </div>
+      <div>
+        <strong style="font-size:13px;">Mid-Market (n=30)</strong>
+        <table style="margin-top:4px;">
+          <tr><th></th><th class="num">CSM=F</th><th class="num">CSM=T</th><th class="num">Total</th></tr>
+          <tr><td>sp=F</td><td class="num">16</td><td class="num">10</td><td class="num">26</td></tr>
+          <tr><td>sp=T</td><td class="num">2</td><td class="num">2</td><td class="num">4</td></tr>
+        </table>
+      </div>
+      <div>
+        <strong style="font-size:13px;">SMB (n=72)</strong>
+        <table style="margin-top:4px;">
+          <tr><th></th><th class="num">CSM=F</th><th class="num">CSM=T</th><th class="num">Total</th></tr>
+          <tr><td>sp=F</td><td class="num">59</td><td class="num">7</td><td class="num">66</td></tr>
+          <tr><td>sp=T</td><td class="num">6</td><td class="num">0</td><td class="num">6</td></tr>
+        </table>
+      </div>
+      <div style="font-size:12px; color:#666; align-self:center;">
+        <strong>Premissas:</strong>
+        <ul style="padding-left:18px; margin:6px 0;">
+          <li>Segment em <code>seats</code> normalizado (6 variantes → 3); 16 seats afetados.</li>
+          <li>Tamanho via <code>contracted_seats</code>/<code>mrr_contracted</code>.</li>
+          <li>Consistência: seat.exec_sponsor == account.exec_sponsor via account_id.</li>
+          <li>Nada ponderado pelo tamanho da conta.</li>
+          <li>Sem leitura causal.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reading"><strong>Leitura factual:</strong> Cobertura de sponsor concentrada em Enterprise (86%), rara em MM/SMB (13%/8%). Tamanho mediano das contas com vs. sem sponsor é <strong>similar dentro do segmento</strong> — diferenças pequenas e amostras de MM/SMB mínimas (n=4 e n=6). Consistência accounts↔seats é <strong>100%</strong>. SMB tem <strong>zero contas</strong> com sponsor e CSM simultaneamente.</div>
+  </div>
+  <div class="notes">
+    <label for="n9">Anotações</label>
+    <textarea id="n9" data-key="notes-p9" placeholder="Suas notas sobre este bloco..."></textarea>
+    <div class="saved" id="s9"></div>
+    <div class="notes-actions"><button onclick="clearNote('p9')">Limpar</button></div>
+  </div>
+</div>
+
+<script>
+const D = {
+  "cohort_by_segment": {
+    "Enterprise": {
+      "w4": 0.904,
+      "w8": 0.821,
+      "w12": 0.771,
+      "w24": 0.701
+    },
+    "Mid-Market": {
+      "w4": 0.502,
+      "w8": 0.363,
+      "w12": 0.349,
+      "w24": 0.305
+    },
+    "SMB": {
+      "w4": 0.355,
+      "w8": 0.272,
+      "w12": 0.259,
+      "w24": 0.234
+    },
+    "All": {
+      "w4": 0.533,
+      "w8": 0.429,
+      "w12": 0.411,
+      "w24": 0.371
+    }
+  },
+  "cohort_over_time": {
+    "months": [
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05"
+    ],
+    "w4": [
+      0.438,
+      0.568,
+      0.422,
+      0.372,
+      0.574,
+      0.55,
+      0.513,
+      0.518,
+      0.641,
+      0.569,
+      0.7,
+      0.691,
+      0.719,
+      0.618,
+      0.729,
+      0.842,
+      null
+    ],
+    "w8": [
+      0.312,
+      0.486,
+      0.333,
+      0.233,
+      0.426,
+      0.45,
+      0.397,
+      0.446,
+      0.59,
+      0.523,
+      0.52,
+      0.564,
+      0.453,
+      0.436,
+      0.559,
+      null,
+      null
+    ],
+    "w12": [
+      0.312,
+      0.486,
+      0.333,
+      0.233,
+      0.377,
+      0.417,
+      0.372,
+      0.434,
+      0.564,
+      0.508,
+      0.48,
+      0.545,
+      0.438,
+      0.436,
+      null,
+      null,
+      null
+    ],
+    "w24": [
+      0.312,
+      0.459,
+      0.311,
+      0.233,
+      0.344,
+      0.3,
+      0.359,
+      0.422,
+      0.5,
+      0.385,
+      0.46,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "pools": [
+    {
+      "segment": "Enterprise",
+      "logos": 14,
+      "contracted": 468,
+      "onboarded": 353,
+      "active": 259,
+      "mrr": 103920,
+      "mrr_contracted": 112320
+    },
+    {
+      "segment": "Mid-Market",
+      "logos": 30,
+      "contracted": 453,
+      "onboarded": 350,
+      "active": 134,
+      "mrr": 64980,
+      "mrr_contracted": 81540
+    },
+    {
+      "segment": "SMB",
+      "logos": 72,
+      "contracted": 381,
+      "onboarded": 296,
+      "active": 73,
+      "mrr": 30240,
+      "mrr_contracted": 53340
+    }
+  ],
+  "funnel": [
+    {
+      "segment": "Enterprise",
+      "contracted": 468,
+      "onboarded": 353,
+      "active": 259
+    },
+    {
+      "segment": "Mid-Market",
+      "contracted": 453,
+      "onboarded": 350,
+      "active": 134
+    },
+    {
+      "segment": "SMB",
+      "contracted": 381,
+      "onboarded": 296,
+      "active": 73
+    }
+  ],
+  "signals": {
+    "first_value_by_day7": {
+      "Enterprise": {
+        "true": 0.778,
+        "false": 0.65,
+        "n_true": 230,
+        "n_false": 123
+      },
+      "Mid-Market": {
+        "true": 0.469,
+        "false": 0.297,
+        "n_true": 175,
+        "n_false": 175
+      },
+      "SMB": {
+        "true": 0.322,
+        "false": 0.167,
+        "n_true": 152,
+        "n_false": 144
+      }
+    },
+    "has_csm": {
+      "Enterprise": {
+        "true": 0.736,
+        "false": 0.73,
+        "n_true": 231,
+        "n_false": 122
+      },
+      "Mid-Market": {
+        "true": 0.365,
+        "false": 0.393,
+        "n_true": 126,
+        "n_false": 224
+      },
+      "SMB": {
+        "true": 0.214,
+        "false": 0.25,
+        "n_true": 28,
+        "n_false": 268
+      }
+    },
+    "exec_sponsor": {
+      "Enterprise": {
+        "true": 0.738,
+        "false": 0.708,
+        "n_true": 305,
+        "n_false": 48
+      },
+      "Mid-Market": {
+        "true": 0.561,
+        "false": 0.359,
+        "n_true": 41,
+        "n_false": 309
+      },
+      "SMB": {
+        "true": 0.355,
+        "false": 0.234,
+        "n_true": 31,
+        "n_false": 265
+      }
+    },
+    "uses_feature_x": {
+      "Enterprise": {
+        "true": 0.742,
+        "false": 0.7,
+        "n_true": 283,
+        "n_false": 70
+      },
+      "Mid-Market": {
+        "true": 0.439,
+        "false": 0.358,
+        "n_true": 107,
+        "n_false": 243
+      },
+      "SMB": {
+        "true": 0.316,
+        "false": 0.223,
+        "n_true": 76,
+        "n_false": 220
+      }
+    },
+    "reported_quality_issue": {
+      "Enterprise": {
+        "true": 0.721,
+        "false": 0.747,
+        "n_true": 183,
+        "n_false": 170
+      },
+      "Mid-Market": {
+        "true": 0.343,
+        "false": 0.41,
+        "n_true": 140,
+        "n_false": 210
+      },
+      "SMB": {
+        "true": 0.188,
+        "false": 0.269,
+        "n_true": 80,
+        "n_false": 216
+      }
+    }
+  },
+  "churn_timing": {
+    "labels": [
+      "1w",
+      "2w",
+      "3-4w",
+      "5-8w",
+      "9-12w",
+      "13-24w",
+      "25w+"
+    ],
+    "data": {
+      "Enterprise": [
+        0,
+        15,
+        14,
+        32,
+        8,
+        15,
+        10
+      ],
+      "Mid-Market": [
+        0,
+        93,
+        56,
+        48,
+        5,
+        9,
+        5
+      ],
+      "SMB": [
+        0,
+        116,
+        70,
+        24,
+        2,
+        6,
+        5
+      ]
+    }
+  },
+  "survival_by_seg": {
+    "Enterprise": {
+      "active": 259,
+      "churned": 94,
+      "rate": 0.734
+    },
+    "Mid-Market": {
+      "active": 134,
+      "churned": 216,
+      "rate": 0.383
+    },
+    "SMB": {
+      "active": 73,
+      "churned": 223,
+      "rate": 0.247
+    }
+  },
+  "engagement": {
+    "months": [
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05"
+    ],
+    "active_seats": [
+      15,
+      45,
+      69,
+      80,
+      113,
+      142,
+      186,
+      219,
+      242,
+      265,
+      285,
+      311,
+      345,
+      364,
+      380,
+      402,
+      466
+    ],
+    "new_seats": [
+      16,
+      37,
+      45,
+      43,
+      61,
+      60,
+      78,
+      83,
+      78,
+      65,
+      50,
+      55,
+      64,
+      55,
+      59,
+      57,
+      93
+    ],
+    "actions": [
+      443,
+      1889,
+      3280,
+      3970,
+      5635,
+      7103,
+      9025,
+      11527,
+      14237,
+      15860,
+      17133,
+      19132,
+      21416,
+      22691,
+      24402,
+      27848,
+      33345
+    ]
+  },
+  "acct_status": {
+    "Enterprise": {
+      "at_risk": 0,
+      "churned": 0,
+      "healthy": 14
+    },
+    "Mid-Market": {
+      "at_risk": 16,
+      "churned": 1,
+      "healthy": 13
+    },
+    "SMB": {
+      "at_risk": 38,
+      "churned": 17,
+      "healthy": 17
+    }
+  },
+  "ticket_categories": {
+    "accuracy": 4,
+    "wrong answer": 4,
+    "confusing": 3,
+    "trust": 3,
+    "onboarding": 3,
+    "integration": 2,
+    "latency": 1
+  },
+  "feature_requests": [
+    {
+      "request": "Salesforce / CRM write-back ('Feature Y')",
+      "accounts_requesting": 9
+    },
+    {
+      "request": "Source citations / confidence on every answer",
+      "accounts_requesting": 11
+    },
+    {
+      "request": "Onboarding starter prompts / templates by role",
+      "accounts_requesting": 8
+    },
+    {
+      "request": "Weekly value digest / re-engagement email",
+      "accounts_requesting": 6
+    },
+    {
+      "request": "Bulk export to Excel",
+      "accounts_requesting": 14
+    },
+    {
+      "request": "Mobile app",
+      "accounts_requesting": 5
+    },
+    {
+      "request": "Admin usage dashboard for buyers",
+      "accounts_requesting": 7
+    },
+    {
+      "request": "Faster responses on long documents",
+      "accounts_requesting": 6
+    }
+  ],
+  "churn_median": {
+    "Enterprise": 6,
+    "Mid-Market": 2,
+    "SMB": 1
+  },
+  "impact": {
+    "Mid-Market": {
+      "cur_fv_rate": 0.5,
+      "cur_survival": 0.383,
+      "p_active_if_fv": 0.469,
+      "p_active_if_nofv": 0.297,
+      "sim_60": 0.4,
+      "sim_70": 0.417,
+      "sim_80": 0.434
+    },
+    "SMB": {
+      "cur_fv_rate": 0.514,
+      "cur_survival": 0.247,
+      "p_active_if_fv": 0.322,
+      "p_active_if_nofv": 0.167,
+      "sim_60": 0.26,
+      "sim_70": 0.276,
+      "sim_80": 0.291
+    },
+    "Enterprise": {
+      "cur_fv_rate": 0.652,
+      "cur_survival": 0.734,
+      "p_active_if_fv": 0.778,
+      "p_active_if_nofv": 0.65,
+      "sim_60": 0.727,
+      "sim_70": 0.74,
+      "sim_80": 0.753
+    }
+  },
+  "ue": {
+    "Seat price \u2014 Enterprise (R$/seat/mo)": 240,
+    "Seat price \u2014 Mid-Market (R$/seat/mo)": 180,
+    "Seat price \u2014 SMB (R$/seat/mo)": 140,
+    "Blended ARPU per active seat (R$/mo)": 207.1,
+    "Total active seats (extract)": 466,
+    "Total onboarded seats (12 mo)": 999,
+    "Current billed MRR (R$)": 199140,
+    "Gross margin (%)": 72,
+    "CAC per logo \u2014 Enterprise (R$)": 45000,
+    "CAC per logo \u2014 Mid-Market (R$)": 6000,
+    "CAC per logo \u2014 SMB (R$)": 800,
+    "Avg contract length (months)": 12,
+    "Seat survival rate \u2014 mature logos >=12mo (active/onboarded, %)": 29.2,
+    "Logo gross retention \u2014 mature logos >=12mo (% not lapsed, %)": 62.5,
+    "Logos \u2014 total": 116,
+    "Logos \u2014 healthy": 44,
+    "Logos \u2014 at risk": 54,
+    "Logos \u2014 churned (lapsed, past renewal)": 18
+  }
+};
+const colors = {Enterprise:'#2563eb', 'Mid-Market':'#f59e0b', SMB:'#dc2626', All:'#6b7280'};
+
+new Chart(document.getElementById('c_cohort'), {
+  type: 'line',
+  data: {
+    labels: ['w4','w8','w12','w24'],
+    datasets: Object.entries(D.cohort_by_segment).map(([seg, vals]) => ({
+      label: seg, data: [vals.w4, vals.w8, vals.w12, vals.w24],
+      borderColor: colors[seg], backgroundColor: colors[seg]+'20', tension:0.2, borderWidth:2
+    }))
+  },
+  options: { plugins:{title:{display:true,text:'Retenção média por segmento (coortes maduras ≥w24)'}}, scales:{y:{min:0,max:1,ticks:{callback:v=>(v*100).toFixed(0)+'%'}}} }
+});
+
+new Chart(document.getElementById('c_cohort_time'), {
+  type: 'line',
+  data: {
+    labels: D.cohort_over_time.months,
+    datasets: [
+      {label:'w4', data:D.cohort_over_time.w4, borderColor:'#9ca3af', borderWidth:1.5},
+      {label:'w12', data:D.cohort_over_time.w12, borderColor:'#1f2937', borderWidth:2},
+      {label:'w24', data:D.cohort_over_time.w24, borderColor:'#dc2626', borderWidth:2, borderDash:[4,4]},
+    ]
+  },
+  options: { plugins:{title:{display:true,text:'Retenção blended por mês de coorte'}}, scales:{y:{min:0,max:1,ticks:{callback:v=>(v*100).toFixed(0)+'%'}}} }
+});
+
+new Chart(document.getElementById('c_pool_seats'), {
+  type: 'bar',
+  data: {
+    labels: D.pools.map(p=>p.segment),
+    datasets: [
+      {label:'Active seats', data:D.pools.map(p=>p.active), backgroundColor:'#10b981'},
+      {label:'Churned', data:D.pools.map(p=>p.onboarded - p.active), backgroundColor:'#fca5a5'},
+    ]
+  },
+  options: { plugins:{title:{display:true,text:'Seats onboarded: ativos vs. perdidos'}}, scales:{x:{stacked:true}, y:{stacked:true}} }
+});
+
+new Chart(document.getElementById('c_pool_mrr'), {
+  type: 'doughnut',
+  data: {
+    labels: D.pools.map(p=>p.segment + ' (R$'+p.mrr.toLocaleString('pt-BR')+')'),
+    datasets: [{data: D.pools.map(p=>p.mrr), backgroundColor:[colors.Enterprise, colors['Mid-Market'], colors.SMB]}]
+  },
+  options: { plugins:{title:{display:true,text:'MRR atual por segmento (R$)'}} }
+});
+
+new Chart(document.getElementById('c_funnel'), {
+  type: 'bar',
+  data: {
+    labels: D.funnel.map(f=>f.segment),
+    datasets: [
+      {label:'Contracted', data:D.funnel.map(f=>f.contracted), backgroundColor:'#93c5fd'},
+      {label:'Onboarded', data:D.funnel.map(f=>f.onboarded), backgroundColor:'#3b82f6'},
+      {label:'Active', data:D.funnel.map(f=>f.active), backgroundColor:'#1e40af'},
+    ]
+  },
+  options: { plugins:{title:{display:true,text:'Seats: contratados → onboarded → ativos'}} }
+});
+
+const segs = ['Enterprise','Mid-Market','SMB'];
+
+new Chart(document.getElementById('c_fv'), {
+  type: 'bar',
+  data: {
+    labels: segs,
+    datasets: [
+      {label:'FV@D7 = True', data:segs.map(s=>D.signals.first_value_by_day7[s].true*100), backgroundColor:'#10b981'},
+      {label:'FV@D7 = False', data:segs.map(s=>D.signals.first_value_by_day7[s].false*100), backgroundColor:'#f87171'},
+    ]
+  },
+  options: { plugins:{title:{display:true,text:'Survival (%) por first_value_by_day7'}}, scales:{y:{max:100, ticks:{callback:v=>v+'%'}}} }
+});
+
+const otherFlags = ['has_csm','exec_sponsor','uses_feature_x','reported_quality_issue'];
+new Chart(document.getElementById('c_other_signals'), {
+  type: 'bar',
+  data: {
+    labels: otherFlags,
+    datasets: segs.map(s => ({
+      label: s,
+      data: otherFlags.map(f => ((D.signals[f][s].true - D.signals[f][s].false)*100).toFixed(1)),
+      backgroundColor: colors[s]
+    }))
+  },
+  options: { plugins:{title:{display:true,text:'Delta (pp): flag=True − flag=False'}}, scales:{y:{title:{display:true,text:'pp'}}} }
+});
+
+new Chart(document.getElementById('c_churn_timing'), {
+  type: 'bar',
+  data: {
+    labels: D.churn_timing.labels,
+    datasets: segs.map(s => ({ label:s, data:D.churn_timing.data[s], backgroundColor: colors[s] }))
+  },
+  options: { plugins:{title:{display:true,text:'Semanas ativas antes do churn (contagem)'}} }
+});
+
+const tickCat = D.ticket_categories;
+new Chart(document.getElementById('c_tickets'), {
+  type: 'bar',
+  data: {
+    labels: Object.keys(tickCat),
+    datasets: [{label:'Tickets', data:Object.values(tickCat), backgroundColor:'#8b5cf6'}]
+  },
+  options: { indexAxis:'y', plugins:{title:{display:true,text:'Support tickets por categoria (amostra 3m)'}} }
+});
+
+const fr = D.feature_requests;
+new Chart(document.getElementById('c_requests'), {
+  type: 'bar',
+  data: {
+    labels: fr.map(r=>r.request.length>35?r.request.slice(0,33)+'…':r.request),
+    datasets: [{label:'Contas pedindo', data:fr.map(r=>r.accounts_requesting), backgroundColor:'#06b6d4'}]
+  },
+  options: { indexAxis:'y', plugins:{title:{display:true,text:'Feature requests (nº de contas)'}} }
+});
+
+new Chart(document.getElementById('c_impact'), {
+  type: 'bar',
+  data: {
+    labels: ['Mid-Market','SMB','Enterprise'],
+    datasets: [
+      {label:'Survival hoje', data:['Mid-Market','SMB','Enterprise'].map(s=>D.impact[s].cur_survival*100), backgroundColor:'#9ca3af'},
+      {label:'FV→60%', data:['Mid-Market','SMB','Enterprise'].map(s=>D.impact[s].sim_60*100), backgroundColor:'#fcd34d'},
+      {label:'FV→70%', data:['Mid-Market','SMB','Enterprise'].map(s=>D.impact[s].sim_70*100), backgroundColor:'#f59e0b'},
+      {label:'FV→80%', data:['Mid-Market','SMB','Enterprise'].map(s=>D.impact[s].sim_80*100), backgroundColor:'#d97706'},
+    ]
+  },
+  options: { plugins:{title:{display:true,text:'Survival simulado se movermos FV@D7'}}, scales:{y:{max:100, ticks:{callback:v=>v+'%'}}} }
+});
+
+// Block 9: exec_sponsor coverage
+new Chart(document.getElementById('c_sp_acc'), {
+  type: 'bar',
+  data: {
+    labels: ['Enterprise','Mid-Market','SMB'],
+    datasets: [
+      {label:'Com sponsor', data:[12,4,6], backgroundColor:'#2563eb'},
+      {label:'Sem sponsor', data:[2,26,66], backgroundColor:'#cbd5e1'},
+    ]
+  },
+  options: { plugins:{title:{display:true,text:'Contas: com vs sem exec_sponsor (contagem)'}}, scales:{x:{stacked:true}, y:{stacked:true}} }
+});
+new Chart(document.getElementById('c_sp_seats'), {
+  type: 'bar',
+  data: {
+    labels: ['Enterprise','Mid-Market','SMB'],
+    datasets: [
+      {label:'% seats c/ sponsor', data:[86.4, 11.7, 10.5], backgroundColor:'#2563eb'},
+      {label:'% contas c/ sponsor', data:[85.7, 13.3, 8.3], backgroundColor:'#f59e0b'},
+    ]
+  },
+  options: { plugins:{title:{display:true,text:'% de contas e seats com sponsor'}}, scales:{y:{max:100, ticks:{callback:v=>v+'%'}}} }
+});
+
+// Transform textareas into rich editors (contentEditable) with toolbar
+const HIGHLIGHT_COLORS = [
+  {name:'amarelo', color:'#fff59d'},
+  {name:'verde',   color:'#c8e6c9'},
+  {name:'rosa',    color:'#f8bbd0'},
+  {name:'azul',    color:'#bbdefb'},
+  {name:'laranja', color:'#ffe0b2'},
+];
+function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+document.querySelectorAll('.notes textarea').forEach(ta => {
+  const key = ta.dataset.key;
+  const pid = key.replace('notes-','');
+  const savedId = 's' + pid.slice(1);
+
+  // Toolbar
+  const tb = document.createElement('div');
+  tb.className = 'toolbar';
+  tb.innerHTML = `
+    <button type="button" class="bold" title="Negrito (Cmd/Ctrl+B)" onmousedown="event.preventDefault();applyFmt('${pid}','bold')">B</button>
+    <span class="divider"></span>
+    ${HIGHLIGHT_COLORS.map(c=>`<button type="button" class="swatch" title="Grifar ${c.name}" style="background:${c.color}" onmousedown="event.preventDefault();applyHL('${pid}','${c.color}')"></button>`).join('')}
+    <button type="button" title="Remover grifo/negrito" onmousedown="event.preventDefault();clearFmt('${pid}')">×</button>
+  `;
+
+  // Editor div
+  const ed = document.createElement('div');
+  ed.className = 'editor';
+  ed.id = 'ed-' + pid;
+  ed.contentEditable = 'true';
+  ed.dataset.key = key;
+  ed.dataset.placeholder = ta.placeholder || 'Suas notas sobre este bloco...';
+
+  // Load saved content — supports both legacy plain text and new HTML
+  const saved = localStorage.getItem(key);
+  if (saved) {
+    // If it looks like HTML (contains < or markup), inject as HTML; else as text with line breaks
+    if (/<(b|strong|mark|br|div|span)[\s>\/]/i.test(saved)) {
+      ed.innerHTML = saved;
+    } else {
+      ed.innerHTML = escapeHtml(saved).replace(/\n/g,'<br>');
+    }
+  }
+
+  // Replace textarea with toolbar + editor
+  ta.parentNode.insertBefore(tb, ta);
+  ta.parentNode.replaceChild(ed, ta);
+
+  // Autosave
+  let timer;
+  ed.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      localStorage.setItem(key, ed.innerHTML);
+      const el = document.getElementById(savedId);
+      if (el) { el.textContent = '✓ salvo'; setTimeout(()=>el.textContent='',1500); }
+    }, 300);
+  });
+});
+
+function applyFmt(pid, cmd) {
+  const ed = document.getElementById('ed-'+pid);
+  ed.focus();
+  document.execCommand(cmd, false, null);
+  ed.dispatchEvent(new Event('input'));
+}
+function applyHL(pid, color) {
+  const ed = document.getElementById('ed-'+pid);
+  ed.focus();
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+  const range = sel.getRangeAt(0);
+  const mark = document.createElement('mark');
+  mark.style.backgroundColor = color;
+  try {
+    mark.appendChild(range.extractContents());
+    range.insertNode(mark);
+    sel.removeAllRanges();
+  } catch(e) { console.warn(e); }
+  ed.dispatchEvent(new Event('input'));
+}
+function clearFmt(pid) {
+  const ed = document.getElementById('ed-'+pid);
+  ed.focus();
+  document.execCommand('removeFormat', false, null);
+  // Also unwrap <mark>
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0) {
+    const range = sel.getRangeAt(0);
+    const marks = ed.querySelectorAll('mark');
+    marks.forEach(m => {
+      if (range.intersectsNode(m)) {
+        const parent = m.parentNode;
+        while (m.firstChild) parent.insertBefore(m.firstChild, m);
+        parent.removeChild(m);
+      }
+    });
+  }
+  ed.dispatchEvent(new Event('input'));
+}
+function clearNote(pid) {
+  if (!confirm('Limpar anotação deste bloco?')) return;
+  const ed = document.getElementById('ed-'+pid);
+  if (ed) ed.innerHTML = '';
+  localStorage.removeItem('notes-'+pid);
+}
+
+// Convert HTML (stored) to Markdown for export
+function htmlToMd(html) {
+  // Normalize
+  let s = html;
+  // Bold
+  s = s.replace(/<(b|strong)[^>]*>/gi, '**').replace(/<\/(b|strong)>/gi, '**');
+  // Highlights -> ==text== (markdown extension) with color note
+  s = s.replace(/<mark[^>]*style="[^"]*background-color:\s*([^;"]+)[^"]*"[^>]*>/gi, '==');
+  s = s.replace(/<mark[^>]*>/gi, '==').replace(/<\/mark>/gi, '==');
+  // Line breaks
+  s = s.replace(/<br\s*\/?>/gi, '\n');
+  s = s.replace(/<\/div>/gi, '\n').replace(/<div[^>]*>/gi, '');
+  s = s.replace(/<\/p>/gi, '\n\n').replace(/<p[^>]*>/gi, '');
+  // Strip remaining tags
+  s = s.replace(/<[^>]+>/g, '');
+  // Decode entities
+  const txt = document.createElement('textarea'); txt.innerHTML = s; s = txt.value;
+  return s.trim();
+}
+
+function exportNotes() {
+  const out = ['# EDA — Anotações\n'];
+  document.querySelectorAll('.block').forEach(b => {
+    const pid = b.id;
+    const title = b.querySelector('h2')?.textContent || pid;
+    const html = localStorage.getItem('notes-'+pid) || '';
+    const md = htmlToMd(html);
+    if (md.trim()) out.push('## ' + title + '\n\n' + md + '\n');
+  });
+  if (out.length === 1) { alert('Nenhuma anotação ainda.'); return; }
+  const blob = new Blob([out.join('\n')], {type:'text/markdown'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'eda-anotacoes.md';
+  a.click();
+}
+</script>
+</body>
+</html>
