@@ -8,11 +8,9 @@ A alavanca da retenção está em Mid-Market, e é um ritmo de uso que precisa n
 
 **Em qual segmento a perda é maior.** Dos 999 usuários que entraram no Copilot, 533 já saíram. Sem a aposta, Mid-Market deve perder cerca de 39 dos 64 usuários que entram a cada 90 dias (R$ 85 mil por ano), mais que SMB e Enterprise. O SMB perde mais em proporção, mas entram só 28 usuários por 90 dias. Em Enterprise, a retenção não é o problema.
 
-| Segmento | Já saíram | Entram a cada 90 dias | Perda esperada em 90 dias, sem a aposta | Leitura |
-|---|---|---|---|---|
-| Mid-Market | 216 de 350 | 64 | 39 usuários (R$ 85 mil por ano) | Maior perda: foco |
-| SMB | 223 de 296 | 28 | 20 usuários (R$ 34 mil por ano) | Pior proporção, pouco volume |
-| Enterprise | 94 de 353 | 100 | 22 usuários (R$ 64 mil por ano) | 73 em cada 100 ficam; nenhuma conta em risco |
+![Perda esperada por segmento](grafico-perda-por-segmento.png)
+
+*Cinza: usuários que entram a cada 90 dias. Azul: perda esperada em 90 dias, sem a aposta.*
 
 **Qual comportamento e qual momento movem o número.** Em Mid-Market, o que separa quem fica de quem sai é o ritmo de uso: mais de 10 ações por semana. Entre os 310 usuários com 8 semanas ou mais, 91 em cada 100 dos 87 que criaram ritmo ainda usam o produto, contra 18 em cada 100 dos 223 que não criaram. Dos 216 que saíram, 203 nunca tiveram ritmo. O momento é curto: 69 em cada 100 saídas ocorrem em até 3 semanas e 91 em até 8, e depois disso a curva fica estável. Por isso o ritmo precisa nascer nas semanas 2 e 3. Um bom primeiro resultado não basta: 97 usuários o tiveram sem criar ritmo, e 85 em cada 100 deles saem. É onde a aposta age.
 
