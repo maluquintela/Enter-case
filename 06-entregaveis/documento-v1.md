@@ -47,7 +47,7 @@ Dos 999 usuários (seats) que entraram no Copilot, 533 já foram embora: 216 de 
 | MRR atual em logos em risco | R$ 35,1 mil (54%) | R$ 21,6 mil (71%) | zero |
 | **Perda esperada por coorte de 90 dias, sem a aposta** | **39 seats (R$ 85 mil/ano)** | 20 seats (R$ 34 mil) | 22 seats (R$ 64 mil) |
 
-*Perda esperada = usuários novos em 90 dias (64, 28 e 100) × (1 − retenção na semana 8), a preço de lista (R$ 180, 140 e 240 por usuário por mês).*
+*Perda esperada = usuários novos em 90 dias (64, 28 e 100) vezes a parcela que sai até a semana 8, ao preço de lista (R$ 180, 140 e 240 por usuário por mês).*
 
 **O que favorece o SMB, e por que não basta.** O SMB tem a pior retenção: só 25 em cada 100 usuários ainda usam o produto, contra 38 em Mid-Market. Eles saem mais cedo (mediana de 1 semana ativa, contra 2), e a perda precoce chega a 63% sem gerente de sucesso (CSM), contra 48% com CSM. O SMB também responde por 17 dos 18 clientes que cancelaram. Mesmo assim, não é onde a aposta rende mais, por três razões. Primeira, entram poucos usuários novos e cada vez menos: 28 em 90 dias (4 em maio), contra 64 em Mid-Market. Em 2 a 3 semanas eu leria uns 5 usuários de SMB, contra uns 15 de Mid-Market, pouco para ver resultado. Segunda, a receita que ainda dá para proteger está em Mid-Market (R$ 65,0 mil por mês, contra R$ 30,2 mil em SMB). Terceira, os clientes novos de SMB caíram de 44 para 23 e depois para 5 por semestre, por uma causa que desconheço. Vou perguntar ao vivo se foi decisão comercial ou consequência da retenção. O mecanismo de saída é o mesmo nos dois segmentos (86 em cada 100 dos que saíram nunca passaram de seis ações por semana), então o que eu aprender em Mid-Market vale para o SMB.
 
