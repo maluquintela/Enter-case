@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shift Copilot — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000000;
+    --ink-2: #0A0A0A;
+    --paper: #FFFFFF;
+    --white: #FFFFFF;
+    --signal: #F5B847;      /* Enter amber */
+    --signal-soft: #E8A94A;
+    --spark: #F5B847;
+    --flare: #D46A3D;       /* desaturated amber-red for negatives */
+    --slate-100: #EDEDED;
+    --slate-300: #B8B8B8;
+    --slate-500: #6E6E6E;
+    --slate-700: #2E2E2E;
+    --slate-800: #1A1A1A;
+    --slate-900: #0F0F0F;
+    --radius: 4px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--ink);
+    color: var(--slate-100);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+    letter-spacing: -0.01em;
+    height: 100%;
+  }
+  body {
+    background: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  /* ===== TOP BAR ===== */
+  .topbar {
+    height: 64px;
+    border-bottom: 1px solid var(--slate-800);
+    display: flex; align-items: center; padding: 0 32px;
+    gap: 32px;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 2px;
+    font-weight: 700; font-size: 20px; letter-spacing: -0.03em;
+  }
+  .brand .slash {
+    display: inline-block;
+    color: var(--signal);
+    transform: translateY(2px) rotate(15deg);
+    font-weight: 700;
+    margin: 0 1px;
+  }
+  .brand .by { font-weight: 500; font-size: 10px; color: var(--slate-500); margin-left: 14px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .brand .by .slash-sm { color: var(--signal); display: inline-block; transform: rotate(15deg); margin: 0 4px; }
+  .mode-switch {
+    display: flex; background: var(--slate-900); border-radius: 8px; padding: 3px; gap: 2px;
+    border: 1px solid var(--slate-800);
+  }
+  .mode-switch button {
+    background: transparent; border: 0; color: var(--slate-500);
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: 6px; cursor: pointer;
+    transition: all 180ms var(--ease);
+  }
+  .mode-switch button.active {
+    background: var(--ink); color: var(--white);
+    box-shadow: 0 0 0 1px var(--slate-800);
+  }
+  .mode-switch button:hover:not(.active) { color: var(--slate-300); }
+  .top-right {
+    margin-left: auto; display: flex; align-items: center; gap: 16px;
+    font-size: 13px; color: var(--slate-500);
+  }
+  .tenant-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--slate-900); border: 1px solid var(--slate-800);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--slate-300);
+  }
+  .tenant-chip .dot { width: 6px; height: 6px; background: var(--signal); border-radius: 50%; box-shadow: 0 0 8px var(--signal); }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--spark), var(--signal));
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; color: var(--ink);
+  }
+  /* ===== LAYOUT ===== */
+  .shell { display: grid; grid-template-columns: 240px 1fr 340px; flex: 1; min-height: 0; }
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    background: #080808;
+    border-right: 1px solid var(--slate-800);
+    padding: 20px 14px;
+    overflow-y: auto;
+  }
+  .side-section { margin-bottom: 24px; }
+  .side-section h4 {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--slate-500); font-weight: 600; margin-bottom: 8px; padding: 0 10px;
+  }
+  .side-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 8px; cursor: pointer;
+    font-size: 13px; color: var(--slate-300);
+    transition: background 180ms var(--ease);
+  }
+  .side-link:hover { background: var(--slate-900); }
+  .side-link.active { background: var(--slate-900); color: var(--white); position: relative; }
+  .side-link.active::before {
+    content: "/"; position: absolute; left: -2px; color: var(--signal);
+    font-weight: 700; transform: rotate(15deg);
+  }
+  .side-link svg { width: 14px; height: 14px; stroke: currentColor; }
+  .side-link .count { margin-left: auto; font-family: 'JetBrains Mono'; font-size: 10px; color: var(--slate-500); }
+  .new-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 11px; background: var(--signal); color: var(--ink);
+    border: 0; border-radius: 4px; font-family: inherit; font-weight: 600;
+    font-size: 12px; cursor: pointer; margin-bottom: 20px;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: all 180ms var(--ease);
+  }
+  .new-btn:hover { background: #FFC662; }
+  .new-btn:hover { transform: translateY(-1px); }
+
+  /* ===== MAIN ===== */
+  .main {
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    min-height: 0;
+  }
+  .main-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 48px 40px;
+  }
+  .breadcrumb {
+    font-size: 12px; color: var(--slate-500);
+    font-family: 'JetBrains Mono';
+    margin-bottom: 20px;
+  }
+  .breadcrumb .slash-crumb { color: var(--signal); margin: 0 6px; display: inline-block; transform: rotate(15deg); }
+
+  .headline {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px; font-weight: 400; letter-spacing: -0.01em;
+    color: var(--white); margin-bottom: 10px; line-height: 1.05;
+  }
+  .headline em { font-style: italic; color: var(--signal); }
+  .subhead { color: var(--slate-500); font-size: 14px; margin-bottom: 32px; }
+
+  /* ===== CONVERSATION ===== */
+  .thread { display: flex; flex-direction: column; gap: 28px; }
+  .msg {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .msg.user {
+    flex-direction: row-reverse;
+    margin-left: 20%;
+  }
+  .msg-avatar {
+    width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 11px;
+  }
+  .msg.user .msg-avatar {
+    background: var(--signal); color: var(--ink);
+  }
+  .msg.copilot .msg-avatar {
+    background: transparent; border: 1px solid var(--slate-700);
+    color: var(--slate-300); position: relative; overflow: hidden;
+  }
+  .msg.copilot .msg-avatar::after {
+    content: "/"; font-weight: 700; transform: rotate(15deg); font-size: 14px; color: var(--signal);
+  }
+  .msg-body { flex: 1; font-size: 14px; line-height: 1.6; color: var(--slate-100); }
+  .msg.user > div { flex: 0 1 auto; max-width: 100%; }
+  .msg.user .msg-body {
+    background: var(--signal);
+    color: var(--ink);
+    padding: 12px 16px;
+    border-radius: 14px 14px 4px 14px;
+    font-weight: 500;
+    display: inline-block;
+  }
+  .msg-meta { font-size: 11px; color: var(--slate-500); margin-bottom: 6px; display: flex; gap: 10px; align-items: center; }
+  .msg.user .msg-meta { justify-content: flex-end; }
+  .msg-meta .name { color: var(--white); font-weight: 600; }
+  .msg.user .msg-meta .name { color: var(--signal); }
+  .msg-meta .time { font-family: 'JetBrains Mono'; }
+
+  .msg.copilot .msg-body {
+    background: transparent;
+    border-left: 2px solid var(--slate-800);
+    padding-left: 16px;
+    margin-left: -2px;
+  }
+
+  .citation {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 18px; padding: 0 5px;
+    background: rgba(245,184,71,0.12); color: var(--signal);
+    border: 1px solid rgba(245,184,71,0.35);
+    border-radius: 3px; font-size: 10px; font-weight: 600;
+    font-family: 'JetBrains Mono';
+    vertical-align: baseline; margin: 0 2px;
+    cursor: pointer; transition: all 180ms var(--ease);
+  }
+  .citation:hover { background: var(--signal); color: var(--ink); }
+
+  .copilot-actions {
+    display: flex; gap: 8px; margin-top: 14px;
+  }
+  .action-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: transparent; border: 1px solid var(--slate-800);
+    color: var(--slate-300); padding: 6px 10px;
+    font-family: inherit; font-size: 12px; font-weight: 500;
+    border-radius: 6px; cursor: pointer;
+    transition: all 180ms var(--ease);
+  }
+  .action-btn:hover { border-color: var(--slate-700); color: var(--white); background: var(--slate-900); }
+  .action-btn.primary { border-color: var(--signal); color: var(--signal); }
+  .action-btn.primary:hover { background: var(--signal); color: var(--ink); }
+
+  .data-block {
+    margin-top: 12px; background: var(--slate-900); border: 1px solid var(--slate-800);
+    border-radius: 10px; padding: 14px; font-family: 'JetBrains Mono'; font-size: 12px;
+  }
+  .data-block .label { color: var(--slate-500); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+  .data-block table { width: 100%; border-collapse: collapse; }
+  .data-block th, .data-block td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--slate-800); }
+  .data-block th { color: var(--slate-500); font-weight: 500; font-size: 11px; }
+  .data-block td.num { text-align: right; color: var(--white); }
+  .data-block td.down { color: var(--flare); }
+  .data-block td.up { color: var(--signal); }
+
+  /* ===== COMPOSER ===== */
+  .composer-wrap {
+    flex-shrink: 0;
+    padding: 0 48px 24px;
+    background: transparent;
+  }
+  .composer {
+    pointer-events: auto;
+    background: var(--slate-900);
+    border: 1px solid var(--slate-800);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 180ms var(--ease);
+  }
+  .composer:focus-within { border-color: var(--signal); box-shadow: 0 0 0 3px rgba(245,184,71,0.08); }
+  .composer textarea {
+    background: transparent; border: 0; color: var(--white);
+    font-family: inherit; font-size: 14px; resize: none;
+    outline: none; width: 100%; min-height: 24px; line-height: 1.5;
+  }
+  .composer textarea::placeholder { color: var(--slate-500); }
+  .composer-footer { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; background: var(--ink); border: 1px solid var(--slate-800);
+    border-radius: 999px; font-size: 11px; color: var(--slate-300);
+    cursor: pointer; transition: all 180ms var(--ease);
+  }
+  .pill:hover { border-color: var(--slate-700); }
+  .pill.on { border-color: var(--signal); color: var(--signal); background: rgba(245,184,71,0.08); }
+  .send {
+    margin-left: auto;
+    background: var(--signal); color: var(--ink); border: 0;
+    width: 36px; height: 32px; border-radius: 4px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono'; font-weight: 700; font-size: 14px;
+    transition: transform 180ms var(--ease);
+  }
+  .send:hover { transform: translateX(2px); }
+
+  /* ===== SOURCES PANEL ===== */
+  .sources {
+    background: #080808;
+    border-left: 1px solid var(--slate-800);
+    padding: 24px 20px;
+    overflow-y: auto;
+  }
+  .sources h3 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--slate-500); font-weight: 600; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sources h3::before {
+    content: "/"; color: var(--signal); font-weight: 700; display: inline-block; transform: rotate(15deg);
+  }
+  .source-card {
+    background: var(--slate-900); border: 1px solid var(--slate-800);
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+    cursor: pointer; transition: border-color 180ms var(--ease);
+    position: relative;
+  }
+  .source-card:hover { border-color: var(--slate-700); }
+  .source-card .num {
+    position: absolute; top: 12px; right: 12px;
+    font-family: 'JetBrains Mono'; font-size: 10px; color: var(--signal);
+    background: rgba(245,184,71,0.1); padding: 2px 6px; border-radius: 3px;
+  }
+  .source-card .doc-type {
+    display: inline-block; font-family: 'JetBrains Mono'; font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--slate-500);
+    margin-bottom: 4px;
+  }
+  .source-card .title {
+    font-size: 13px; font-weight: 600; color: var(--white);
+    margin-bottom: 4px; padding-right: 36px;
+  }
+  .source-card .excerpt {
+    font-size: 11px; color: var(--slate-500); line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .source-card .meta {
+    display: flex; gap: 10px; margin-top: 8px;
+    font-size: 10px; color: var(--slate-500); font-family: 'JetBrains Mono';
+  }
+  .source-card .meta .conf { color: var(--signal); }
+
+  .grounding {
+    margin-top: 20px; padding: 14px; background: var(--slate-900);
+    border-radius: 10px; border: 1px solid var(--slate-800);
+  }
+  .grounding .row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 12px; }
+  .grounding .row .label { color: var(--slate-500); }
+  .grounding .row .val { font-family: 'JetBrains Mono'; color: var(--white); font-weight: 600; }
+  .grounding .row .val.up { color: var(--signal); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--slate-800); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--slate-700); }
+
+  /* Draft mode */
+  .draft-container { display: none; grid-template-columns: 1fr 320px; gap: 24px; }
+  .draft-container.active { display: grid; }
+  .draft-col { display: flex; flex-direction: column; gap: 10px; }
+  .draft-toolbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 14px; background: var(--slate-900);
+    border: 1px solid var(--slate-800); border-radius: var(--radius);
+  }
+  .dt-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--slate-500); margin-right: 4px;
+  }
+  .tpl-chip {
+    font-family: inherit; font-size: 11px; font-weight: 500;
+    background: transparent; color: var(--slate-300);
+    border: 1px solid var(--slate-800); border-radius: 999px;
+    padding: 4px 10px; cursor: pointer;
+    transition: all 180ms var(--ease);
+  }
+  .tpl-chip:hover { border-color: var(--slate-700); color: var(--white); }
+  .tpl-chip.active { border-color: var(--signal); color: var(--signal); background: rgba(245,184,71,0.08); }
+  .dt-divider { flex: 1; }
+  .dt-status {
+    font-family: 'JetBrains Mono'; font-size: 10px; color: var(--slate-500);
+  }
+  .dt-status.saving { color: var(--signal); }
+  .draft-doc {
+    background: var(--slate-900); border: 1px solid var(--slate-800);
+    border-radius: var(--radius); padding: 40px 48px;
+    min-height: 500px; color: var(--slate-100); font-size: 14px; line-height: 1.7;
+    outline: none;
+  }
+  .draft-doc:focus { border-color: var(--slate-700); }
+  .draft-doc .meta-line { color: var(--slate-500); font-size: 12px; margin-bottom: 18px; }
+  .draft-doc .inserted { animation: fadeIn 320ms var(--ease); }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); background: rgba(245,184,71,0.18); }
+    to { opacity: 1; transform: translateY(0); background: transparent; }
+  }
+  .draft-doc .cite-inline {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 18px; height: 16px; padding: 0 5px;
+    background: rgba(245,184,71,0.12); color: var(--signal);
+    border: 1px solid rgba(245,184,71,0.35); border-radius: 3px;
+    font-size: 10px; font-weight: 600; font-family: 'JetBrains Mono';
+    margin: 0 2px; vertical-align: baseline;
+  }
+  .sug-count {
+    font-family: 'JetBrains Mono'; font-size: 10px;
+    background: rgba(245,184,71,0.12); color: var(--signal);
+    padding: 1px 6px; border-radius: 3px; margin-left: 6px;
+  }
+  .sug-empty {
+    font-size: 12px; color: var(--slate-500);
+    padding: 14px; background: var(--slate-900);
+    border: 1px dashed var(--slate-800); border-radius: 10px;
+    line-height: 1.5;
+  }
+  .activity-log { display: flex; flex-direction: column; gap: 8px; }
+  .activity-row {
+    font-size: 11px; color: var(--slate-300);
+    padding: 8px 10px; background: var(--slate-900);
+    border: 1px solid var(--slate-800); border-radius: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .activity-row .dot {
+    width: 5px; height: 5px; background: var(--signal); border-radius: 50%; flex-shrink: 0;
+  }
+  .activity-row em { font-style: italic; color: var(--slate-500); margin-left: 4px; }
+  .activity-row.flash { animation: flash 600ms var(--ease); }
+  @keyframes flash {
+    from { background: rgba(245,184,71,0.15); border-color: var(--signal); }
+    to { background: var(--slate-900); border-color: var(--slate-800); }
+  }
+  .draft-doc h2 { font-size: 22px; margin-bottom: 16px; color: var(--white); font-weight: 600; }
+  .draft-doc p { margin-bottom: 14px; }
+  .draft-doc .highlight {
+    background: rgba(245,184,71,0.12); border-bottom: 1px dashed var(--signal);
+    padding: 1px 2px;
+  }
+  .draft-doc h2 { font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400; letter-spacing: -0.01em; }
+  .draft-sidebar h4 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--slate-500); font-weight: 600; margin-bottom: 10px;
+  }
+  .suggestion {
+    background: var(--slate-900); border: 1px solid var(--slate-800);
+    border-left: 2px solid var(--signal);
+    border-radius: 8px; padding: 12px; margin-bottom: 10px;
+    font-size: 12px; color: var(--slate-300);
+  }
+  .suggestion .st { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--signal); margin-bottom: 4px; }
+  .suggestion .actions { display: flex; gap: 6px; margin-top: 8px; }
+  .suggestion .mini { font-size: 10px; padding: 3px 8px; }
+
+  .ask-container.hidden { display: none; }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    sh<span class="slash">/</span>ft
+    <span class="by">by enter<span class="slash-sm">/</span></span>
+  </div>
+
+  <div class="top-right">
+    <span style="font-family:'JetBrains Mono';font-size:11px;">Opus 4.7</span>
+    <div class="avatar">ML</div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <button class="new-btn">
+      <span style="transform:rotate(15deg);display:inline-block;font-weight:700;">/</span>
+      New session
+    </button>
+
+    <div class="side-section">
+      <h4>Workspace</h4>
+      <div class="side-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Ask
+        <span class="count">142</span>
+      </div>
+      <div class="side-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        Drafts
+        <span class="count">28</span>
+      </div>
+      <div class="side-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+        Library
+      </div>
+      <div class="side-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        History
+      </div>
+    </div>
+
+    <div class="side-section">
+      <h4>Sources</h4>
+      <div class="side-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        SharePoint
+        <span class="count">4.2k</span>
+      </div>
+      <div class="side-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 3h18v18H3z"/></svg>
+        Snowflake
+        <span class="count">12</span>
+      </div>
+      <div class="side-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2v20M2 12h20"/></svg>
+        Confluence
+        <span class="count">890</span>
+      </div>
+    </div>
+
+    <div class="side-section">
+      <h4>Recent</h4>
+      <div class="side-link" style="font-size:12px;">Q1 revenue breakdown</div>
+      <div class="side-link" style="font-size:12px;">RFP Banco Nordeste</div>
+      <div class="side-link" style="font-size:12px;">Compliance memo — LGPD</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+   <div class="main-scroll">
+    <!-- ASK MODE -->
+    <div class="ask-container">
+      <div class="thread">
+        <!-- USER MSG -->
+        <div class="msg user">
+          <div>
+            <div class="msg-body">How did our Q1 revenue break down by segment, and which segment lost the most momentum vs Q4?</div>
+          </div>
+        </div>
+
+        <!-- COPILOT MSG -->
+        <div class="msg copilot">
+          <div style="flex:1;">
+            <div class="msg-meta"><span class="name">Shift Copilot</span><span class="time">14:22 · 1.8s</span></div>
+            <div class="msg-body">
+              Q1 revenue reached <strong>R$ 4.42M MRR</strong><span class="citation">1</span>, up 6.2% QoQ. Enterprise led growth at <strong>+18%</strong><span class="citation">2</span>, while <strong>SMB contracted 11%</strong> QoQ<span class="citation">2</span>, continuing a three-quarter decline<span class="citation">3</span>.
+              <br/><br/>
+              Momentum loss ranking (QoQ seat retention delta at w12):
+
+              <div class="data-block">
+                <div class="label">cohort retention — w12 — 2025Q4 → 2026Q1</div>
+                <table>
+                  <thead><tr><th>Segment</th><th style="text-align:right;">2025Q4</th><th style="text-align:right;">2026Q1</th><th style="text-align:right;">Δ</th></tr></thead>
+                  <tbody>
+                    <tr><td>Enterprise</td><td class="num">81.9%</td><td class="num">60.7%</td><td class="num down">−21.2pp</td></tr>
+                    <tr><td>Mid-Market</td><td class="num">35.0%</td><td class="num">28.2%</td><td class="num down">−6.8pp</td></tr>
+                    <tr><td>SMB</td><td class="num">18.4%</td><td class="num">29.2%</td><td class="num up">+10.8pp</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <br/>
+              <strong>Enterprise</strong> is the segment that lost the most momentum<span class="citation">4</span> — despite still being the largest in absolute MRR. SMB's apparent recovery is based on a small cohort (n=24) and may not be meaningful<span class="citation">3</span>.
+
+              <div class="copilot-actions">
+                <button class="action-btn primary"><span style="transform:rotate(15deg);display:inline-block;">/</span> Turn into draft</button>
+                <button class="action-btn">Copy</button>
+                <button class="action-btn">Cite</button>
+                <button class="action-btn">Refine</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAFT MODE -->
+    <div class="draft-container">
+      <div class="draft-col">
+        <div class="draft-toolbar">
+          <span class="dt-label">Templates</span>
+          <button class="tpl-chip" data-tpl="memo">Internal memo</button>
+          <button class="tpl-chip" data-tpl="rfp">RFP response</button>
+          <button class="tpl-chip" data-tpl="brief">Exec brief</button>
+          <button class="tpl-chip" data-tpl="blank">Blank</button>
+          <span class="dt-divider"></span>
+          <span class="dt-status" id="draftStatus">Autosaved · just now</span>
+        </div>
+        <div class="draft-doc" contenteditable="true" id="draftDoc">
+          <h2>Internal memo — Q1 segment performance</h2>
+          <p class="meta-line"><strong>To:</strong> Head of Product · <strong>From:</strong> Malu Quintela · <strong>Date:</strong> 2026-05-31</p>
+          <p>Q1 2026 closed with <span class="highlight">R$ 4.42M in MRR, up 6.2% QoQ</span>, driven by continued Enterprise expansion. However, retention indicators point to <span id="hedge">a material slowdown</span> in the Enterprise segment at the w12 horizon.</p>
+          <p id="pRetention">Enterprise w12 retention fell from 81.9% (2025Q4) to 60.7% (2026Q1), a 21.2pp drop, while Mid-Market and SMB remained roughly flat at their lower baselines. This is the largest single-quarter deterioration observed for Enterprise since the segment was launched.</p>
+          <p>We should prioritize understanding the root cause before expanding Enterprise seat acquisition further. Early hypotheses involve onboarding capacity vs. CSM coverage, but data is needed.</p>
+        </div>
+      </div>
+
+      <div class="draft-sidebar">
+        <h4>Suggestions <span class="sug-count" id="sugCount">3</span></h4>
+        <div id="sugList">
+          <div class="suggestion" data-action="cite">
+            <div class="st">Add citation</div>
+            "Enterprise w12 retention fell…" — source available in <strong>cohort_retention.xlsx</strong>
+            <div class="actions">
+              <button class="action-btn primary mini" data-do="apply">Insert</button>
+              <button class="action-btn mini" data-do="dismiss">Dismiss</button>
+            </div>
+          </div>
+          <div class="suggestion" data-action="tighten">
+            <div class="st">Tighten</div>
+            Consider replacing "a material slowdown" with a concrete number for precision.
+            <div class="actions">
+              <button class="action-btn primary mini" data-do="apply">Apply</button>
+              <button class="action-btn mini" data-do="dismiss">Dismiss</button>
+            </div>
+          </div>
+          <div class="suggestion" data-action="recommend">
+            <div class="st">Missing section</div>
+            No "recommendation" paragraph. Add one?
+            <div class="actions">
+              <button class="action-btn primary mini" data-do="apply">Draft it</button>
+              <button class="action-btn mini" data-do="dismiss">Later</button>
+            </div>
+          </div>
+        </div>
+        <div class="sug-empty" id="sugEmpty" style="display:none;">
+          <span style="transform:rotate(15deg);display:inline-block;color:var(--signal);font-weight:700;margin-right:6px;">/</span>
+          No live suggestions. Ask Shift to rewrite, expand or audit the draft.
+        </div>
+
+        <h4 style="margin-top:28px;">Draft activity</h4>
+        <div id="activity" class="activity-log">
+          <div class="activity-row"><span class="dot"></span>Draft opened from <em>Q1 revenue breakdown</em></div>
+        </div>
+      </div>
+    </div>
+   </div>
+
+    <!-- COMPOSER (fixed at bottom) -->
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea placeholder="Ask about any document, metric or decision in your workspace…" rows="1"></textarea>
+        <div class="composer-footer">
+          <span class="pill on">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            Grounded
+          </span>
+          <span class="pill">@ Sources</span>
+          <span class="pill">⌘ Template</span>
+          <button class="send">↵</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SOURCES PANEL -->
+  <aside class="sources">
+    <h3>Sources used</h3>
+
+    <div class="source-card">
+      <span class="num">1</span>
+      <div class="doc-type">Snowflake · Table</div>
+      <div class="title">revenue_monthly_mrr</div>
+      <div class="excerpt">Aggregated monthly recurring revenue across all contracted accounts, extraction 2026-05-31.</div>
+      <div class="meta"><span>q1_2026</span><span class="conf">conf 0.98</span></div>
+    </div>
+
+    <div class="source-card">
+      <span class="num">2</span>
+      <div class="doc-type">SharePoint · XLSX</div>
+      <div class="title">shift-copilot-case-data.xlsx — accounts</div>
+      <div class="excerpt">116 accounts across Enterprise, Mid-Market and SMB with contracted MRR and segment tagging.</div>
+      <div class="meta"><span>v12 · 2026-05-31</span><span class="conf">conf 0.96</span></div>
+    </div>
+
+    <div class="source-card">
+      <span class="num">3</span>
+      <div class="doc-type">SharePoint · XLSX</div>
+      <div class="title">cohort_retention — SMB sheet</div>
+      <div class="excerpt">Small cohort warning: 2026Q1 SMB n=24, below 30-seat confidence threshold documented in read_me.</div>
+      <div class="meta"><span>2026-05-31</span><span class="conf">conf 0.74</span></div>
+    </div>
+
+    <div class="source-card">
+      <span class="num">4</span>
+      <div class="doc-type">Internal · Memo</div>
+      <div class="title">CSM capacity note — 2026-04</div>
+      <div class="excerpt">Mentions onboarding bottleneck for new Enterprise seats onboarded in Q1 due to CSM reassignment.</div>
+      <div class="meta"><span>apr-2026</span><span class="conf">conf 0.82</span></div>
+    </div>
+
+    <div class="grounding">
+      <div class="row"><span class="label">Sources retrieved</span><span class="val">4 / 142 candidates</span></div>
+      <div class="row"><span class="label">Grounding rate</span><span class="val up">100%</span></div>
+      <div class="row"><span class="label">Response latency</span><span class="val">1.82s</span></div>
+      <div class="row"><span class="label">Model</span><span class="val">claude-opus-4-7</span></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  // ============ MODE SWITCH ============
+  const buttons = document.querySelectorAll('.mode-switch button');
+  const ask = document.querySelector('.ask-container');
+  const draft = document.querySelector('.draft-container');
+  const ta = document.querySelector('.composer textarea');
+  let mode = 'ask';
+
+  function setMode(next) {
+    mode = next;
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.mode === next));
+    if (next === 'ask') {
+      ask.classList.remove('hidden');
+      draft.classList.remove('active');
+      ta.placeholder = 'Ask about any document, metric or decision in your workspace…';
+    } else {
+      ask.classList.add('hidden');
+      draft.classList.add('active');
+      ta.placeholder = 'Ask Shift to rewrite, expand, cite or tighten this draft…';
+    }
+  }
+  buttons.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  // ============ AUTO-GROW TEXTAREA ============
+  ta.addEventListener('input', () => {
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 160) + 'px';
+  });
+
+  // ============ ACTIVITY LOG ============
+  function logActivity(text) {
+    const log = document.getElementById('activity');
+    const row = document.createElement('div');
+    row.className = 'activity-row flash';
+    row.innerHTML = `<span class="dot"></span>${text}`;
+    log.prepend(row);
+    setTimeout(() => row.classList.remove('flash'), 600);
+  }
+
+  // ============ AUTOSAVE PING ============
+  const draftDoc = document.getElementById('draftDoc');
+  const statusEl = document.getElementById('draftStatus');
+  let saveTimer;
+  function pingSave() {
+    statusEl.textContent = 'Saving…';
+    statusEl.classList.add('saving');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      statusEl.textContent = 'Autosaved · just now';
+      statusEl.classList.remove('saving');
+    }, 600);
+  }
+  draftDoc.addEventListener('input', pingSave);
+
+  // ============ SUGGESTIONS ============
+  const sugList = document.getElementById('sugList');
+  const sugEmpty = document.getElementById('sugEmpty');
+  const sugCount = document.getElementById('sugCount');
+
+  function refreshCount() {
+    const n = sugList.querySelectorAll('.suggestion').length;
+    sugCount.textContent = n;
+    sugEmpty.style.display = n === 0 ? 'block' : 'none';
+  }
+
+  function citeChip(n) {
+    const span = document.createElement('span');
+    span.className = 'cite-inline inserted';
+    span.textContent = n;
+    return span;
+  }
+
+  const SUG_HANDLERS = {
+    cite: () => {
+      const p = document.getElementById('pRetention');
+      if (!p) return;
+      const chip = citeChip('3');
+      // insert after "21.2pp drop,"
+      p.innerHTML = p.innerHTML.replace(
+        '60.7% (2026Q1), a 21.2pp drop',
+        '60.7% (2026Q1), a 21.2pp drop<span class="cite-inline inserted">3</span>'
+      );
+      logActivity('Inserted citation <em>[3] cohort_retention — SMB sheet</em>');
+    },
+    tighten: () => {
+      const hedge = document.getElementById('hedge');
+      if (!hedge) return;
+      hedge.outerHTML = '<span class="highlight inserted">a 21.2pp retention drop</span>';
+      logActivity('Tightened hedge language with concrete figure');
+    },
+    recommend: () => {
+      const p = document.createElement('p');
+      p.className = 'inserted';
+      p.innerHTML = `<strong>Recommendation.</strong> Pause net-new Enterprise seat acquisition for 30 days and run a focused root-cause sprint on onboarding capacity, CSM workload per account, and early-week engagement patterns for seats onboarded in 2026Q1<span class="cite-inline inserted">4</span>. Decision review scheduled for the next product council.`;
+      draftDoc.appendChild(p);
+      logActivity('Drafted <em>Recommendation</em> paragraph grounded in CSM capacity note');
+    }
+  };
+
+  sugList.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const card = btn.closest('.suggestion');
+    const action = card.dataset.action;
+    const op = btn.dataset.do;
+    if (op === 'apply' && SUG_HANDLERS[action]) SUG_HANDLERS[action]();
+    card.style.transition = 'all 240ms var(--ease)';
+    card.style.opacity = '0';
+    card.style.transform = 'translateX(8px)';
+    setTimeout(() => { card.remove(); refreshCount(); pingSave(); }, 240);
+  });
+
+  // ============ TEMPLATES ============
+  const TEMPLATES = {
+    memo: {
+      title: 'Internal memo',
+      body: `<h2>Internal memo — [topic]</h2>
+<p class="meta-line"><strong>To:</strong> [recipient] · <strong>From:</strong> Malu Quintela · <strong>Date:</strong> 2026-05-31</p>
+<p>Context in one paragraph. What changed, which metric moved, why we care.</p>
+<p>Evidence in one paragraph, with citations.</p>
+<p>Recommendation in one sentence.</p>`
+    },
+    rfp: {
+      title: 'RFP response',
+      body: `<h2>RFP response — [client]</h2>
+<p class="meta-line"><strong>Client:</strong> [name] · <strong>RFP ref:</strong> [id] · <strong>Due:</strong> [date]</p>
+<p><strong>Executive summary.</strong> One paragraph on why Shift fits this client's workflow.</p>
+<p><strong>Scope &amp; integrations.</strong> Grounded in client's stack from discovery call notes.</p>
+<p><strong>Security &amp; compliance.</strong> Tenant isolation, LGPD posture, audit log.</p>
+<p><strong>Commercials.</strong> Seat tiers, onboarding, SLAs.</p>`
+    },
+    brief: {
+      title: 'Exec brief',
+      body: `<h2>Executive brief — [initiative]</h2>
+<p class="meta-line"><strong>Owner:</strong> Malu Quintela · <strong>For:</strong> founders + Head of Product</p>
+<p><strong>Problem.</strong> One sentence.</p>
+<p><strong>Where we'll focus.</strong> One paragraph; the bet.</p>
+<p><strong>Not pursuing.</strong> Three bullets of what's explicitly off the table.</p>
+<p><strong>90-day impact.</strong> Numbers with sources.</p>`
+    },
+    blank: {
+      title: 'Blank draft',
+      body: `<h2>Untitled draft</h2>
+<p class="meta-line"><strong>Date:</strong> 2026-05-31</p>
+<p>Start typing, or ask Shift to draft a section for you below.</p>`
+    }
+  };
+
+  const tplChips = document.querySelectorAll('.tpl-chip');
+  tplChips.forEach(chip => chip.addEventListener('click', () => {
+    const key = chip.dataset.tpl;
+    const tpl = TEMPLATES[key];
+    if (!tpl) return;
+    tplChips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    draftDoc.innerHTML = tpl.body;
+    // reset suggestions for template context
+    resetSuggestions(key);
+    logActivity(`Loaded template <em>${tpl.title}</em>`);
+    pingSave();
+  }));
+
+  function resetSuggestions(ctx) {
+    sugList.innerHTML = '';
+    const sets = {
+      memo: [
+        ['expand', 'Expand', 'Add a concrete evidence paragraph grounded in cohort_retention.', 'Draft it'],
+        ['tone', 'Tone', 'Soften "Recommendation" to match memo style.', 'Apply']
+      ],
+      rfp: [
+        ['security', 'Security', 'Insert LGPD + tenant isolation section from policy library.', 'Insert'],
+        ['customize', 'Customize', 'Pull discovery notes for [client] into Scope section.', 'Pull in']
+      ],
+      brief: [
+        ['numbers', '90-day impact', 'Populate with projected retention uplift from EDA.', 'Draft it'],
+        ['notdo', 'Not pursuing', 'Enumerate 3 explicit non-bets from product council notes.', 'Draft it']
+      ],
+      blank: []
+    };
+    (sets[ctx] || []).forEach(([action, st, body, cta]) => {
+      const el = document.createElement('div');
+      el.className = 'suggestion';
+      el.dataset.action = action;
+      el.innerHTML = `
+        <div class="st">${st}</div>
+        ${body}
+        <div class="actions">
+          <button class="action-btn primary mini" data-do="apply">${cta}</button>
+          <button class="action-btn mini" data-do="dismiss">Dismiss</button>
+        </div>`;
+      sugList.appendChild(el);
+    });
+    refreshCount();
+  }
+
+  // ============ TURN ASK INTO DRAFT ============
+  const turnBtn = document.querySelector('.copilot-actions .action-btn.primary');
+  if (turnBtn) {
+    turnBtn.addEventListener('click', () => {
+      setMode('draft');
+      // scroll to top of draft
+      document.querySelector('.main-scroll').scrollTo({ top: 0, behavior: 'smooth' });
+      logActivity('Turned Ask response into draft');
+    });
+  }
+
+  // ============ COMPOSER IN DRAFT MODE ============
+  // Simulated: typing a prompt and pressing Enter (or send) in draft mode appends a grounded paragraph.
+  const sendBtn = document.querySelector('.send');
+  function handleComposerSubmit() {
+    const text = ta.value.trim();
+    if (!text) return;
+    if (mode === 'draft') {
+      const p = document.createElement('p');
+      p.className = 'inserted';
+      p.innerHTML = simulateDraftReply(text);
+      draftDoc.appendChild(p);
+      logActivity(`Shift extended the draft from your prompt`);
+      pingSave();
+    } else {
+      // Ask mode: just flash — real response would be streamed
+      logActivity('Ask would stream a new grounded response here');
+    }
+    ta.value = '';
+    ta.style.height = 'auto';
+  }
+  sendBtn.addEventListener('click', handleComposerSubmit);
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleComposerSubmit();
+    }
+  });
+
+  function simulateDraftReply(prompt) {
+    const low = prompt.toLowerCase();
+    if (low.includes('recomend') || low.includes('recommend')) {
+      return `<strong>Recommendation.</strong> Based on the retention delta and CSM capacity signal, pause Enterprise acquisition for 30 days<span class="cite-inline inserted">4</span> and reinvest the saved headcount into onboarding depth for the 2026Q1 cohort.`;
+    }
+    if (low.includes('risk') || low.includes('risco')) {
+      return `<strong>Key risks.</strong> (1) Pausing acquisition may slow Q2 bookings by ~15%. (2) Root cause may be product-side, not CSM-side — if so, pause alone won't fix retention<span class="cite-inline inserted">2</span>. (3) Small SMB cohort uplift may not generalize.`;
+    }
+    if (low.includes('smb')) {
+      return `<strong>SMB note.</strong> The 2026Q1 SMB w12 uplift to 29.2% is based on a cohort of n=24 seats, below the 30-seat confidence threshold documented in the dataset read_me<span class="cite-inline inserted">3</span>. Treat as directional only.`;
+    }
+    return `<strong>Draft addition.</strong> ${prompt.charAt(0).toUpperCase() + prompt.slice(1)}. Grounded against workspace sources; expand or edit as needed.`;
+  }
+</script>
+</body>
+</html>

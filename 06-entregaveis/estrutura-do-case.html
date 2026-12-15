@@ -1,789 +1,587 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estrutura do case Shift</title>
-<meta name="claude:search" content="Trilha horizontal com 8 passos de um case de produto sobre retenção do Shift Copilot: perguntas, segmentos, dores, hipóteses, soluções, priorização, MVP e métricas. Cada passo expande ao clicar e mostra um status de evidência. Visual limpo, em cinza e azul, com tabelas e cartões. Também chamado de roadmap ou framework de product sense.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Estrutura do case — Shift Copilot · Retenção</title>
 <style>
-  /* Layout: cabeçalho, aviso de números aproximados, legenda, trilha horizontal de 8 passos, painel do passo ativo. */
-  :root {
-    --bg: #f4f6f8;
-    --surface: #ffffff;
-    --surface-2: #f8fafb;
-    --ink: #14202b;
-    --muted: #566373;
-    --line: #d9e0e7;
-    --accent: #1b5c8e;
-    --accent-soft: #e4eef6;
-    --ok: #17673f;
-    --ok-bg: #e2f2e8;
-    --warn: #7a4f00;
-    --warn-bg: #faedc9;
-    --todo: #4a5663;
-    --todo-bg: #e9edf1;
-    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0e141b;
-      --surface: #151d26;
-      --surface-2: #111922;
-      --ink: #e6ecf2;
-      --muted: #98a6b5;
-      --line: #263341;
-      --accent: #7ab6e6;
-      --accent-soft: #182736;
-      --ok: #6fd6a1;
-      --ok-bg: #12291d;
-      --warn: #f0c76a;
-      --warn-bg: #2d2410;
-      --todo: #a7b3c0;
-      --todo-bg: #1d2630;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0e141b;
-    --surface: #151d26;
-    --surface-2: #111922;
-    --ink: #e6ecf2;
-    --muted: #98a6b5;
-    --line: #263341;
-    --accent: #7ab6e6;
-    --accent-soft: #182736;
-    --ok: #6fd6a1;
-    --ok-bg: #12291d;
-    --warn: #f0c76a;
-    --warn-bg: #2d2410;
-    --todo: #a7b3c0;
-    --todo-bg: #1d2630;
-    color-scheme: dark;
-  }
+:root {
+  --bg: #fafafa; --card: #ffffff; --text: #111827; --muted: #6b7280;
+  --border: #e5e7eb; --border-soft: #f1f1f1; --accent: #2563eb;
+  --focus: #16a34a; --parked: #94a3b8;
+}
+[data-theme="dark"] {
+  --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+  --border: #334155; --border-soft: #1f2937; --accent: #60a5fa;
+  --focus: #4ade80; --parked: #64748b;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--text); margin: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; max-width: 1080px; margin: 0 auto; padding: 32px 24px 80px; font-size: 15px; }
+h1 { font-size: 24px; margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 18px; margin: 32px 0 12px; font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 15px; margin: 18px 0 6px; font-weight: 600; }
+h4 { font-size: 14px; margin: 14px 0 4px; font-weight: 600; }
+p { margin: 8px 0; }
+ul { padding-left: 20px; margin: 6px 0; }
+li { margin: 3px 0; }
+a { color: var(--accent); }
+code { background: var(--border-soft); padding: 1px 6px; border-radius: 3px; font-size: 13px; font-family: "SF Mono", Menlo, monospace; }
 
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.55;
-  }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 32px 20px 56px; }
-  h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.25; }
-  h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
-  h2 { font-size: 21px; font-weight: 600; }
-  h3 { font-size: 15px; font-weight: 600; }
-  p { margin: 0; }
-  ul { margin: 0; padding-left: 18px; }
-  li + li { margin-top: 4px; }
-  .lede { color: var(--muted); max-width: 70ch; margin-top: 8px; }
-  .num-font, td.n, th.n { font-variant-numeric: tabular-nums; }
+/* Header */
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+.sub { color: var(--muted); font-size: 13px; }
+.theme-btn { background: none; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; font-family: inherit; }
+.theme-btn:hover { color: var(--text); border-color: var(--text); }
 
-  /* Aviso de números aproximados */
-  .notice {
-    margin-top: 20px;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--accent);
-    background: var(--surface);
-    border-radius: 6px;
-    font-size: 14px;
-  }
-  .notice strong { font-weight: 600; }
+/* Banner */
+.banner { font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 10px 0; margin: 16px 0 24px; }
+.banner strong { color: var(--text); font-weight: 600; }
+.kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--border); border-radius: 4px; font-family: monospace; font-size: 11px; }
 
-  /* Legenda */
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; align-items: center; font-size: 13px; color: var(--muted); }
-  .legend .count { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+/* Trail */
+.trail { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; scrollbar-width: thin; }
+.step-btn { flex: 0 0 auto; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; cursor: pointer; text-align: left; color: var(--text); font-family: inherit; font-size: 13px; min-width: 130px; transition: all .15s; }
+.step-btn:hover { border-color: var(--accent); }
+.step-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.step-btn .num { color: var(--muted); font-size: 11px; letter-spacing: 0.3px; }
+.step-btn .ttl { display: block; font-weight: 600; margin-top: 2px; }
+.step-btn .st { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+.st.ok { color: var(--focus); } .st.mid { color: #d97706; } .st.todo { color: var(--parked); }
 
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.5;
-    white-space: nowrap;
-  }
-  .pill.ok { background: var(--ok-bg); color: var(--ok); }
-  .pill.warn { background: var(--warn-bg); color: var(--warn); }
-  .pill.todo { background: var(--todo-bg); color: var(--todo); }
+/* Panel */
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px 28px; margin-bottom: 16px; }
+.panel .meta { color: var(--muted); font-size: 13px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
+.panel table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 12px 0; }
+.panel th, .panel td { border-bottom: 1px solid var(--border-soft); padding: 8px 10px; text-align: left; }
+.panel th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); }
+.panel td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.source { color: var(--muted); font-size: 12px; font-style: italic; margin-top: 4px; }
 
-  /* Trilha horizontal */
-  .track {
-    display: flex;
-    gap: 8px;
-    margin-top: 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 6px;
-  }
-  .step {
-    flex: 1 0 118px;
-    min-width: 0;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-start;
-    text-align: left;
-    padding: 12px 12px 12px;
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    font: inherit;
-    cursor: pointer;
-  }
-  .step:hover { border-color: var(--accent); }
-  .step:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .step[aria-selected="true"] {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    box-shadow: 0 0 0 1px var(--accent) inset;
-  }
-  .stephead { display: flex; align-items: center; gap: 8px; width: 100%; }
-  .num {
-    display: inline-grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 1.5px solid var(--accent);
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    flex: none;
-  }
-  .step[aria-selected="true"] .num { background: var(--accent); color: var(--surface); }
-  .rail { flex: 1; height: 1px; background: var(--line); }
-  .step:last-child .rail { visibility: hidden; }
-  .stitle { font-size: 14px; font-weight: 500; line-height: 1.3; }
-  .step .pill { white-space: normal; font-size: 11px; padding: 2px 7px; text-align: left; line-height: 1.35; }
+/* Decision inline */
+.decision { color: var(--muted); font-size: 13.5px; font-style: italic; padding: 10px 12px; border-left: 2px solid var(--parked); margin: 12px 0; background: var(--border-soft); border-radius: 0 6px 6px 0; }
+.decision strong { color: var(--text); font-style: normal; }
 
-  /* Painel */
-  .panel {
-    margin-top: 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 24px;
-  }
-  .panel[hidden] { display: none; }
-  .phead { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
-  .eyebrow { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  .section + .section { margin-top: 22px; }
-  .section > h3 { margin-bottom: 8px; }
-  .muted { color: var(--muted); }
-  .small { font-size: 13px; }
-  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .card {
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 14px 16px;
-    min-width: 0;
-  }
-  .card h3 { margin-bottom: 6px; }
-  .tag {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-  .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 12px 0 4px; }
+/* Hypothesis cards */
+.hyp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+@media (max-width: 720px) { .hyp-grid { grid-template-columns: 1fr; } }
+.hyp { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; }
+.hyp.focus { border-color: var(--focus); background: color-mix(in srgb, var(--focus) 6%, var(--card)); }
+.hyp.parked { opacity: 0.6; }
+.hyp .id { font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.5px; }
+.hyp.focus .id { color: var(--focus); }
+.hyp .name { font-size: 16px; font-weight: 600; margin: 4px 0 8px; }
+.hyp .claim { font-size: 14px; margin-bottom: 14px; color: var(--text); }
+.hyp .section-label { font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; margin: 10px 0 4px; }
+.hyp ul { font-size: 13.5px; margin: 0 0 4px; padding-left: 18px; }
+.hyp li { margin: 4px 0; line-height: 1.5; }
+.hyp .state-tag { align-self: flex-start; margin-bottom: 8px; font-size: 10.5px; padding: 2px 8px; border-radius: 10px; font-weight: 600; letter-spacing: 0.4px; }
+.hyp.focus .state-tag { background: var(--focus); color: white; }
+.hyp.parked .state-tag { background: var(--parked); color: white; }
+.hyp .focus-btn { margin-top: 14px; align-self: flex-start; background: none; border: 1px solid var(--accent); color: var(--accent); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px; }
+.hyp .focus-btn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.hyp.focus .focus-btn { border-color: var(--focus); color: var(--focus); }
 
-  /* Tabelas */
-  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  th { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface-2); }
-  tr:last-child td { border-bottom: 0; }
-  th.n, td.n { text-align: right; font-family: var(--font-mono); font-size: 13px; }
-  .ret { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
-  .bar { width: 72px; height: 6px; background: var(--todo-bg); border-radius: 3px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--accent); }
+/* Picker state line */
+.picker-state { font-size: 13px; color: var(--muted); padding: 10px 14px; margin: 12px 0 0; border-left: 2px solid var(--border); background: var(--border-soft); border-radius: 0 6px 6px 0; }
+.picker-state strong { color: var(--text); }
 
-  /* Estado em branco */
-  .blank {
-    border: 1.5px dashed var(--line);
-    border-radius: 8px;
-    padding: 28px 20px;
-    text-align: center;
-    color: var(--muted);
-    background: var(--surface-2);
-  }
-  .blank strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+/* Map */
+.q-group { margin-top: 20px; }
+.q-group-title { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin: 12px 0 8px; }
+.q-item { border-top: 1px solid var(--border-soft); padding: 14px 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; }
+.q-item:last-child { border-bottom: 1px solid var(--border-soft); }
+.q-item .q { font-weight: 600; font-size: 14.5px; margin-bottom: 4px; }
+.q-item .meta-line { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+.q-item dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 6px 0 0; font-size: 13px; }
+.q-item dt { color: var(--muted); font-weight: 500; }
+.q-item dd { margin: 0; }
+.q-item .chip { align-self: start; font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+.chip.ok { background: var(--focus); color: white; }
+.chip.mid { background: #d97706; color: white; }
+.chip.todo { background: var(--parked); color: white; }
+.blank-chip { color: var(--muted); font-style: italic; font-size: 13px; }
 
-  /* Hipóteses */
-  .hyp { display: flex; flex-direction: column; gap: 4px; }
-  .hyp .iff { font-weight: 500; margin-bottom: 4px; }
-  .hyp.is-focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-  .hyp.is-parked { opacity: 0.92; }
-  .badge { display: none; margin-left: 8px; font-family: var(--font-body); font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; vertical-align: middle; }
-  .hyp.is-focus .badge.focus { display: inline-block; background: var(--accent); color: var(--surface); }
-  .hyp.is-parked .badge.park { display: inline-block; background: var(--todo-bg); color: var(--todo); }
-  .btn {
-    margin-top: 10px;
-    align-self: flex-start;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--accent);
-    background: transparent;
-    border: 1px solid var(--accent);
-    border-radius: 6px;
-    padding: 5px 10px;
-    cursor: pointer;
-  }
-  .btn:hover { background: var(--accent-soft); }
-  .btn.plain { color: var(--ink); border-color: var(--line); }
-  .btn.plain:hover { border-color: var(--accent); }
-  .map { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; }
-  .map h3 { margin-bottom: 6px; }
-  .empty { color: var(--muted); font-size: 14px; }
-  .park-item { padding: 8px 0; border-top: 1px solid var(--line); }
-  .park-item:first-of-type { border-top: 0; }
-  .nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .nav .btn { margin-top: 0; }
-  footer { margin-top: 24px; font-size: 13px; color: var(--muted); max-width: 80ch; }
-
-  @media (max-width: 760px) {
-    .cols, .cols-3, .map { grid-template-columns: minmax(0, 1fr); }
-    .panel { padding: 18px 16px; }
-    h1 { font-size: 23px; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+/* Step × seção table */
+.panel.flat { padding: 0; border: 1px solid var(--border); }
+.panel.flat table { margin: 0; }
+.panel.flat th, .panel.flat td { padding: 10px 14px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Estrutura do case: retenção do Shift Copilot</h1>
-    <p class="lede">Os 8 passos do case, com o que já tenho de evidência em cada um e o que ainda depende de mim. Passos 5, 6 e 7 ficam em branco de propósito.</p>
-  </header>
 
-  <div class="notice" role="note">
-    <strong>Números conferidos na planilha.</strong> Os valores foram recalculados a partir de shift-copilot-case-data.xlsx (extraída em 2026-05-31), com os nomes de segmento normalizados em três: Enterprise, Mid-Market e SMB.
+<div class="top">
+  <div>
+    <h1>Estrutura do case — Shift Copilot · Retenção</h1>
+    <div class="sub">Documento, protótipo e planilha em inglês. Entrega a vaz@getenter.ai em 1 semana.</div>
   </div>
-
-  <div class="legend" aria-label="Legenda de status">
-    <span class="pill ok">✅ Tenho evidência</span>
-    <span class="pill warn">🟡 Parcial</span>
-    <span class="pill todo">⬜ Falta e é decisão minha</span>
-    <span class="count">1 ✅ · 4 🟡 · 3 ⬜</span>
-  </div>
-
-  <div class="track" role="tablist" aria-label="Passos do case">
-    <button class="step" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" tabindex="0" data-step="1">
-      <span class="stephead"><span class="num">1</span><span class="rail"></span></span>
-      <span class="stitle">Clarifying questions</span>
-      <span class="pill warn">🟡 Parcial</span>
-    </button>
-    <button class="step" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-step="2">
-      <span class="stephead"><span class="num">2</span><span class="rail"></span></span>
-      <span class="stitle">Segmentação de usuários</span>
-      <span class="pill ok">✅ Evidência</span>
-    </button>
-    <button class="step" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-step="3">
-      <span class="stephead"><span class="num">3</span><span class="rail"></span></span>
-      <span class="stitle">Dores por segmento</span>
-      <span class="pill warn">🟡 Parcial</span>
-    </button>
-    <button class="step" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-step="4">
-      <span class="stephead"><span class="num">4</span><span class="rail"></span></span>
-      <span class="stitle">Hipóteses</span>
-      <span class="pill warn">🟡 Parcial</span>
-    </button>
-    <button class="step" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-step="5">
-      <span class="stephead"><span class="num">5</span><span class="rail"></span></span>
-      <span class="stitle">Brainstorm de soluções</span>
-      <span class="pill todo">⬜ Decisão minha</span>
-    </button>
-    <button class="step" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1" data-step="6">
-      <span class="stephead"><span class="num">6</span><span class="rail"></span></span>
-      <span class="stitle">Priorização</span>
-      <span class="pill todo">⬜ Decisão minha</span>
-    </button>
-    <button class="step" role="tab" id="tab-7" aria-controls="panel-7" aria-selected="false" tabindex="-1" data-step="7">
-      <span class="stephead"><span class="num">7</span><span class="rail"></span></span>
-      <span class="stitle">MVP vs. nice to have</span>
-      <span class="pill todo">⬜ Decisão minha</span>
-    </button>
-    <button class="step" role="tab" id="tab-8" aria-controls="panel-8" aria-selected="false" tabindex="-1" data-step="8">
-      <span class="stephead"><span class="num">8</span><span class="rail"></span></span>
-      <span class="stitle">Métricas de sucesso</span>
-      <span class="pill warn">🟡 Parcial</span>
-    </button>
-  </div>
-
-  <!-- PASSO 1 -->
-  <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
-    <div class="phead">
-      <div><p class="eyebrow">Passo 1 de 8</p><h2>Clarifying questions</h2></div>
-      <span class="pill warn">🟡 Parcial</span>
-    </div>
-    <p class="muted">O briefing separa dois casos: dúvida sobre a instrução, que eles resolvem se você perguntar, e lacuna nos dados, em que você declara uma premissa e segue. Não tenho registro de que alguma pergunta já tenha sido enviada ou respondida.</p>
-
-    <div class="section cols">
-      <div class="card">
-        <h3>Perguntar à Enter (ambiguidade da instrução)</h3>
-        <ul>
-          <li>Qual é a definição oficial de “seat ativo” e de retenção no nível do seat (o “N semanas” do primer)?</li>
-          <li>A janela de 90 dias do modelo começa de quando? Qual é a data de referência (“hoje”) dos dados?</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Assumir e declarar (lacuna nos dados)</h3>
-        <ul>
-          <li>O que conta como “primeiro valor” (<code>first_value_by_day7</code>) e o que é a Feature X.</li>
-          <li>Como a Shift define os segmentos e se a coluna é consistente.</li>
-          <li>CAC e ARPU: por conta ou por seat, e por segmento?</li>
-          <li>Como <code>weeks_active</code> é contado: o mínimo na planilha é 1 semana. No gráfico da EDA, os rótulos das faixas (1w, 2w…) estavam deslocados em uma semana.</li>
-          <li>Há seats com <code>exec_sponsor</code> em MM e SMB. É regra real ou dado sujo?</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="section">
-      <h3>Já respondido pelo briefing</h3>
-      <ul>
-        <li>Audiência: fundadores e Head of Product, sessão de 60 minutos; o documento é lido antes.</li>
-        <li>Entregáveis: documento de até 4 páginas, protótipo com design doc de 1 página e planilha com modelo de 90 dias.</li>
-        <li>Tudo em inglês, esforço de cerca de 8 horas, prazo de 1 semana, squad dado.</li>
-      </ul>
-    </div>
-    <div class="nav"><span></span><button class="btn plain" data-go="2">Próximo passo →</button></div>
-  </section>
-
-  <!-- PASSO 2 -->
-  <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-    <div class="phead">
-      <div><p class="eyebrow">Passo 2 de 8</p><h2>Segmentação de usuários</h2></div>
-      <span class="pill ok">✅ Tenho evidência</span>
-    </div>
-    <p class="muted">Segmento é o tamanho da empresa cliente. O “usuário” é o seat: analistas, gestores e especialistas em operações. Logos grandes têm CSM e sponsor executivo; os menores são self-serve.</p>
-
-    <div class="section">
-      <h3>Seats por segmento</h3>
-      <div class="tbl">
-        <table>
-          <thead>
-            <tr>
-              <th>Segmento</th>
-              <th class="n">Contratados</th>
-              <th class="n">Onboarded</th>
-              <th class="n">Ativos</th>
-              <th class="n">Perdidos</th>
-              <th class="n">Survival hoje</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Enterprise</td><td class="n">468</td><td class="n">353</td><td class="n">259</td><td class="n">94</td>
-              <td class="n"><span class="ret"><span class="bar"><i style="width:73.4%"></i></span>73,4%</span></td>
-            </tr>
-            <tr>
-              <td>Mid-Market</td><td class="n">453</td><td class="n">350</td><td class="n">134</td><td class="n">216</td>
-              <td class="n"><span class="ret"><span class="bar"><i style="width:38.3%"></i></span>38,3%</span></td>
-            </tr>
-            <tr>
-              <td>SMB</td><td class="n">381</td><td class="n">296</td><td class="n">73</td><td class="n">223</td>
-              <td class="n"><span class="ret"><span class="bar"><i style="width:24.7%"></i></span>24,7%</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="small muted" style="margin-top:8px">Survival hoje = ativos ÷ onboarded, de todas as coortes (não é a retenção na semana 24 do passo 3). Perdidos = onboarded − ativos. Valores conferidos na planilha (abas seats e accounts).</p>
-    </div>
-
-    <div class="section">
-      <h3>O que a tabela já mostra</h3>
-      <ul>
-        <li>Mid-Market e SMB somam 439 dos 533 seats perdidos (82,4%), contando seats, não receita.</li>
-        <li>Entre contratados e onboarded, os três segmentos perdem algo parecido (de 22,3% no SMB a 24,6% no Enterprise). Pela definição do briefing, retenção só conta a partir do onboarding.</li>
-        <li>O pool foi medido em seats. Falta ponderar por MRR e ARPU por segmento.</li>
-        <li>Segmento pode confundir a leitura de CSM, sponsor e tamanho de conta: comparar dentro do segmento.</li>
-      </ul>
-    </div>
-    <div class="nav"><button class="btn plain" data-go="1">← Passo anterior</button><button class="btn plain" data-go="3">Próximo passo →</button></div>
-  </section>
-
-  <!-- PASSO 3 -->
-  <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-    <div class="phead">
-      <div><p class="eyebrow">Passo 3 de 8</p><h2>Dores por segmento</h2></div>
-      <span class="pill warn">🟡 Parcial</span>
-    </div>
-    <p class="muted">Estas são as dores como aparecem nos números: em que momento cada segmento perde seats. O que os usuários dizem (entrevistas, tickets de suporte e notas do time de CS) ainda não foi cruzado com isso.</p>
-
-    <div class="section cols-3">
-      <div class="card">
-        <span class="tag">SMB</span>
-        <h3>Perde cedo</h3>
-        <ul>
-          <li>186 de 296 seats (62,8%) ficaram ativos por 4 semanas ou menos antes de sair.</li>
-          <li>Retenção das coortes com 24 semanas ou mais: 35,5% na semana 4 e 23,4% na semana 24.</li>
-          <li>Só 51,4% chegam ao primeiro valor na primeira semana.</li>
-          <li>Metade dos seats que saem ficou ativa 1 semana ou menos (mediana).</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="tag">Mid-Market</span>
-        <h3>Perde cedo e de novo</h3>
-        <ul>
-          <li>149 de 350 seats (42,6%) ficaram ativos por 4 semanas ou menos antes de sair.</li>
-          <li>Perde mais 14,0 pontos percentuais entre a semana 4 e a semana 8 (de 50,2% para 36,3%); na semana 24 a retenção é 30,5%.</li>
-          <li>50,0% chegam ao primeiro valor na primeira semana.</li>
-          <li>Metade dos seats que saem ficou ativa 2 semanas ou menos (mediana).</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="tag">Enterprise</span>
-        <h3>Perde pouco e tarde</h3>
-        <ul>
-          <li>29 de 353 seats (8,2%) ficaram ativos por 4 semanas ou menos antes de sair.</li>
-          <li>O maior número de saídas vem entre a semana 5 e a semana 8 (32 seats); na semana 24 a retenção é 70,1%.</li>
-          <li>Poucos seats que poderiam ser recuperados: 94 seats perdidos.</li>
-          <li>Metade dos seats que saem ficou ativa 6 semanas ou menos (mediana).</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="section">
-      <h3>Por que a retenção na semana 24 não é igual à survival do passo 2</h3>
-      <p class="small muted">São duas medidas diferentes. A retenção na semana 24 (Enterprise 70,1%, Mid-Market 30,5%, SMB 23,4%) é a média das coortes mensais de 2025 que já completaram 24 semanas. A survival do passo 2 (73,4%, 38,3% e 24,7%) é ativos ÷ onboarded de todos os seats, inclusive os recentes, que ainda não tiveram tempo de sair; por isso fica mais alta, principalmente no Mid-Market. Só com seats que têm 24 semanas ou mais desde o onboarding, a parcela de ativos é 66,7%, 28,4% e 23,0%, bem perto da retenção na semana 24.</p>
-    </div>
-
-    <div class="section">
-      <h3>O que falta para fechar este passo</h3>
-      <ul>
-        <li>Comparar as contas com pior desempenho com o que dizem as entrevistas, os tickets de suporte, as notas do time de CS e os pedidos de funcionalidades: confirma ou contradiz?</li>
-        <li>As entrevistas são uma amostra escolhida, não aleatória: servem para entender o porquê, não para medir tamanho.</li>
-      </ul>
-    </div>
-    <div class="nav"><button class="btn plain" data-go="2">← Passo anterior</button><button class="btn plain" data-go="4">Próximo passo →</button></div>
-  </section>
-
-  <!-- PASSO 4 -->
-  <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
-    <div class="phead">
-      <div><p class="eyebrow">Passo 4 de 8</p><h2>Hipóteses: “se eu resolver X, então Y”</h2></div>
-      <span class="pill warn">🟡 Parcial</span>
-    </div>
-    <p class="muted">Quatro candidatas montadas só com a evidência da EDA. Nenhuma foi escolhida. Todas são correlações lidas de gráficos, e nenhuma está provada como causa.</p>
-
-    <div class="section cols" id="hyps">
-      <article class="card hyp" data-h="H1">
-        <span class="tag">H1</span>
-        <h3>Primeiro valor na semana 1<span class="badge focus">Foco</span><span class="badge park">NOT to pursue</span></h3>
-        <p class="iff">Se mais seats chegarem ao primeiro valor até o dia 7, então a survival sobe, sobretudo em MM e SMB.</p>
-        <p class="label">Evidência</p>
-        <ul>
-          <li>Survival com × sem FV@D7: Enterprise 77,8% × 65,0%; MM 46,9% × 29,7%; SMB 32,2% × 16,7%.</li>
-          <li>A maior perda de MM e SMB acontece antes do w4.</li>
-          <li>Simulação da EDA (FV@D7 de 50% para 70%): +3,4 pp no MM e +2,9 pp no SMB, ou seja, 12,0 e 8,6 seats no pool atual (20,6 no total).</li>
-        </ul>
-        <p class="label">Risco</p>
-        <ul>
-          <li>Correlação lida como causa: quem pretende ficar tende a chegar ao valor cedo. O ganho real pode ser menor que o simulado.</li>
-          <li>Ganho simulado é modesto (2,9 a 3,4 pp) e a definição de “primeiro valor” ainda não foi confirmada.</li>
-        </ul>
-        <button class="btn" data-pick="H1">Marcar como foco</button>
-      </article>
-
-      <article class="card hyp" data-h="H2">
-        <span class="tag">H2</span>
-        <h3>Qualidade percebida<span class="badge focus">Foco</span><span class="badge park">NOT to pursue</span></h3>
-        <p class="iff">Se respostas e rascunhos decepcionarem menos, então menos seats abandonam o produto.</p>
-        <p class="label">Evidência</p>
-        <ul>
-          <li>Seats que reportaram problema de qualidade sobrevivem menos: −2,6 pp (Enterprise), −6,7 pp (MM), −8,1 pp (SMB).</li>
-        </ul>
-        <p class="label">Risco</p>
-        <ul>
-          <li>O pool não foi dimensionado: não sei quantos seats reportaram problema.</li>
-          <li>Pode ser efeito, não causa: quem já ia sair é quem reclama.</li>
-          <li>Falta cruzar com tickets e entrevistas. “Derruba mesmo em quem ativou” não aparece no painel.</li>
-        </ul>
-        <button class="btn" data-pick="H2">Marcar como foco</button>
-      </article>
-
-      <article class="card hyp" data-h="H3">
-        <span class="tag">H3</span>
-        <h3>Patrocínio executivo (sponsor)<span class="badge focus">Foco</span><span class="badge park">NOT to pursue</span></h3>
-        <p class="iff">Se seats de MM e SMB tiverem o apoio que um sponsor dá, então a survival sobe.</p>
-        <p class="label">Evidência</p>
-        <ul>
-          <li><code>exec_sponsor</code>: +20,2 pp no MM, +12,1 pp no SMB, +2,9 pp no Enterprise.</li>
-          <li>Só 11,7% dos seats do MM têm sponsor.</li>
-          <li><code>has_csm</code> não ajuda: +0,6 pp (Enterprise), −2,8 pp (MM), −3,6 pp (SMB).</li>
-        </ul>
-        <p class="label">Risco</p>
-        <ul>
-          <li>Viés de seleção: contas com sponsor já tendem a ser mais engajadas.</li>
-          <li>Alcance pequeno e dependência de um humano, difícil de escalar no SMB.</li>
-          <li>Sponsor fora do Enterprise precisa ser conferido: pode ser dado sujo.</li>
-        </ul>
-        <button class="btn" data-pick="H3">Marcar como foco</button>
-      </article>
-
-      <article class="card hyp" data-h="H4">
-        <span class="tag">H4</span>
-        <h3>Queda entre w4 e w8<span class="badge focus">Foco</span><span class="badge park">NOT to pursue</span></h3>
-        <p class="iff">Se eu reter melhor entre a semana 4 e a 8, então menos seats se perdem antes de virar hábito.</p>
-        <p class="label">Evidência</p>
-        <ul>
-          <li>Curva de retenção de w4 para w8: MM 50,2% → 36,3%, SMB 35,5% → 27,2%, Enterprise 90,4% → 82,1% (coortes com 24 semanas ou mais).</li>
-          <li>Churners em 5–8 semanas: MM 48, Enterprise 32, SMB 24. Depois do w12 a curva quase não cai.</li>
-        </ul>
-        <p class="label">Risco</p>
-        <ul>
-          <li>É a segunda onda: o pool é menor que a perda antes do w4.</li>
-          <li>“Hábito” é uma interpretação; o dado não mede formação de hábito.</li>
-        </ul>
-        <button class="btn" data-pick="H4">Marcar como foco</button>
-      </article>
-    </div>
-
-    <div class="section">
-      <h3>Do passo 4 ao documento</h3>
-      <p class="muted small" style="margin-bottom:10px">O documento tem uma seção “Where you will focus” (uma aposta) e uma “What I decided NOT to pursue” (o briefing pede 2–3 itens, com o argumento de cada um). Marque uma hipótese como foco para ver as outras caírem na segunda seção. Fica vazio até eu escolher; a escolha é só deste navegador.</p>
-      <div class="map">
-        <div class="card" id="map-focus" aria-live="polite">
-          <h3>Where you will focus</h3>
-          <p class="empty" id="focus-empty">Ainda não escolhi. Decisão minha.</p>
-          <p id="focus-name" hidden></p>
-        </div>
-        <div class="card" id="map-park" aria-live="polite">
-          <h3>What I decided NOT to pursue</h3>
-          <p class="empty" id="park-empty">As hipóteses que eu não escolher aparecem aqui, cada uma com o meu argumento de por que é seguro parquear.</p>
-          <div id="park-list"></div>
-          <p class="small muted" style="margin-top:10px">Também já apareceram como candidatas a parquear: o gap entre contratados e onboarded (fora da definição de retenção) e o churn tardio do Enterprise (pool de 94 seats).</p>
-        </div>
-      </div>
-    </div>
-    <div class="nav"><button class="btn plain" data-go="3">← Passo anterior</button><button class="btn plain" data-go="5">Próximo passo →</button></div>
-  </section>
-
-  <!-- PASSO 5 -->
-  <section class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" hidden>
-    <div class="phead">
-      <div><p class="eyebrow">Passo 5 de 8</p><h2>Brainstorm de soluções</h2></div>
-      <span class="pill todo">⬜ Falta e é decisão minha</span>
-    </div>
-    <div class="blank"><strong>Em branco, de propósito.</strong>As soluções, e quem é o “usuário” da aposta (seat, CSM ou sponsor), são decisão minha.</div>
-    <div class="section">
-      <h3>O que o briefing exige depois deste passo</h3>
-      <ul>
-        <li>Uma aposta específica o bastante para ser entendida sem perguntas: para quem é e qual mudança de comportamento provoca.</li>
-        <li>Uma intervenção nova por cima do Copilot, não um clone dele.</li>
-      </ul>
-    </div>
-    <div class="nav"><button class="btn plain" data-go="4">← Passo anterior</button><button class="btn plain" data-go="6">Próximo passo →</button></div>
-  </section>
-
-  <!-- PASSO 6 -->
-  <section class="panel" id="panel-6" role="tabpanel" aria-labelledby="tab-6" hidden>
-    <div class="phead">
-      <div><p class="eyebrow">Passo 6 de 8</p><h2>Priorização</h2></div>
-      <span class="pill todo">⬜ Falta e é decisão minha</span>
-    </div>
-    <div class="blank"><strong>Em branco, de propósito.</strong>Qual problema atacar e o que despriorizar é decisão minha.</div>
-    <div class="section">
-      <h3>O que o briefing exige depois deste passo</h3>
-      <ul>
-        <li>“Why this problem”: por que este é o problema mais relevante a resolver.</li>
-        <li>Para cada problema parqueado, o argumento de por que parar é a decisão certa. O briefing diz que olha essa seção com atenção.</li>
-      </ul>
-    </div>
-    <div class="nav"><button class="btn plain" data-go="5">← Passo anterior</button><button class="btn plain" data-go="7">Próximo passo →</button></div>
-  </section>
-
-  <!-- PASSO 7 -->
-  <section class="panel" id="panel-7" role="tabpanel" aria-labelledby="tab-7" hidden>
-    <div class="phead">
-      <div><p class="eyebrow">Passo 7 de 8</p><h2>MVP vs. nice to have</h2></div>
-      <span class="pill todo">⬜ Falta e é decisão minha</span>
-    </div>
-    <div class="blank"><strong>Em branco, de propósito.</strong>O que entra na primeira versão e o que fica de fora é decisão minha.</div>
-    <div class="section">
-      <h3>O que o briefing exige depois deste passo</h3>
-      <ul>
-        <li>“What ships first”: 2–3 requisitos que eu me recusaria a cortar.</li>
-        <li>O que eu reduziria ou adiaria para lançar mais rápido, com o motivo de ser seguro lançar sem.</li>
-      </ul>
-    </div>
-    <div class="nav"><button class="btn plain" data-go="6">← Passo anterior</button><button class="btn plain" data-go="8">Próximo passo →</button></div>
-  </section>
-
-  <!-- PASSO 8 -->
-  <section class="panel" id="panel-8" role="tabpanel" aria-labelledby="tab-8" hidden>
-    <div class="phead">
-      <div><p class="eyebrow">Passo 8 de 8</p><h2>Métricas de sucesso</h2></div>
-      <span class="pill warn">🟡 Parcial</span>
-    </div>
-    <p class="muted">Tenho os valores de hoje. Qual métrica de resultado, qual indicador de curto prazo e quais guardrails dependem da aposta que eu escolher nos passos 5 a 7.</p>
-
-    <div class="section">
-      <h3>Baseline atual por segmento</h3>
-      <div class="tbl">
-        <table>
-          <thead>
-            <tr>
-              <th>Segmento</th>
-              <th class="n">Survival hoje</th>
-              <th class="n">FV@D7 hoje</th>
-              <th class="n">p(ativo | FV)</th>
-              <th class="n">p(ativo | sem FV)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Enterprise</td><td class="n">73,4%</td><td class="n">65,2%</td><td class="n">77,8%</td><td class="n">65,0%</td></tr>
-            <tr><td>Mid-Market</td><td class="n">38,3%</td><td class="n">50,0%</td><td class="n">46,9%</td><td class="n">29,7%</td></tr>
-            <tr><td>SMB</td><td class="n">24,7%</td><td class="n">51,4%</td><td class="n">32,2%</td><td class="n">16,7%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="small muted" style="margin-top:8px">Fonte: planilha (aba seats), conferida. FV = first value (primeiro valor até o dia 7). Survival hoje = ativos ÷ onboarded de todas as coortes, não a retenção na semana 24.</p>
-    </div>
-
-    <div class="section cols">
-      <div class="card">
-        <h3>O que o briefing exige</h3>
-        <ul>
-          <li>Uma métrica de resultado computável: qual retenção, em quais seats, em qual janela.</li>
-          <li>Indicador de curto prazo (2–3 semanas), com valor de hoje e meta.</li>
-          <li>Counter-metrics com valor de hoje e o limiar para recuar.</li>
-          <li>O mesmo número no documento, no modelo e no protótipo.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>O que ainda falta</h3>
-        <ul>
-          <li>ARPU, CAC e MRR por segmento para converter retenção em receita: ainda não trouxe esses valores para cá.</li>
-          <li>Premissa de quanto do efeito observado é causal. Se a aposta usar FV@D7, a simulação da EDA é um teto.</li>
-          <li>A escolha das métricas é decisão minha e depende dos passos 5 a 7.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="nav"><button class="btn plain" data-go="7">← Passo anterior</button><span></span></div>
-  </section>
-
-  <footer>
-    Fontes: CLAUDE.md, plano-de-acao.md e 01-empresa-mercado/contexto-produto-vendas-segmentos.md do repositório Enter-case; gráficos e tabelas da EDA enviados nesta conversa. Valores conferidos na planilha extraída em 2026-05-31.
-  </footer>
+  <button class="theme-btn" onclick="toggleTheme()">tema claro/escuro</button>
 </div>
 
+<div class="banner">
+  Números recalculados de <code>03-dados/shift-copilot-case-data.xlsx</code>, extração <strong>2026-05-31</strong>. <code>segment</code> normalizado em <code>seats</code>, 0 nulos. Projeções declaradas como premissa, não previsão. Nenhuma flag (FV@D7, sponsor, CSM, quality) está provada como causa — toda simulação é teto otimista. Navegação: <span class="kbd">←</span> <span class="kbd">→</span>.
+</div>
+
+<!-- Trail -->
+<div class="trail" id="trail"></div>
+
+<!-- Active panel -->
+<div id="panels"></div>
+
+<h2>Perguntas que o briefing exige</h2>
+<div id="map"></div>
+
+<h2>De qual passo vem cada resposta</h2>
+<div class="panel flat">
+<table>
+<tr><th>Passo</th><th>Alimenta</th></tr>
+<tr><td>1. Clarifying questions</td><td>Premissas declaradas no Diagnosis; e-mail ao Vaz.</td></tr>
+<tr><td>2. Segmentação</td><td>Diagnosis (tamanho do pool). Planilha § análise.</td></tr>
+<tr><td>3. Dores por segmento</td><td>Diagnosis (sintoma × causa). What NOT to pursue.</td></tr>
+<tr><td>4. Hipóteses</td><td>Where you will focus (Why this problem). What NOT to pursue.</td></tr>
+<tr><td>5. Brainstorm</td><td><em>Decisão sua.</em> Where you will focus (The bet).</td></tr>
+<tr><td>6. Priorização</td><td><em>Decisão sua.</em> Where you will focus (The bet, justificativa).</td></tr>
+<tr><td>7. MVP</td><td><em>Decisão sua.</em> Where you will focus (What ships first). Protótipo. Design doc.</td></tr>
+<tr><td>8. Métricas</td><td>Impact math. Leading indicator. Counter-metrics. Planilha § modelo.</td></tr>
+</table>
+</div>
+
+<h2>Verificação</h2>
+<div class="panel" id="verif"></div>
+
 <script>
-(function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
 
-  function show(n, moveFocus) {
-    n = Math.max(1, Math.min(tabs.length, n));
-    tabs.forEach(function (t, i) {
-      var on = (i + 1) === n;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.setAttribute('tabindex', on ? '0' : '-1');
-      if (on && moveFocus) { t.focus(); t.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }
-    });
-    panels.forEach(function (p, i) { p.hidden = (i + 1) !== n; });
-    try { if (location.hash !== '#passo-' + n) location.hash = 'passo-' + n; } catch (e) {}
+/* ============================================================
+   STEPS
+   ============================================================ */
+const STEPS = [
+  {
+    n:1, title:"Clarifying questions", st:"mid", stLabel:"parcial",
+    meta:"Separar o que é ambiguidade de instrução (pergunto ao Vaz) do que é ambiguidade de dado (declaro premissa e sigo).",
+    body: `
+      <h3>Perguntas de instrução (pergunto ao Vaz)</h3>
+      <ul>
+        <li>"Até 4 páginas" inclui capa, sumário ou apêndice?</li>
+        <li>Design doc de 1 página entra no limite de 4 páginas do documento ou é separado?</li>
+        <li>Planilha: Google Sheets com link ou .xlsx anexo?</li>
+        <li>Protótipo: link, arquivo ou vídeo?</li>
+        <li>Data de recebimento do briefing (para fechar o prazo de 7 dias).</li>
+      </ul>
+      <h3>Premissas declaradas (não pergunto)</h3>
+      <ul>
+        <li><strong>"Retenção de seat"</strong>: o briefing pede que eu defina. Candidatos: survival hoje, ret_w8 ponderado, ret_w12 ponderado, ret_w24 em coortes maduras.</li>
+        <li><strong>"Ativação"</strong>: uso <code>first_value_by_day7</code> como proxy — não existe evento "activated" explícito.</li>
+        <li><strong>"Active"</strong>: usou nas ~3 semanas antes de 2026-05-31 (conforme read_me).</li>
+        <li><strong><code>account_status</code></strong>: aplicado inconsistentemente no passado (read_me). Uso só como sinal direcional.</li>
+      </ul>
+    `
+  },
+
+  {
+    n:2, title:"Segmentação", st:"ok", stLabel:"tenho evidência",
+    meta:"Três segmentos se comportam de forma muito diferente. Isto é dado, não interpretação.",
+    body: `
+      <h3>Pool por segmento</h3>
+      <table>
+        <tr><th>Segment</th><th class="num">Logos</th><th class="num">Seats contratados</th><th class="num">Onboarded</th><th class="num">Ativos</th><th class="num">Survival hoje</th><th class="num">MRR atual (R$)</th></tr>
+        <tr><td>Enterprise</td><td class="num">14</td><td class="num">468</td><td class="num">353</td><td class="num">259</td><td class="num">73,4%</td><td class="num">103.920</td></tr>
+        <tr><td>Mid-Market</td><td class="num">30</td><td class="num">453</td><td class="num">350</td><td class="num">134</td><td class="num">38,3%</td><td class="num">64.980</td></tr>
+        <tr><td>SMB</td><td class="num">72</td><td class="num">381</td><td class="num">296</td><td class="num">73</td><td class="num">24,7%</td><td class="num">30.240</td></tr>
+        <tr><td>Total</td><td class="num"><strong>116</strong></td><td class="num"><strong>1.302</strong></td><td class="num"><strong>999</strong></td><td class="num"><strong>466</strong></td><td class="num"><strong>46,6%</strong></td><td class="num"><strong>199.140</strong></td></tr>
+      </table>
+      <p class="source">Fonte: <code>accounts</code> e <code>seats</code> (todas as linhas, <code>segment</code> normalizado).</p>
+
+      <h3>Survival hoje ≠ retenção em w24</h3>
+      <p>"Survival hoje" é ativos/onboarded <strong>em todas as coortes</strong>. "Retenção w24" usa só coortes com ≥24 semanas de vida. A diferença importa principalmente em MM:</p>
+      <table>
+        <tr><th>Segment</th><th class="num">Survival hoje</th><th class="num">ret_w24 ponderada</th><th class="num">Coortes maduras</th><th class="num">Seats na base</th></tr>
+        <tr><td>Enterprise</td><td class="num">73,4%</td><td class="num">72,7%</td><td class="num">7</td><td class="num">154</td></tr>
+        <tr><td>Mid-Market</td><td class="num">38,3%</td><td class="num">29,0%</td><td class="num">10</td><td class="num">221</td></tr>
+        <tr><td>SMB</td><td class="num">24,7%</td><td class="num">24,5%</td><td class="num">11</td><td class="num">241</td></tr>
+      </table>
+      <p class="source">Fonte: <code>cohort_retention</code>, <code>segment≠"All"</code>, média ponderada por <code>cohort_size</code>.</p>
+
+      <div class="decision"><strong>Decisão sua:</strong> qual métrica puxa o impact math — survival hoje, ret_w12 ou ret_w24.</div>
+    `
+  },
+
+  {
+    n:3, title:"Dores por segmento", st:"ok", stLabel:"tenho evidência",
+    meta:"Cada segmento morre em um momento diferente do ciclo de vida.",
+    body: `
+      <h3>Quando o seat morre (semanas ativas antes do churn)</h3>
+      <table>
+        <tr><th>Segment</th><th class="num">n churned</th><th class="num">Mediana</th><th class="num">w1</th><th class="num">w2</th><th class="num">3–4w</th><th class="num">5–8w</th><th class="num">9–12w</th><th class="num">13–24w</th><th class="num">25w+</th></tr>
+        <tr><td>Enterprise</td><td class="num">94</td><td class="num">6</td><td class="num">15</td><td class="num">10</td><td class="num">4</td><td class="num">32</td><td class="num">13</td><td class="num">10</td><td class="num">10</td></tr>
+        <tr><td>Mid-Market</td><td class="num">216</td><td class="num">2</td><td class="num"><strong>93</strong></td><td class="num">36</td><td class="num">20</td><td class="num">48</td><td class="num">6</td><td class="num">10</td><td class="num">3</td></tr>
+        <tr><td>SMB</td><td class="num">223</td><td class="num">1</td><td class="num"><strong>116</strong></td><td class="num">42</td><td class="num">28</td><td class="num">24</td><td class="num">2</td><td class="num">6</td><td class="num">5</td></tr>
+      </table>
+      <p class="source">Fonte: <code>seats</code> com <code>status="churned"</code>. <code>weeks_active</code> começa em 1 (recalculado).</p>
+
+      <h3>O que o qualitativo mostra</h3>
+      <p>Três padrões aparecem em tickets, notas de CS e entrevistas — <em>são cores da dor, não contagem de base</em>:</p>
+      <ul>
+        <li><strong>A — "Tela em branco"</strong>: seats que abrem o produto e não sabem o que fazer. Casa com a mediana de 1–2 semanas em MM/SMB.</li>
+        <li><strong>B — "Perdi a confiança"</strong>: seats que encontraram uma resposta errada e nunca mais confiaram. Mais forte em Enterprise e MM.</li>
+        <li><strong>C — "Já virou hábito, quero expandir"</strong>: Enterprise healthy pedindo integrações.</li>
+      </ul>
+      <p class="source"><code>user_interviews</code> é research-selected (não aleatório); <code>support_tickets</code> é amostra de 3 meses; <code>feature_requests</code> tem contagens aproximadas.</p>
+    `
+  },
+
+  {
+    n:4, title:"Hipóteses", st:"ok", stLabel:"tenho evidência",
+    meta:"Cinco leituras possíveis dos mesmos dados. Correlação, não causa. A escolha da aposta é sua.",
+    body: `
+      <div id="hypothesesGrid"></div>
+      <div class="picker-state" id="pickerState"></div>
+    `
+  },
+
+  {
+    n:5, title:"Brainstorm de soluções", st:"todo", stLabel:"decisão sua",
+    meta:"A partir da hipótese escolhida como foco no passo 4.",
+    body: `
+      <div class="decision">Em branco por desenho. <strong>Decisão sua.</strong></div>
+      <h3>O que o briefing exige depois deste passo</h3>
+      <ul>
+        <li>Documento § <em>Where you will focus (b) The bet</em>: o que é, para quem, qual mudança de comportamento. Precisa ser acionável sem perguntas de follow-up.</li>
+        <li>É uma <strong>intervenção</strong> sobre o Copilot, não um clone dele.</li>
+      </ul>
+    `
+  },
+
+  {
+    n:6, title:"Priorização", st:"todo", stLabel:"decisão sua",
+    meta:"Uma aposta só. O resto vai para 'NOT to pursue'.",
+    body: `
+      <div class="decision">Em branco por desenho. <strong>Decisão sua.</strong></div>
+      <h3>O que o briefing exige depois deste passo</h3>
+      <ul>
+        <li>Documento § <em>Where you will focus (a) Why this problem</em>: por que é o mais relevante.</li>
+        <li>Documento § <em>What I decided NOT to pursue</em>: 2 a 3 problemas descartados com argumento.</li>
+      </ul>
+    `
+  },
+
+  {
+    n:7, title:"MVP vs. nice to have", st:"todo", stLabel:"decisão sua",
+    meta:"Cortar bem é parte da avaliação.",
+    body: `
+      <div class="decision">Em branco por desenho. <strong>Decisão sua.</strong></div>
+      <h3>O que o briefing exige depois deste passo</h3>
+      <ul>
+        <li>Documento § <em>Where you will focus (c) What ships first</em>: 2 a 3 requisitos inegociáveis, o que corta ou adia, e o porquê de ser seguro cortar.</li>
+        <li>Protótipo: 1 fluxo, 1 a 3 telas, estados críticos.</li>
+        <li>Design doc (1 pg): premissas de design + 2 a 3 decisões com alternativa séria rejeitada.</li>
+      </ul>
+    `
+  },
+
+  {
+    n:8, title:"Métricas de sucesso", st:"mid", stLabel:"baselines prontos",
+    meta:"Os números de hoje estão aqui. A escolha das métricas, meta e limiares é sua.",
+    body: `
+      <h3>Candidatos à métrica de resultado</h3>
+      <table>
+        <tr><th>Métrica</th><th class="num">Enterprise</th><th class="num">Mid-Market</th><th class="num">SMB</th></tr>
+        <tr><td>Survival hoje</td><td class="num">73,4%</td><td class="num">38,3%</td><td class="num">24,7%</td></tr>
+        <tr><td>ret_w24 ponderada</td><td class="num">72,7%</td><td class="num">29,0%</td><td class="num">24,5%</td></tr>
+      </table>
+
+      <h3>Candidato a leading indicator: <code>first_value_by_day7</code></h3>
+      <table>
+        <tr><th>Segment</th><th class="num">FV@D7 hoje</th><th class="num">Ativo se FV=sim</th><th class="num">Ativo se FV=não</th><th class="num">Δ</th></tr>
+        <tr><td>Enterprise</td><td class="num">65,2%</td><td class="num">77,8%</td><td class="num">65,0%</td><td class="num">+12,8 pp</td></tr>
+        <tr><td>Mid-Market</td><td class="num">50,0%</td><td class="num">46,9%</td><td class="num">29,7%</td><td class="num">+17,1 pp</td></tr>
+        <tr><td>SMB</td><td class="num">51,4%</td><td class="num">32,2%</td><td class="num">16,7%</td><td class="num">+15,5 pp</td></tr>
+      </table>
+      <p class="source">Correlação, não causa. Simulação "FV@D7 sobe X → survival sobe Y" assume causalidade total; deve virar <strong>premissa editável</strong> na planilha (ex.: <code>causal_fraction</code> entre 0,3 e 0,7).</p>
+
+      <h3>Candidatos a counter-metric</h3>
+      <ul>
+        <li>Taxa de <code>reported_quality_issue</code> entre seats ativos — hoje: Enterprise 52%, MM 40%, SMB 27%.</li>
+        <li>Tickets de accuracy/wrong/trust — hoje: 10 em 20 na amostra.</li>
+        <li>CSM intervention rate — se a aposta depende de substituir trabalho humano.</li>
+      </ul>
+
+      <h3>Cadeia até receita</h3>
+      <table>
+        <tr><th>Parâmetro</th><th class="num">Valor</th></tr>
+        <tr><td>ARPU ativo blended</td><td class="num">R$ 207,10/mo</td></tr>
+        <tr><td>Gross margin</td><td class="num">72%</td></tr>
+        <tr><td>Contract length</td><td class="num">12 meses</td></tr>
+        <tr><td>MRR atual</td><td class="num">R$ 199.140</td></tr>
+        <tr><td>MRR contratado</td><td class="num">R$ 247.200</td></tr>
+        <tr><td>Gap (leak não reprecificado)</td><td class="num">R$ 48.060</td></tr>
+      </table>
+      <p class="source">Leak de uso só aparece em receita no renewal. Survival hoje subestima o risco financeiro.</p>
+
+      <div class="decision"><strong>Decisões suas:</strong> qual é a métrica de resultado, qual é o leading indicator, qual é a meta de 90 dias, qual é o limiar para recuar.</div>
+    `
+  },
+];
+
+/* ============================================================
+   HYPOTHESES
+   ============================================================ */
+const HYPS = [
+  {
+    id:"H1", name:"Primeiro valor na semana 1",
+    claim:"Se mais seats chegarem ao primeiro valor até o dia 7, então a survival sobe, sobretudo em MM e SMB.",
+    evidence: [
+      "Survival com × sem FV@D7: Enterprise 77,8% × 65,0%; MM 46,9% × 29,7%; SMB 32,2% × 16,7%.",
+      "A maior perda de MM e SMB acontece antes do w4 (mediana de churn: MM 2 sem, SMB 1 sem; 93 MM e 116 SMB morrem em w1).",
+      "Simulação se FV@D7 subir de 50% para 70%: +3,4 pp de survival em MM e +2,9 pp em SMB — cerca de 12 e 8,6 seats salvos no pool atual (20,6 no total).",
+    ],
+    risk: [
+      "Correlação lida como causa: quem pretende ficar tende a chegar ao valor cedo. O ganho real pode ser menor que o simulado.",
+      'Ganho simulado é modesto (2,9 a 3,4 pp) e a definição de "primeiro valor" ainda não foi confirmada.',
+      "FV@D7 pode ser um rótulo frouxo da base — não há evento log de ativação.",
+    ],
+  },
+  {
+    id:"H2", name:"Qualidade percebida",
+    claim:"Se respostas e rascunhos decepcionarem menos, então menos seats abandonam o produto.",
+    evidence: [
+      "Seats que reportaram problema de qualidade sobrevivem menos: −2,6 pp (Enterprise), −6,7 pp (MM), −8,1 pp (SMB).",
+      "10 de 20 tickets da amostra são accuracy, wrong answer ou trust. 11 contas pedem citações de fonte.",
+      "Entre quem já ativou (FV@D7=sim) em MM+SMB: survival 42,5% sem quality issue × 34,9% com quality issue — qualidade destrói valor recém-conquistado.",
+    ],
+    risk: [
+      "A flag <code>reported_quality_issue</code> pode ser proxy de uso intenso: quem usa mais encontra mais erro. O sinal pode se inverter.",
+      "O pool não foi dimensionado por segmento aqui: 183 seats em Enterprise, 140 em MM, 80 em SMB.",
+      "Falta cruzar com tickets e entrevistas no painel. \"Derruba mesmo em quem ativou\" não aparece ainda.",
+      "Resolver qualidade é trabalho de foundation (retrieval, calibration) — difícil caber em 90 dias.",
+    ],
+  },
+  {
+    id:"H3", name:"Lembrete que traz de volta",
+    claim:"Se o produto nudge o seat semanalmente (como o CSM faz hoje), então mais seats mantêm uso e viram hábito.",
+    evidence: [
+      "Ter CSM sozinho não move survival (Δ próximo de zero em todos os segmentos) — mas 4 entrevistas atribuem a volta ao email semanal da CSM.",
+      '6 contas pedem explicitamente "weekly value digest". Internal note: "mirrors what CSMs do manually; absent for self-serve".',
+      "9% dos seats SMB têm CSM; produtizar o lembrete cobre os outros 91%.",
+    ],
+    risk: [
+      "Quem nunca ativou não é reativado por email — provavelmente subcomponente da H1, não aposta separada.",
+      "4 entrevistas é n baixo, research-selected e enviesado para quem conversa com CS.",
+      "Risco de ruído (email spam) prejudicar quem está feliz.",
+    ],
+  },
+  {
+    id:"H4", name:"Integração que destrava expansão",
+    claim:"Se o Copilot grava resultado direto no Salesforce (Feature Y), então Enterprise expande seats.",
+    evidence: [
+      "9 contas pedem — INT-01 e INT-04 mencionam expansão explícita.",
+      "Nota interna de feature_requests: \"NOT most requested, most VISIBLE — tied to expansion, not retention.\"",
+      "Requesters são majoritariamente contas healthy/expanding do Enterprise.",
+    ],
+    risk: [
+      "Enterprise já tem 73% de survival — baixo ROI de retenção, por definição.",
+      "Pedido vem de quem já ama o produto, viés de sobrevivente.",
+      "Politicamente sedutor: pode distrair o foco de retenção.",
+      "Candidata forte a entrar em \"What NOT to pursue\" se a decisão for retenção.",
+    ],
+  },
+  {
+    id:"H5", name:"Pedidos de volume (export, mobile)",
+    claim:"Se o produto fizer export em massa ou tiver app mobile, então mais seats continuam ativos.",
+    evidence: [
+      "Bulk export é o pedido mais numeroso (14 contas, todos os segmentos).",
+      "Mobile é citado por 5 contas, majoritariamente SMB.",
+    ],
+    risk: [
+      "Nota interna do bulk export: \"low intensity — a convenience ask with no clear link to retention.\"",
+      "Nota interna do mobile: \"rarely used where shipped at peers.\"",
+      "Clássico falso sinal de volume — útil para demonstrar julgamento em \"NOT to pursue\".",
+    ],
+  },
+];
+
+/* ============================================================
+   BRIEFING MAP
+   ============================================================ */
+const MAP = [
+  // Diagnosis
+  { g:"Documento · Diagnosis (até ~1 pg de 4)", q:"1a. Onde está a alavanca real de retenção e onde não está", where:"Narrativa curta de abertura", steps:"2, 3, 4", have:"Survival por segmento; diferença entre survival hoje e ret_w24; FV@D7 como sinal mais forte.", lack:"Escolha do que é alavanca × não-alavanca.", who:"Decisão sua.", st:"mid" },
+  { g:"Documento · Diagnosis (até ~1 pg de 4)", q:"1b. Quais seats, segmentos ou momentos movem os números", where:"Tabela + 1 parágrafo", steps:"2, 3", have:"Pool completo; churn timing (SMB 1sem, MM 2sem, Ent 6sem); 3 clusters de dor.", lack:"—", who:"Qual momento priorizar é decisão sua.", st:"ok" },
+  { g:"Documento · Diagnosis (até ~1 pg de 4)", q:"1c. Tamanho de cada pool", where:"Linha na tabela da Diagnosis", steps:"2", have:"14/30/72 logos; 353/350/296 seats; MRR 103,9k/65,0k/30,2k; CAC 45k/6k/0,8k.", lack:"—", who:"É dado.", st:"ok" },
+  { g:"Documento · Diagnosis (até ~1 pg de 4)", q:"1d. Sintoma × causa", where:"1 a 2 parágrafos", steps:"3, 4", have:"Sintomas quant; candidatos a causa (FV@D7, qualidade, buyer≠user).", lack:"Qual é a causa principal.", who:"Decisão sua.", st:"mid" },
+  // Focus
+  { g:"Documento · Where you will focus (~1,5 pg)", q:"2a. Why this problem", where:"Parágrafo de abertura do foco", steps:"4, 6", have:"Correlações das hipóteses.", lack:"Problema escolhido e argumento.", who:"Decisão sua.", st:"todo" },
+  { g:"Documento · Where you will focus (~1,5 pg)", q:"2b. The bet: o que é, para quem, mudança de comportamento", where:"Parágrafo principal — precisa ser acionável", steps:"5, 6", have:"—", lack:"A aposta.", who:"Decisão sua.", st:"todo" },
+  { g:"Documento · Where you will focus (~1,5 pg)", q:"2c. What ships first (2 a 3 requisitos + o que corta)", where:"Lista curta", steps:"7", have:"—", lack:"MVP definido.", who:"Decisão sua.", st:"todo" },
+  { g:"Documento · Where you will focus (~1,5 pg)", q:"2d. Impact math — métrica + cadeia até receita", where:"Parágrafo que remete à planilha", steps:"2, 8", have:"Baselines (survival, FV@D7, ARPU, GM, pool).", lack:"Métrica escolhida e fração causal premissa.", who:"Decisão sua.", st:"mid" },
+  { g:"Documento · Where you will focus (~1,5 pg)", q:"2e. Leading indicator (valor hoje + meta)", where:"2 frases", steps:"8", have:"FV@D7 hoje: Ent 65%, MM 50%, SMB 51%.", lack:"Meta.", who:"Decisão sua.", st:"mid" },
+  { g:"Documento · Where you will focus (~1,5 pg)", q:"2f. Counter-metrics (valor hoje + limiar para recuar)", where:"2 frases", steps:"8", have:"Taxa de quality issue por segmento; tickets accuracy.", lack:"Limiar.", who:"Decisão sua.", st:"mid" },
+  // NOT pursue
+  { g:"Documento · What I decided NOT to pursue (~0,5 pg) — briefing avalia com atenção", q:"3. 2 a 3 problemas descartados com argumento", where:"Seção final do documento", steps:"4", have:"Candidatos: Feature Y, bulk export, mobile (com notas internas que ajudam o argumento).", lack:"Escolha final.", who:"Decisão sua.", st:"mid" },
+  // Prototype
+  { g:"Protótipo + design doc (1 pg)", q:"4. Superfície do protótipo (1 fluxo, 1 a 3 telas)", where:"Ferramenta à escolha — 1 a 2 h", steps:"7", have:"—", lack:"Fluxo escolhido.", who:"Decisão sua. Deve apontar na tela o número que a aposta move.", st:"todo" },
+  { g:"Protótipo + design doc (1 pg)", q:"5a. Premissas de design (usuário, momento, estado de espírito)", where:"~1/3 do design doc", steps:"3, 5", have:"Clusters A/B/C e lista de personas.", lack:"Narrativa do momento de uso.", who:"Decisão sua.", st:"mid" },
+  { g:"Protótipo + design doc (1 pg)", q:"5b. 2 a 3 decisões-chave + alternativa séria rejeitada", where:"~2/3 do design doc", steps:"6, 7", have:"—", lack:"Decisões.", who:"Decisão sua.", st:"todo" },
+  // Spreadsheet
+  { g:"Planilha", q:"6. Análise estruturada (abas com sinais)", where:"Google Sheets ou .xlsx", steps:"2, 3", have:"Todos os cortes computados; CSVs em <code>03-dados/saidas/</code>.", lack:"Montagem em Sheets.", who:"Quais cortes mostrar é decisão sua.", st:"mid" },
+  { g:"Planilha", q:"7. Modelo em fórmulas (baseline + 90d + premissas editáveis)", where:"Aba modelo", steps:"8", have:"Baselines prontos; aritmética testada.", lack:"Construção com fórmulas vivas.", who:"Premissas editáveis são decisão sua.", st:"mid" },
+  // Checklist
+  { g:"Entrega", q:"8. Doc ≤4 pg + protótipo + design doc + planilha, mesmos números, em inglês, para vaz@getenter.ai em 1 semana", where:"E-mail final", steps:"todos", have:"Tudo verificável no repo.", lack:"Consolidação.", who:"—", st:"todo" },
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const trailEl = document.getElementById('trail');
+const panelsEl = document.getElementById('panels');
+const mapEl = document.getElementById('map');
+
+STEPS.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'step-btn' + (i===0 ? ' active' : '');
+  b.innerHTML = `<span class="num">Passo ${s.n}</span><span class="ttl">${s.title}</span><span class="st ${s.st}">${s.stLabel}</span>`;
+  b.onclick = () => showStep(i);
+  trailEl.appendChild(b);
+
+  const p = document.createElement('div');
+  p.className = 'panel';
+  p.id = 'panel-'+i;
+  if (i !== 0) p.style.display = 'none';
+  p.innerHTML = `<h2>Passo ${s.n}: ${s.title}</h2><div class="meta">${s.meta}</div>${s.body}`;
+  panelsEl.appendChild(p);
+});
+
+function showStep(i) {
+  document.querySelectorAll('.step-btn').forEach((b,j) => b.classList.toggle('active', i===j));
+  STEPS.forEach((_,j) => document.getElementById('panel-'+j).style.display = (i===j) ? 'block' : 'none');
+  document.querySelectorAll('.step-btn')[i].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  if (STEPS[i].n === 4) renderHyps();
+}
+
+document.addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable) return;
+  const cur = [...document.querySelectorAll('.step-btn')].findIndex(b => b.classList.contains('active'));
+  if (e.key === 'ArrowRight' && cur < STEPS.length-1) showStep(cur+1);
+  if (e.key === 'ArrowLeft' && cur > 0) showStep(cur-1);
+});
+
+/* Map */
+let curGroup = null;
+MAP.forEach(it => {
+  if (it.g !== curGroup) {
+    const t = document.createElement('div');
+    t.className = 'q-group-title';
+    t.textContent = it.g;
+    mapEl.appendChild(t);
+    curGroup = it.g;
   }
+  const d = document.createElement('div');
+  d.className = 'q-item';
+  const chipClass = it.st === 'ok' ? 'ok' : it.st === 'mid' ? 'mid' : 'todo';
+  const chipLabel = it.st === 'ok' ? 'evidência' : it.st === 'mid' ? 'parcial' : 'em aberto';
+  const whoHtml = it.st === 'todo' ? `<span class="blank-chip">— deixar em branco · ${it.who}</span>` : it.who;
+  d.innerHTML = `
+    <div>
+      <div class="q">${it.q}</div>
+      <div class="meta-line">${it.where} · alimentado pelos passos ${it.steps}</div>
+      <dl>
+        <dt>Já tenho</dt><dd>${it.have}</dd>
+        <dt>Falta</dt><dd>${it.lack}</dd>
+        <dt>Decide</dt><dd>${whoHtml}</dd>
+      </dl>
+    </div>
+    <span class="chip ${chipClass}">${chipLabel}</span>
+  `;
+  mapEl.appendChild(d);
+});
 
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(i + 1, false); });
-    t.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 2, true); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(i, true); }
-      else if (e.key === 'Home') { e.preventDefault(); show(1, true); }
-      else if (e.key === 'End') { e.preventDefault(); show(tabs.length, true); }
-    });
+/* Hypotheses + picker */
+const PICKER_KEY = 'case-focus-hypothesis';
+function getFocus() { try { return localStorage.getItem(PICKER_KEY) || null; } catch(e) { return null; } }
+function setFocus(v) { try { v ? localStorage.setItem(PICKER_KEY, v) : localStorage.removeItem(PICKER_KEY); } catch(e) {} }
+
+function renderHyps() {
+  const grid = document.getElementById('hypothesesGrid');
+  if (!grid) return;
+  const focus = getFocus();
+  grid.className = 'hyp-grid';
+  grid.innerHTML = '';
+  HYPS.forEach(h => {
+    const isFocus = h.id === focus;
+    const isParked = focus && !isFocus;
+    const card = document.createElement('div');
+    card.className = 'hyp' + (isFocus?' focus':'') + (isParked?' parked':'');
+    card.innerHTML = `
+      ${(isFocus||isParked) ? `<span class="state-tag">${isFocus?'FOCO':'NOT PURSUE'}</span>` : ''}
+      <div class="id">${h.id}</div>
+      <div class="name">${h.name}</div>
+      <div class="claim">${h.claim}</div>
+      <div class="section-label">Evidência</div>
+      <ul>${h.evidence.map(e=>`<li>${e}</li>`).join('')}</ul>
+      <div class="section-label">Risco</div>
+      <ul>${h.risk.map(r=>`<li>${r}</li>`).join('')}</ul>
+      <button class="focus-btn" onclick="toggleFocus('${h.id}')">${isFocus?'Remover foco':'Marcar como foco'}</button>
+    `;
+    grid.appendChild(card);
   });
-
-  document.addEventListener('click', function (e) {
-    var go = e.target.closest ? e.target.closest('[data-go]') : null;
-    if (go) {
-      show(parseInt(go.getAttribute('data-go'), 10), false);
-      var track = document.querySelector('.track');
-      if (track && track.scrollIntoView) track.scrollIntoView({ block: 'nearest' });
-    }
-  });
-
-  function fromHash() {
-    var m = /^#passo-([1-8])$/.exec(location.hash || '');
-    return m ? parseInt(m[1], 10) : 1;
+  renderPickerState();
+}
+function toggleFocus(id) {
+  const cur = getFocus();
+  setFocus(cur === id ? null : id);
+  renderHyps();
+}
+function renderPickerState() {
+  const el = document.getElementById('pickerState');
+  if (!el) return;
+  const focus = getFocus();
+  if (!focus) {
+    el.innerHTML = 'Nenhuma hipótese marcada como foco. Essa escolha vira o parágrafo "Why this problem" e automaticamente coloca as outras em "What NOT to pursue". <em>Decisão sua.</em>';
+  } else {
+    const parked = HYPS.filter(h=>h.id!==focus).map(h=>h.id).join(', ');
+    el.innerHTML = `Foco: <strong>${focus}</strong>. Vão para "What NOT to pursue": <strong>${parked}</strong>. <em>Ainda pode trocar.</em>`;
   }
-  window.addEventListener('hashchange', function () { show(fromHash(), false); });
-  show(fromHash(), false);
+}
 
-  /* Mapeamento: hipótese escolhida como foco, as demais viram NOT to pursue */
-  var KEY = 'shift-case-foco';
-  var NAMES = { H1: 'H1 · Primeiro valor na semana 1', H2: 'H2 · Qualidade percebida', H3: 'H3 · Patrocínio executivo (sponsor)', H4: 'H4 · Queda entre w4 e w8' };
-  var ORDER = ['H1', 'H2', 'H3', 'H4'];
-  var focus = '';
-  try { var saved = localStorage.getItem(KEY); if (saved && NAMES[saved]) focus = saved; } catch (e) {}
+/* Theme */
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = cur === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('case-theme', next); } catch(e){}
+}
+try { const s = localStorage.getItem('case-theme'); if (s) document.documentElement.setAttribute('data-theme', s); } catch(e){}
 
-  function save() {
-    try { if (focus) localStorage.setItem(KEY, focus); else localStorage.removeItem(KEY); } catch (e) {}
-  }
+/* Verification */
+document.getElementById('verif').innerHTML = `
+  <h3>Status geral</h3>
+  <ul>
+    <li>Passos 1 a 4 — evidência verificada (parcial no passo 1, pleno em 2, 3 e 4).</li>
+    <li>Passos 5, 6 e 7 — em branco por desenho. Nenhuma decisão tomada.</li>
+    <li>Passo 8 — baselines prontos; escolha de métrica, meta e limiar é sua.</li>
+  </ul>
+  <h3>Números verificados</h3>
+  <ul>
+    <li>Seats totais: Ent 353/259 (73,4%), MM 350/134 (38,3%), SMB 296/73 (24,7%).</li>
+    <li>Accounts: 14/30/72 logos; MRR R$ 199.140 atual × R$ 247.200 contratado (gap R$ 48.060).</li>
+    <li>FV@D7 × survival: +12,8 pp em Ent, +17,1 pp em MM, +15,5 pp em SMB.</li>
+    <li>Quality issue × survival: −2,6 pp em Ent, −6,7 pp em MM, −8,1 pp em SMB.</li>
+    <li>Churn timing com <code>weeks_active</code> começando em 1: 116 SMB e 93 MM morrem em w1.</li>
+    <li>ret_w24 ponderada: 72,7% / 29,0% / 24,5%.</li>
+    <li>Conferência <code>seats</code> × <code>cohort_retention</code> × <code>engagement_trends</code>: bate 100% nos 17 meses.</li>
+  </ul>
+  <h3>Caveats que não podem sumir do documento</h3>
+  <ul>
+    <li>Toda correlação nesta página é apenas correlação. Nenhuma flag está provada como causa.</li>
+    <li>Qualquer simulação "se X subir, Y sobe" é teto otimista. A fração causal entra como premissa editável na planilha.</li>
+    <li><code>user_interviews</code> é research-selected; <code>support_tickets</code> é amostra; <code>feature_requests</code> tem contagens aproximadas.</li>
+    <li>Billed MRR é indicador atrasado: o leak de uso só aparece em receita no renewal.</li>
+    <li>Maio-2026 está quase completo (última onboarded_date 2026-05-27).</li>
+  </ul>
+`;
 
-  function render() {
-    document.querySelectorAll('.hyp').forEach(function (card) {
-      var id = card.getAttribute('data-h');
-      card.classList.toggle('is-focus', focus === id);
-      card.classList.toggle('is-parked', !!focus && focus !== id);
-      var b = card.querySelector('[data-pick]');
-      b.textContent = (focus === id) ? 'Desfazer' : 'Marcar como foco';
-    });
-    var fe = document.getElementById('focus-empty');
-    var fn = document.getElementById('focus-name');
-    var pe = document.getElementById('park-empty');
-    var pl = document.getElementById('park-list');
-    pl.innerHTML = '';
-    if (!focus) {
-      fe.hidden = false; fn.hidden = true; pe.hidden = false;
-      return;
-    }
-    fe.hidden = true; fn.hidden = false; fn.textContent = NAMES[focus];
-    pe.hidden = true;
-    ORDER.filter(function (id) { return id !== focus; }).forEach(function (id) {
-      var d = document.createElement('div');
-      d.className = 'park-item';
-      var t = document.createElement('div');
-      t.textContent = NAMES[id];
-      t.style.fontWeight = '500';
-      var a = document.createElement('div');
-      a.className = 'small muted';
-      a.textContent = 'Argumento de por que é seguro parquear: a escrever (decisão minha).';
-      d.appendChild(t); d.appendChild(a);
-      pl.appendChild(d);
-    });
-  }
-
-  document.querySelectorAll('[data-pick]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var id = b.getAttribute('data-pick');
-      focus = (focus === id) ? '' : id;
-      save();
-      render();
-    });
-  });
-  render();
-})();
+/* Initial render of hypotheses (preload state so switching panels is instant) */
+renderHyps();
 </script>
+
 </body>
 </html>
