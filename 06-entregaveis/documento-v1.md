@@ -6,15 +6,9 @@
 
 **Leitura em uma linha.** A retenção é um problema de Mid-Market e SMB, decidido nas três primeiras semanas de vida do seat, e o que separa os seats que ficam dos que saem é um ritmo recorrente de uso, não apenas o primeiro valor.
 
-**Resposta direta: onde está a alavanca de retenção e onde ela não está.**
+**Onde está a alavanca, e onde não está.** A alavanca está no ritmo de uso nas semanas 2 e 3 dos seats de Mid-Market: os que passam de 10 ações por semana estão 91% ativos na semana 8, e os que não passam, 18% (tabela abaixo). Dos 216 seats MM perdidos, 203 nunca chegaram a esse ritmo, e 69% saíram em até três semanas, então a janela é curta. Ela não está no primeiro valor até o dia 7 (FV@D7) sozinho: entre os seats sem ritmo, 15% com FV e 19% sem FV continuam ativos; o FV só abre a porta (45% dos seats com FV chegam ao ritmo, contra 14% sem). Também não está na cobertura humana (37% ativos com CSM, 39% sem), na amplitude de features, na persona nem nos pedidos de feature mais visíveis, que vêm de contas saudáveis ou são conveniência. E hoje não está em Enterprise, onde a retenção não é o problema (73% de survival, nenhum logo em risco).
 
-| | Onde | Prova (Mid-Market, salvo indicação) |
-|---|---|---|
-| **ESTÁ** | No **ritmo de uso nas semanas 2 e 3** (mais de 10 ações por semana), nos seats de Mid-Market | Com ritmo, 91% dos seats estão ativos na semana 8; sem ritmo, 18%. 203 dos 216 seats perdidos nunca chegaram ao ritmo; 69% saem em até 3 semanas |
-| **NÃO ESTÁ** | No **primeiro valor (FV@D7) sozinho**: é só a porta de entrada | Sem ritmo, 15% com FV e 19% sem FV continuam ativos; 45% dos seats com FV chegam ao ritmo, contra 14% sem FV |
-| **NÃO ESTÁ** | Em **cobertura humana** (CSM, sponsor), amplitude de features, persona, pedidos visíveis de features | CSM: 37% ativos com contra 39% sem; sponsor sofre seleção (só 41 seats) |
-| **NÃO ESTÁ (hoje)** | Em **Enterprise**: o problema dele é expansão, não retenção | 73% de survival, nenhum logo em risco, só 8% dos seats saem em 4 semanas |
-| **PESA EM SEGUNDA ORDEM** | **Qualidade das respostas** | 21% contra 47% de retenção na semana 8 (seats que reportaram resposta errada); associação, não causa provada |
+**Sintoma e causa: o que impulsiona a retenção e o que só parece impulsioná-la.** Os sintomas são o que aparece no painel: FV baixo (50% dos seats MM), 16 de 30 logos em risco e reclamações de qualidade (40% dos seats MM). A causa mais próxima é que o seat nunca forma um uso recorrente. O ritmo é a única variável com associação forte que a aposta consegue mexer, mas associação não é prova de causa: quem já ia ficar também usa mais, e sem série semanal por seat não consigo separar os dois. Por isso a parcela causal é uma premissa explícita do modelo (50%), editável até um piloto. O que apenas parece impulsionar: o FV (seats com FV ficam mais, 47% contra 30%, mas o efeito passa por chegar ao ritmo); o sponsor executivo (56% contra 36% ativos, mas só 41 seats têm um e já começam melhor, com FV de 61% contra 49%: seleção); o CSM (sem efeito); e a qualidade das respostas (seats que reportaram resposta errada retêm 21% na semana 8 contra 47%, mas quem vai sair tende a reclamar, e a reclamação não é maior entre os seats com ritmo, 35% contra 42%: associação, não causa provada).
 
 **Onde está o vazamento.** Dos 999 seats onboarded, 466 estão ativos e 533 foram perdidos; 82% das perdas são de Mid-Market (216) e SMB (223). O Enterprise perde 94 seats e mantém 73%: a pergunta dele é expansão, não retenção. Em Mid-Market, 43% dos seats perdidos saem na primeira semana, 69% em até três e 91% em até oito; depois da semana 8 a curva se achata (38% retidos na semana 8, cerca de 30% na semana 24).
 
@@ -24,12 +18,6 @@
 |---|---|---|
 | chegaram ao ritmo (mais de 10 ações por semana) | 87 | 91% |
 | não chegaram | 223 | 18% |
-
-Entre os que nunca chegaram ao ritmo, o primeiro valor até o dia 7 (FV@D7) não faz diferença (15% com FV e 19% sem continuam ativos). O FV é uma porta de entrada: 45% dos seats com FV chegam ao ritmo, contra 14% sem FV. Dos 216 seats MM perdidos, 203 nunca chegaram ao ritmo (121 sem FV, 82 com).
-
-**O que não move.** Cobertura de CSM (37% ativos com CSM contra 39% sem), amplitude de features usadas e persona. Os pedidos mais visíveis (write-back no Salesforce, exportação em massa) vêm de contas saudáveis ou são conveniência. **O que pesa, em segunda ordem: a qualidade.** Os seats MM que reportaram resposta errada (35% dos observados por 8+ semanas) retêm 21% na semana 8 contra 47%, e só 20% deles chegam ao ritmo contra 32%. É associação, e parte é consequência (quem vai sair tende a reclamar). Aba "Sinais".
-
-**Sintoma e causa.** FV baixo (50%), logos em risco (16 de 30) e reclamações de qualidade (40% dos seats) são sintomas; a causa mais próxima é que o seat nunca forma um padrão recorrente de uso. Ressalva: não há série semanal por seat, e a média de ações é em parte consequência de ficar. Trato o ritmo como associação forte e a parcela causal como premissa explícita.
 
 ## 2. Onde vou focar (Where you will focus)
 
