@@ -4,36 +4,28 @@
 
 ## 1. Diagnóstico (Diagnosis)
 
-**Leitura em uma linha.** A retenção é um problema de Mid-Market e SMB, decidido nas três primeiras semanas de vida do seat, e o que separa os seats que ficam dos que saem é um ritmo recorrente de uso, não apenas o primeiro valor.
+A alavanca da retenção está em Mid-Market, e é um ritmo de uso que precisa nascer nas semanas 2 e 3. O que está fora desse segmento e desse momento move pouco.
 
-**Onde está a alavanca, e onde não está.**
+**Em qual segmento a perda é maior.** Dos 999 usuários que entraram no Copilot, 533 já saíram. Sem a aposta, Mid-Market deve perder cerca de 39 dos 64 usuários que entram a cada 90 dias (R$ 85 mil por ano), mais que SMB e Enterprise. O SMB perde mais em proporção, mas entram só 28 usuários por 90 dias. Em Enterprise, a retenção não é o problema.
 
-Dos 999 usuários (seats) que entraram no Copilot, 533 já foram embora: 216 de 350 em Mid-Market, 223 de 296 em SMB e 94 de 353 em Enterprise.
+| Segmento | Já saíram | Entram a cada 90 dias | Perda esperada em 90 dias, sem a aposta | Leitura |
+|---|---|---|---|---|
+| Mid-Market | 216 de 350 | 64 | 39 usuários (R$ 85 mil por ano) | Maior perda: foco |
+| SMB | 223 de 296 | 28 | 20 usuários (R$ 34 mil por ano) | Pior proporção, pouco volume |
+| Enterprise | 94 de 353 | 100 | 22 usuários (R$ 64 mil por ano) | 73 em cada 100 ficam; nenhuma conta em risco |
 
-**A alavanca é criar o hábito de uso nas primeiras semanas, em Mid-Market.** Olhei os 310 usuários de Mid-Market que entraram há pelo menos 8 semanas, tempo suficiente para saber se ficaram. Chamo de "ritmo" usar o Copilot mais de 10 vezes por semana. Só 87 deles (3 em cada 10) chegaram a esse ritmo, e 9 em cada 10 desses ainda usam o produto. Os outros 223 (7 em cada 10) não chegaram, e só 2 em cada 10 ainda usam. Dos 216 usuários de Mid-Market que saíram, 203 nunca tiveram esse ritmo, e 7 em cada 10 foram embora nas três primeiras semanas. Por isso a janela para agir é curta.
+**Qual comportamento e qual momento movem o número.** Em Mid-Market, o que separa quem fica de quem sai é o ritmo de uso: mais de 10 ações por semana. Entre os 310 usuários com 8 semanas ou mais, 91 em cada 100 dos 87 que criaram ritmo ainda usam o produto, contra 18 em cada 100 dos 223 que não criaram. Dos 216 que saíram, 203 nunca tiveram ritmo. O momento é curto: 69 em cada 100 saídas ocorrem em até 3 semanas e 91 em até 8, e depois disso a curva fica estável. Por isso o ritmo precisa nascer nas semanas 2 e 3. Um bom primeiro resultado não basta: 97 usuários o tiveram sem criar ritmo, e 85 em cada 100 deles saem. É onde a aposta age.
 
-**Ela não está** no primeiro resultado útil por si só (ele abre a porta para o hábito, mas não segura o usuário), no acompanhamento humano (CSM ou sponsor) nem em Enterprise, onde a retenção não é o grande problema (73 em cada 100 usuários ficam e nenhuma conta está em risco de cancelar). O porquê está logo abaixo.
+**O que é sintoma e o que é causa.** Os sintomas aparecem no painel: só 50 em cada 100 usuários de Mid-Market têm um bom primeiro resultado na primeira semana, 16 de 30 contas estão em risco e 40 em cada 100 usuários já reportaram uma resposta errada. A causa mais próxima é que o usuário não forma o hábito de uso. Ressalva: quem já ia ficar também usa mais, e não tenho o uso semanal de cada usuário para separar os dois. Por isso o modelo trata só metade do efeito do ritmo como causa (premissa de 50%, editável).
 
-**Sintoma e causa: o que impulsiona a retenção e o que só parece impulsioná-la.**
+**Onde a alavanca não está.** Os fatores abaixo parecem ajudar, mas movem menos que o ritmo.
 
-**Os sintomas** são o que aparece no painel: só 50 em cada 100 usuários de Mid-Market têm um bom primeiro resultado na primeira semana, 16 de 30 contas estão em risco e 40 em cada 100 usuários já reportaram uma resposta errada. **A causa** mais próxima é que o usuário nunca forma o hábito de uso (o ritmo). Ressalva: quem já ia ficar também usa mais, e não tenho a série semanal de cada usuário para separar os dois. Por isso, no modelo, só metade do efeito do ritmo é tratada como causa (premissa de 50%, editável até um piloto).
-
-**O que parece impulsionar a retenção, mas não é a alavanca por si só:**
-
-- **Um primeiro resultado útil na primeira semana (o "primeiro valor", FV).** Parece uma alavanca porque quem teve esse primeiro resultado fica mais: entre os 350 usuários de Mid-Market, 47 em cada 100 ainda usam o produto, contra 30 em cada 100 de quem não teve. Mas ele sozinho não segura ninguém: entre os 223 usuários que nunca criaram o hábito, ficam 15 em cada 100 dos 88 que tiveram o primeiro resultado e 19 em cada 100 dos 135 que não tiveram. O que ele faz é abrir a porta: 45 em cada 100 de quem teve chegam ao hábito, contra 14 em cada 100 de quem não teve. Por isso é a primeira parte da aposta, e não o que mantém o usuário.
-- **Um gerente de sucesso (CSM) acompanhando a conta.** Parece ajudar porque é o que a empresa já faz para reter. Mas não muda nada: ficam 37 em cada 100 entre os 126 usuários com CSM e 39 em cada 100 entre os 224 sem.
-- **Um patrocinador executivo (sponsor) na conta.** Parece ajudar porque ficam 56 em cada 100 usuários com sponsor, contra 36 em cada 100 sem. Os dados não dizem se o sponsor causa isso: os 41 usuários vêm de só 4 contas, e a diferença passa toda pelo ritmo (56 em cada 100 chegam ao ritmo, contra 26 sem). O sponsor pode ser um caminho para o ritmo, mas não é a alavanca da aposta, porque não escala em Mid-Market.
-- **Respostas erradas do Copilot.** Impactam a retenção: entre os 310 usuários com 8 semanas ou mais, ficam 21 em cada 100 dos que reportaram uma resposta errada, contra 47 em cada 100 dos que não reportaram. Mesmo assim, é uma prioridade de segunda ordem, porque o impacto é menor que o da criação de rotina: reduzir em 10 pontos a parcela que reclama soma cerca de 1,3 ponto de retenção, contra 3,6 do ritmo no caso base. Vigio com um contrapeso.
-- **Quantas funções o usuário experimenta e qual é o cargo dele.** Não mudam o resultado.
-
-**O vazamento está nas três primeiras semanas.** Mid-Market e SMB concentram 82 em cada 100 das perdas (439 de 533). Em Mid-Market, 43 em cada 100 dos usuários que saíram foram embora na primeira semana, 69 em até três semanas e 91 em até oito. Depois da semana 8 a curva fica estável: 38 em cada 100 usuários ainda usam o produto na semana 8, e cerca de 30 em cada 100 na semana 24.
-
-**O ritmo separa quem fica de quem sai.** A tabela abaixo usa os 310 usuários de Mid-Market com pelo menos 8 semanas de uso. Usuários mais novos ficam de fora, porque ainda estão ativos só por serem novos.
-
-| Seats MM com 8+ semanas (n = 310), por ritmo de uso | Seats | Ativos na semana 8 |
-|---|---|---|
-| chegaram ao ritmo (mais de 10 ações por semana) | 87 | 91% |
-| não chegaram | 223 | 18% |
+| Fator (usuários de Mid-Market) | Ficam, de cada 100, com o fator | Ficam, de cada 100, sem o fator | Leitura |
+|---|---|---|---|
+| Ritmo de uso, mais de 10 ações por semana (310 usuários) | 91 | 18 | Move o número: 73 pontos de diferença |
+| Primeiro resultado útil, entre quem não criou ritmo (223) | 15 | 19 | Não segura sozinho; abre a porta (45 em cada 100 chegam ao ritmo, contra 14) |
+| Gerente de sucesso (CSM) na conta (350) | 37 | 39 | Não move |
+| Resposta errada reportada (310) | 21 | 47 | Move, mas é segunda ordem: 1,3 ponto de retenção, contra 3,6 do ritmo |
 
 ## 2. Onde vou focar (Where you will focus)
 
