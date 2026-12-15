@@ -6,6 +6,16 @@
 
 **Leitura em uma linha.** A retenção é um problema de Mid-Market e SMB, decidido nas três primeiras semanas de vida do seat, e o que separa os seats que ficam dos que saem é um ritmo recorrente de uso, não apenas o primeiro valor.
 
+**Resposta direta: onde está a alavanca de retenção e onde ela não está.**
+
+| | Onde | Prova (Mid-Market, salvo indicação) |
+|---|---|---|
+| **ESTÁ** | No **ritmo de uso nas semanas 2 e 3** (mais de 10 ações por semana), nos seats de Mid-Market | Com ritmo, 91% dos seats estão ativos na semana 8; sem ritmo, 18%. 203 dos 216 seats perdidos nunca chegaram ao ritmo; 69% saem em até 3 semanas |
+| **NÃO ESTÁ** | No **primeiro valor (FV@D7) sozinho**: é só a porta de entrada | Sem ritmo, 15% com FV e 19% sem FV continuam ativos; 45% dos seats com FV chegam ao ritmo, contra 14% sem FV |
+| **NÃO ESTÁ** | Em **cobertura humana** (CSM, sponsor), amplitude de features, persona, pedidos visíveis de features | CSM: 37% ativos com contra 39% sem; sponsor sofre seleção (só 41 seats) |
+| **NÃO ESTÁ (hoje)** | Em **Enterprise**: o problema dele é expansão, não retenção | 73% de survival, nenhum logo em risco, só 8% dos seats saem em 4 semanas |
+| **PESA EM SEGUNDA ORDEM** | **Qualidade das respostas** | 21% contra 47% de retenção na semana 8 (seats que reportaram resposta errada); associação, não causa provada |
+
 **Onde está o vazamento.** Dos 999 seats onboarded, 466 estão ativos e 533 foram perdidos; 82% das perdas são de Mid-Market (216) e SMB (223). O Enterprise perde 94 seats e mantém 73%: a pergunta dele é expansão, não retenção. Em Mid-Market, 43% dos seats perdidos saem na primeira semana, 69% em até três e 91% em até oito; depois da semana 8 a curva se achata (38% retidos na semana 8, cerca de 30% na semana 24).
 
 **O que move os números: o ritmo de uso.** Seats de Mid-Market observados por pelo menos oito semanas (n=310):
