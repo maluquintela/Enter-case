@@ -80,7 +80,7 @@ Rosa: todos os usuários novos de Mid-Market. Depois da semana 8 a curva pratica
 
 *Por que estas premissas.* +15 pontos de hábito (de 28% para 43%) é um alvo realista: usuários de Mid-Market com bom primeiro resultado já chegam a 45%, e os de Enterprise a 49%. Os 70% são uma estimativa. As funções criam o hábito, mas parte de quem usa muito ficaria de qualquer jeito. Não há uso semana a semana para medir isso, então a premissa é editável na planilha, e o caso conservador (+10 pontos, 50%) é o piso.
 
-**Indicador antecedente.** A parcela de usuários novos de Mid-Market que chegam ao hábito (mais de 10 ações por semana) até o fim da semana 3. Hoje, 28 em cada 100 (estimativa). Meta: 43 em cada 100. Aparece cinco semanas antes da retenção da semana 8.
+**Indicador antecedente.** A parcela de usuários novos de Mid-Market que chegam ao hábito (mais de 10 ações por semana) até o fim da semana 3. Hoje, 28 em cada 100 (estimativa). Meta: 43 em cada 100. Aparece cinco semanas antes da retenção da semana 8. O hábito só vale se segurar o usuário. Hoje, dos 87 usuários que criaram hábito, 91 em cada 100 ainda usam o Copilot depois de 8 semanas. Se esse número cair para 85 em cada 100, o hábito é só aparente, e eu recuo.
 
 **Métricas de contrapeso.** Três sinais de que ganhar aqui não quebrou outra coisa. O primeiro protege a entrada do usuário novo. O segundo evita que o hábito nasça em uma única função: hoje, quem tem hábito usa 6,5 funções, e quem não tem usa 3,6. O terceiro garante que o SMB, que não priorizo, não piore em silêncio. Se o primeiro ou o segundo passar do limite, pauso os avisos proativos para os usuários novos e mantenho as telas. Se o terceiro passar, reabro o SMB como segundo foco.
 
