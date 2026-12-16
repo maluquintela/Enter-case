@@ -9,3 +9,10 @@
 ## Pendente
 - O que se reduz ou adia, e por que é seguro (próxima etapa da pergunta "O que vai primeiro").
 - Reconciliar com decisões anteriores: o módulo 2 ("convites de retorno") e o recap semanal das decisões de 2026-12-14 agora são cobertos por 2 e 3. Salvaguardas de qualidade do módulo proativo seguem sem resposta.
+
+## Cortes decididos (2026-12-16)
+Boas ideias dentro da aposta, mas não são a prioridade agora; é seguro lançar sem elas:
+- **Convites de retorno nos dias 2 a 10.** O aviso de uma hora antes (feature 2) chega quando o usuário precisa e já faz parte do calendário; um convite solto não tem esse motivo e entrega pouco valor. (Motivo dado pelo usuário.)
+- **Recap semanal.** As automações (feature 3) já entregam o resultado da semana, no dia e hora escolhidos.
+- **Biblioteca de rotinas do time.** A rotina entrega valor a um usuário sozinho; o efeito de equipe só aparece como associação (41 usuários com sponsor, de 4 contas).
+Em discussão (ainda não decididos): memória de longo prazo, integrações Slack/extensão, qualidade estrutural/citação por trecho.
