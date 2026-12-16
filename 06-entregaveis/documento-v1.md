@@ -52,6 +52,21 @@ Portanto, a aposta está nos usuários novos de Mid-Market. Hoje, o Copilot tem 
 **O que fica de fora.** São boas ideias dentro da aposta, mas não são a prioridade agora, e é seguro lançar sem elas. **Convites de retorno nos dias 2 a 10.** O aviso de uma hora antes chega quando o usuário precisa e já faz parte do calendário dele. Um convite solto não tem esse motivo, então entrega pouco valor. **Recap semanal.** As automações (3) já entregam o resultado da semana, no dia e na hora que o usuário escolheu. O recap só repetiria o mesmo conteúdo. **Biblioteca de rotinas do time.** A rotina já entrega valor a um usuário sozinho. O efeito de equipe só aparece como associação nos dados (41 usuários com patrocinador executivo, de apenas 4 contas), sem prova de que causa retenção.
 
 **A conta de impacto.** A métrica de resultado (North Star) é a retenção na semana 8 dos usuários novos de Mid-Market: de cada 100 que entram, quantos ainda usam o Copilot 56 dias depois (com uso nos últimos 21 dias). Acompanho a curva inteira de retenção (dia 1, 7, 30…), mas a meta é este ponto, porque depois da semana 8 a curva fica estável. Hoje são 38 em cada 100.
+
+| Semana | Todos os usuários novos | Com hábito | Sem hábito |
+|---|---|---|---|
+| Entrada | █████████████████████████ 100% | 100% | 100% |
+| Semana 1 | ██████████████████ 73% | 96% | 64% |
+| Semana 2 | ████████████████ 62% | 94% | 49% |
+| Semana 3 | ██████████████ 55% | 94% | 39% |
+| Semana 4 | ██████████████ 55% | 94% | 39% |
+| Semana 6 | ███████████ 43% | 93% | 23% |
+| Semana 8 | ██████████ 38%  ◄ a meta | 91% | 18% |
+| Semana 12 | ████████ 34% | 90% | 15% |
+| Semana 20 | ████████ 32% | 89% | 12% |
+
+Rosa: todos os usuários novos de Mid-Market. Depois da semana 8 a curva praticamente para de cair. As duas colunas da direita separam quem criou o hábito (mais de 10 ações por semana) de quem não criou.
+
 - Entrada: Mid-Market recebe 64 usuários novos a cada 90 dias. Hoje 28 em cada 100 criam o hábito (mais de 10 ações por semana) até a semana 3, e o caso base eleva isso em 10 pontos.
 - Ligação com a retenção: ficam 91 em cada 100 usuários com hábito e 18 em cada 100 sem, então cada ponto a mais de hábito soma 0,73 ponto de retenção. Só metade desse efeito é causada pela aposta (premissa de 50%, editável).
 - Resultado: 10 × 0,73 × 50% = +3,6 pontos na semana 8 (de 38,4% para 42,0%), ou +2,3 usuários a cada 90 dias. Na empresa toda (cerca de 192 usuários novos a cada 90 dias), a retenção geral sobe 1,2 ponto (de 57,3%).
