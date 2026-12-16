@@ -72,15 +72,15 @@ Rosa: todos os usuários novos de Mid-Market. Depois da semana 8 a curva pratica
 - Resultado: 15 × 0,73 × 70% = +7,7 pontos na semana 8 (de 38,4% para 46,1%), ou +4,9 usuários a cada 90 dias. Na empresa toda (cerca de 192 usuários novos a cada 90 dias), a retenção geral sobe 2,6 pontos (de 57,3%).
 - Receita: cada usuário paga R$ 2.160 por ano, e cada usuário salvo vale cerca de R$ 1,8 mil depois de descontar quem ainda sai entre as semanas 8 e 24 (×0,84, premissa). A meta soma cerca de R$ 9 mil por ano a cada 90 dias (R$ 4,2 mil no caso base conservador).
 
-| Cenário | Ritmo | Parcela causal | Retenção (MM) | Seats | Receita/ano | % da perda esperada |
+| Cenário | Hábito | Parte causada pela aposta | Retenção (MM) | Usuários salvos | Receita por ano | % da perda evitada |
 |---|---|---|---|---|---|---|
-| Conservador | +5 | 50% | +1,8 pts | +1,2 | R$ 2,1 mil | 3% |
-| Base | +10 | 50% | +3,6 pts | +2,3 | R$ 4,2 mil | 6% |
+| Conservador | +10 | 50% | +3,6 pts | +2,3 | R$ 4,2 mil | 6% |
+| Meta | +15 | 70% | +7,7 pts | +4,9 | R$ 9 mil | 13% |
 | Otimista | +15 | 100% | +10,9 pts | +7,0 | R$ 12,7 mil | 18% |
 
-*Por que estas premissas.* Subir 10 pontos leva o ritmo de 28% a 38%. É um alvo realista, porque está abaixo do que os usuários de Mid-Market com bom primeiro resultado já têm (45%) e do Enterprise (49%). A parcela de 50% fica no meio de dois extremos: "o ritmo só acompanha quem já ia ficar" (0%) e "o ritmo causa a retenção" (100%). Não tenho o uso semana a semana de cada usuário para medir isso. Um piloto que compare usuários com e sem a rotina troca esse palpite por um valor medido. Até lá, a premissa fica editável na planilha.
+*Por que estas premissas.* +15 pontos de hábito (de 28% para 43%) é um alvo realista: usuários de Mid-Market com bom primeiro resultado já chegam a 45%, e os de Enterprise a 49%. Os 70% são uma estimativa. As funções criam o hábito, mas parte de quem usa muito ficaria de qualquer jeito. Não há uso semana a semana para medir isso, então a premissa é editável na planilha, e o caso conservador (+10 pontos, 50%) é o piso.
 
-**Indicador antecedente.** É o que dá para ler nas três primeiras semanas, antes de saber quem ficou: a parcela de usuários novos de Mid-Market que chegam ao ritmo (mais de 10 ações por semana) até o fim da semana 3. Hoje são 29 em cada 100 (estimativa, porque falta instrumentar o uso semana a semana). A meta é 39 em cada 100, os mesmos 10 pontos do caso base. Com cerca de 15 usuários a cada três semanas, a leitura mostra a direção, sem precisão. Um indicador secundário é a taxa de aceite dos convites, que ainda não tem linha de base.
+**Indicador antecedente.** É o que dá para ler nas três primeiras semanas: a parcela de usuários novos de Mid-Market que chegam ao hábito (mais de 10 ações por semana) até o fim da semana 3. Hoje, 28 em cada 100 (estimativa; falta medir o uso semanal). Meta: 43 em cada 100. Com cerca de 15 usuários a cada três semanas, a leitura mostra a direção, não a precisão.
 
 **Métricas de contrapeso.** Servem para saber quando recuar: cada uma protege algo que a aposta pode piorar. Cada limite equivale a um recuo de cerca de 5 pontos e será calibrado no piloto, porque com 64 a 100 usuários por grupo poucos pontos podem ser ruído.
 
