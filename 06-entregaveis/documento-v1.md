@@ -51,11 +51,11 @@ Portanto, a aposta está nos usuários novos de Mid-Market. Hoje, o Copilot tem 
 
 **O que fica de fora.** São boas ideias dentro da aposta, mas não são a prioridade agora, e é seguro lançar sem elas. **Convites de retorno nos dias 2 a 10.** O aviso de uma hora antes chega quando o usuário precisa e já faz parte do calendário dele. Um convite solto não tem esse motivo, então entrega pouco valor. **Recap semanal.** As automações (3) já entregam o resultado da semana, no dia e na hora que o usuário escolheu. O recap só repetiria o mesmo conteúdo. **Biblioteca de rotinas do time.** A rotina já entrega valor a um usuário sozinho. O efeito de equipe só aparece como associação nos dados (41 usuários com patrocinador executivo, de apenas 4 contas), sem prova de que causa retenção.
 
-**A conta de impacto.** Meço o resultado pela *retenção na semana 8 dos usuários novos de Mid-Market*: a parcela dos que entraram e ainda usam o produto 56 dias depois (com uso nos últimos 21 dias). Hoje são 38,4 em cada 100 (310 usuários com 8 semanas ou mais; outra tabela dos dados dá 37,6).
-- Mid-Market recebe 64 usuários novos a cada 90 dias (média de seis meses). Hoje 28 em cada 100 chegam ao ritmo até a semana 3, e o caso base eleva isso em 10 pontos.
-- Na semana 8, ficam 91 em cada 100 usuários com ritmo e 18 em cada 100 sem ritmo. Cada ponto a mais de ritmo soma então 0,73 ponto de retenção. Assumo que só 50% desse efeito é causado pela aposta (premissa editável).
-- Caso base: 10 × 0,73 × 50% = 3,6 pontos a mais de retenção (de 38,4% para 42,0%), ou 2,3 usuários a mais a cada 90 dias. Na empresa toda entram cerca de 192 usuários a cada 90 dias, e a retenção combinada sobe 1,2 ponto (de 57,3%).
-- Receita: cada usuário paga R$ 180 por mês, ou R$ 2.160 por ano. Como parte deixa de pagar entre as semanas 8 e 24, multiplico por 0,84 (premissa), e cada usuário salvo vale cerca de R$ 1,8 mil por ano.
+**A conta de impacto.** A métrica de resultado (North Star) é a retenção na semana 8 dos usuários novos de Mid-Market: de cada 100 que entram, quantos ainda usam o Copilot 56 dias depois (com uso nos últimos 21 dias). Acompanho a curva inteira de retenção (dia 1, 7, 30…), mas a meta é este ponto, porque depois da semana 8 a curva fica estável. Hoje são 38 em cada 100.
+- Entrada: Mid-Market recebe 64 usuários novos a cada 90 dias. Hoje 28 em cada 100 criam o hábito (mais de 10 ações por semana) até a semana 3, e o caso base eleva isso em 10 pontos.
+- Ligação com a retenção: ficam 91 em cada 100 usuários com hábito e 18 em cada 100 sem, então cada ponto a mais de hábito soma 0,73 ponto de retenção. Só metade desse efeito é causada pela aposta (premissa de 50%, editável).
+- Resultado: 10 × 0,73 × 50% = +3,6 pontos na semana 8 (de 38,4% para 42,0%), ou +2,3 usuários a cada 90 dias. Na empresa toda (cerca de 192 usuários novos a cada 90 dias), a retenção geral sobe 1,2 ponto (de 57,3%).
+- Receita: cada usuário paga R$ 2.160 por ano, e cada usuário salvo vale cerca de R$ 1,8 mil depois de descontar quem ainda sai entre as semanas 8 e 24 (×0,84, premissa). O caso base soma cerca de R$ 4,2 mil por ano a cada 90 dias.
 
 | Cenário | Ritmo | Parcela causal | Retenção (MM) | Seats | Receita/ano | % da perda esperada |
 |---|---|---|---|---|---|---|
