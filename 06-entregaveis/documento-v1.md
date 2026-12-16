@@ -12,6 +12,10 @@ A alavanca da retenção está em Mid-Market, e é um ritmo de uso que precisa n
 
 *Cinza: usuários que entram a cada 90 dias. Azul: perda esperada em 90 dias, sem a aposta.*
 
+**O que favorece o SMB, e por que não basta.** O SMB tem a pior retenção: ficam 25 em cada 100 usuários, contra 38 em Mid-Market. Mesmo assim, não é onde a aposta rende mais. Entram poucos usuários novos (28 a cada 90 dias, contra 64 em Mid-Market) e a entrada está em queda, por uma causa que desconheço. Com tão poucos, eu não leria resultado em 2 a 3 semanas. O que eu aprender em Mid-Market vale para o SMB.
+
+**Por que não Enterprise.** Enterprise tem mais da metade da receita (52%), mas hoje a retenção não é o problema dele: ficam 73 em cada 100 usuários e nenhuma conta está em risco. A pergunta de Enterprise é como crescer a receita, não como reter.
+
 **Qual comportamento e qual momento movem o número.** Em Mid-Market, o que separa quem fica de quem sai é o ritmo de uso: mais de 10 ações por semana. Entre os 310 usuários com 8 semanas ou mais, 91 em cada 100 dos 87 que criaram ritmo ainda usam o produto, contra 18 em cada 100 dos 223 que não criaram. Dos 216 que saíram, 203 nunca tiveram ritmo. O momento é curto: 69 em cada 100 saídas ocorrem em até 3 semanas e 91 em até 8, e depois disso a curva fica estável. Por isso o ritmo precisa nascer nas semanas 2 e 3. Um bom primeiro resultado não basta: 97 usuários o tiveram sem criar ritmo, e 85 em cada 100 deles saem. É onde a aposta age.
 
 **O que é sintoma e o que é causa.** Os sintomas aparecem no painel: só 50 em cada 100 usuários de Mid-Market têm um bom primeiro resultado na primeira semana, 16 de 30 contas estão em risco e 40 em cada 100 usuários já reportaram uma resposta errada. A causa mais próxima é que o usuário não forma o hábito de uso. Ressalva: quem já ia ficar também usa mais, e não tenho o uso semanal de cada usuário para separar os dois. Por isso o modelo trata só metade do efeito do ritmo como causa (premissa de 50%, editável).
@@ -38,10 +42,6 @@ Imagine uma gerente de operações de uma empresa de Mid-Market que ganha acesso
 | **Perda esperada por coorte de 90 dias, sem a aposta** | **39 seats (R$ 85 mil/ano)** | 20 seats (R$ 34 mil) | 22 seats (R$ 64 mil) |
 
 *Perda esperada = usuários novos em 90 dias (64, 28 e 100) vezes a parcela que sai até a semana 8, ao preço de lista (R$ 180, 140 e 240 por usuário por mês).*
-
-**O que favorece o SMB, e por que não basta.** O SMB tem a pior retenção: ficam 25 em cada 100 usuários, contra 38 em Mid-Market. Mesmo assim, não é onde a aposta rende mais. Entram poucos usuários novos (28 a cada 90 dias, contra 64 em Mid-Market) e a entrada está em queda, por uma causa que desconheço. Com tão poucos, eu não leria resultado em 2 a 3 semanas. O que eu aprender em Mid-Market vale para o SMB.
-
-**Por que não Enterprise.** Enterprise tem mais da metade da receita (52%), mas hoje a retenção não é o problema dele: ficam 73 em cada 100 usuários e nenhuma conta está em risco. A pergunta de Enterprise é como crescer a receita, não como reter.
 
 **Onde o impacto cai.** Sem a aposta, Mid-Market deve perder cerca de 39 dos 64 usuários que entram a cada 90 dias, o maior volume futuro de perda entre os segmentos. Dá para identificar quem está em risco: 97 usuários tiveram um bom primeiro resultado sem criar ritmo, e 85 em cada 100 desses saem.
 
