@@ -67,10 +67,10 @@ Portanto, a aposta está nos usuários novos de Mid-Market. Hoje, o Copilot tem 
 
 Rosa: todos os usuários novos de Mid-Market. Depois da semana 8 a curva praticamente para de cair. As duas colunas da direita separam quem criou o hábito (mais de 10 ações por semana) de quem não criou.
 
-- Entrada: Mid-Market recebe 64 usuários novos a cada 90 dias. Hoje 28 em cada 100 criam o hábito (mais de 10 ações por semana) até a semana 3, e a meta eleva isso em 15 pontos (de 28 para 43 em cada 100).
-- Ligação com a retenção: ficam 91 em cada 100 usuários com hábito e 18 em cada 100 sem, então cada ponto a mais de hábito soma 0,73 ponto de retenção. Estimo que 70% desse efeito seja causado pela aposta (premissa editável), porque as funções criam o hábito e não apenas o medem.
-- Resultado: 15 × 0,73 × 70% = +7,7 pontos na semana 8 (de 38,4% para 46,1%), ou +4,9 usuários a cada 90 dias. Na empresa toda (cerca de 192 usuários novos a cada 90 dias), a retenção geral sobe 2,6 pontos (de 57,3%).
-- Receita: cada usuário paga R$ 2.160 por ano, e cada usuário salvo vale cerca de R$ 1,8 mil depois de descontar quem ainda sai entre as semanas 8 e 24 (×0,84, premissa). A meta soma cerca de R$ 9 mil por ano a cada 90 dias (R$ 4,2 mil no caso base conservador).
+- Entrada: 64 usuários novos a cada 90 dias. Hoje 28 em cada 100 criam o hábito (mais de 10 ações por semana) até a semana 3. A meta é 43 em cada 100 (+15 pontos).
+- Ligação com a retenção: com hábito, 91 em cada 100 ficam; sem hábito, 18. Cada ponto de hábito soma 0,73 ponto de retenção, e estimo que 70% disso vem da aposta (premissa editável).
+- Resultado: 15 × 0,73 × 70% = +7,7 pontos na semana 8 (de 38,4% para 46,1%), ou 4,9 usuários salvos a cada 90 dias. Na empresa toda, a retenção sobe 2,6 pontos (de 57,3%).
+- Receita: cada usuário salvo vale cerca de R$ 1,8 mil por ano (R$ 2.160 de assinatura, menos 16% que ainda saem depois da semana 8). A meta soma cerca de R$ 9 mil por ano a cada 90 dias.
 
 | Cenário | Hábito | Parte causada pela aposta | Retenção (MM) | Usuários salvos | Receita por ano | % da perda evitada |
 |---|---|---|---|---|---|---|
