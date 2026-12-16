@@ -69,13 +69,13 @@ Rosa: todos os usuários novos de Mid-Market. Depois da semana 8 a curva pratica
 
 - Entrada: 64 usuários novos a cada 90 dias. Hoje 28 em cada 100 criam o hábito (mais de 10 ações por semana) até a semana 3. A meta é 43 em cada 100 (+15 pontos).
 - Ligação com a retenção: com hábito, 91 em cada 100 ficam; sem hábito, 18. Cada ponto de hábito soma 0,73 ponto de retenção, e estimo que 70% disso vem da aposta (premissa editável).
-- Resultado: 15 × 0,73 × 70% = +7,7 pontos na semana 8 (de 38,4% para 46,1%), ou 4,9 usuários salvos a cada 90 dias. Na empresa toda, a retenção sobe 2,6 pontos (de 57,3%).
+- Resultado: 15 × 0,73 × 70% = +7,7 pontos na semana 8 (de 38,4% para 46,0%), ou 4,9 usuários salvos a cada 90 dias. Na empresa toda, a retenção sobe 2,6 pontos (de 57,4%).
 - Receita: cada usuário salvo vale cerca de R$ 1,8 mil por ano (R$ 2.160 de assinatura, menos 16% que ainda saem depois da semana 8). A meta soma cerca de R$ 9 mil por ano a cada 90 dias.
 
 | Cenário | Hábito | Parte causada pela aposta | Retenção (MM) | Usuários salvos | Receita por ano | % da perda evitada |
 |---|---|---|---|---|---|---|
 | Conservador | +10 | 50% | +3,6 pts | +2,3 | R$ 4,2 mil | 6% |
-| Meta | +15 | 70% | +7,7 pts | +4,9 | R$ 9 mil | 13% |
+| Meta | +15 | 70% | +7,7 pts | +4,9 | R$ 9 mil | 12% |
 | Otimista | +15 | 100% | +10,9 pts | +7,0 | R$ 12,7 mil | 18% |
 
 *Por que estas premissas.* +15 pontos de hábito (de 28% para 43%) é um alvo realista: usuários de Mid-Market com bom primeiro resultado já chegam a 45%, e os de Enterprise a 49%. Os 70% são uma estimativa. As funções criam o hábito, mas parte de quem usa muito ficaria de qualquer jeito. Não há uso semana a semana para medir isso, então a premissa é editável na planilha, e o caso conservador (+10 pontos, 50%) é o piso.
