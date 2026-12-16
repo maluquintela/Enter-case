@@ -80,7 +80,7 @@ Rosa: todos os usuários novos de Mid-Market. Depois da semana 8 a curva pratica
 
 *Por que estas premissas.* +15 pontos de hábito (de 28% para 43%) é um alvo realista: usuários de Mid-Market com bom primeiro resultado já chegam a 45%, e os de Enterprise a 49%. Os 70% são uma estimativa. As funções criam o hábito, mas parte de quem usa muito ficaria de qualquer jeito. Não há uso semana a semana para medir isso, então a premissa é editável na planilha, e o caso conservador (+10 pontos, 50%) é o piso.
 
-**Indicador antecedente.** É o que dá para ler nas três primeiras semanas: a parcela de usuários novos de Mid-Market que chegam ao hábito (mais de 10 ações por semana) até o fim da semana 3. Hoje, 28 em cada 100 (estimativa; falta medir o uso semanal). Meta: 43 em cada 100. Com cerca de 15 usuários a cada três semanas, a leitura mostra a direção, não a precisão.
+**Indicador antecedente.** A parcela de usuários novos de Mid-Market que chegam ao hábito (mais de 10 ações por semana) até o fim da semana 3. Hoje, 28 em cada 100 (estimativa). Meta: 43 em cada 100. Aparece cinco semanas antes da retenção da semana 8.
 
 **Métricas de contrapeso.** Servem para saber quando recuar: cada uma protege algo que a aposta pode piorar. Cada limite equivale a um recuo de cerca de 5 pontos e será calibrado no piloto, porque com 64 a 100 usuários por grupo poucos pontos podem ser ruído.
 
