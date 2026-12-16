@@ -44,7 +44,7 @@ wa['A1'].value='Análise estruturada dos dados: Shift Copilot'; wa['A1'].font=f_
 notes=['Fonte: shift-copilot-case-data.xlsx (extração de 2026-05-31; 999 usuários). Valores em azul vêm dos dados; valores em preto são fórmulas desta aba.',
 'Ativo = usou o produto nos últimos ~21 dias. Retenção na semana 8 = usuário ainda ativo ou com mais de 8 semanas de uso, medida só em quem tem 8 semanas ou mais de vida.',
 'Hábito = média de mais de 10 ações por semana. Os dados não trazem o uso semana a semana de cada usuário: o hábito é medido pela média de toda a vida, e não "até a semana 3".',
-'Novos a cada 90 dias: entrada média da janela observada (análise de entrada e tendência), arredondada. Em SMB a entrada vem caindo (de 25 por mês em ago/2025 para 4 em mai/2026), então 28 é generoso.']
+'Novos a cada 90 dias: entrada média da janela observada (análise de entrada e tendência), arredondada. Em SMB a entrada vem caindo (de 35 por mês em mar/2025 para 4 em mai/2026; ver seção 8), então 28 é generoso.']
 for i,t in enumerate(notes): wa.cell(row=2+i,column=1,value=t).font=f_note
 ref={}
 
@@ -79,7 +79,7 @@ for i,k in enumerate(['Mid-Market','SMB']):
     put(wa,f'A{rr}',k,f_b); put(wa,f'B{rr}',len(a),f_in,N0); put(wa,f'C{rr}',int(a.r.sum()),f_in,N0); put(wa,f'D{rr}',f'=C{rr}/B{rr}',fmt=PCT)
     put(wa,f'E{rr}',len(b),f_in,N0); put(wa,f'F{rr}',int(b.r.sum()),f_in,N0); put(wa,f'G{rr}',f'=F{rr}/E{rr}',fmt=PCT)
     put(wa,f'H{rr}',f'=B{rr}/(B{rr}+E{rr})',fmt=PCT); put(wa,f'I{rr}',f'=D{rr}-G{rr}',fmt=PCT)
-m=s[s.seg=='Mid-Market']; lost=m[~m.act]
+m=s[s.seg=='Mid-Market']; o_=m[m.age_w>=8]; lost=m[~m.act]
 wa.cell(row=r+4,column=1,value=f'Em Mid-Marke​t, {int((~m.act&~m.h).sum())} dos {len(lost)} usuários que já saíram nunca chegaram ao hábito. O padrão se repete em SMB: o hábito é o que separa quem fica de quem sai.'.replace('​','')).font=f_note
 
 # S3 timing perdas MM
@@ -100,7 +100,8 @@ for i,(lab,v) in enumerate([('Sim',True),('Não',False)]):
     put(wa,f'A{rr}',lab,f_b); put(wa,f'B{rr}',len(x),f_in,N0); put(wa,f'C{rr}',int(x.h.sum()),f_in,N0); put(wa,f'D{rr}',f'=C{rr}/B{rr}',fmt=PCT)
 ref['fv_yes']=r+2
 put(wa,f'A{r+4}','Primeiro resultado útil em Mid-Market (contrapeso)',f_b); put(wa,f'B{r+4}',f'=B{r+2}/(B{r+2}+B{r+3})',fmt=PCT); ref['fv_share']=r+4
-wa.cell(row=r+5,column=1,value=f'{int(((m.first_value_by_day7)&(~m.h)).sum())} usuários tiveram o primeiro resultado e não criaram hábito: é o grupo em que a aposta atua.').font=f_note
+nh_=o_[(o_.first_value_by_day7)&(~o_.h)]
+wa.cell(row=r+5,column=1,value=f'Entre os usuários com 8 semanas ou mais, {len(nh_)} tiveram o primeiro resultado e não criaram hábito, e {round(100*(1-nh_.r.mean()))} em cada 100 deles saíram (seção 5): é o grupo em que a aposta atua.').font=f_note
 
 # S5 fatores
 r=r+7; sect(wa,r,'5. Fatores que movem e que não movem a retenção (Mid-Market, usuários com 8 semanas ou mais)',12)
@@ -111,9 +112,12 @@ for i,(lab,col) in enumerate(facs):
     rr=r+2+i;a=o[o[col]];b=o[~o[col]]
     put(wa,f'A{rr}',lab,f_b); put(wa,f'B{rr}',len(a),f_in,N0); put(wa,f'C{rr}',int(a.r.sum()),f_in,N0); put(wa,f'D{rr}',f'=C{rr}/B{rr}',fmt=PCT)
     put(wa,f'E{rr}',len(b),f_in,N0); put(wa,f'F{rr}',int(b.r.sum()),f_in,N0); put(wa,f'G{rr}',f'=F{rr}/E{rr}',fmt=PCT); put(wa,f'H{rr}',f'=D{rr}-G{rr}',fmt=PCT)
+nhx=o[~o.h]; a=nhx[nhx.first_value_by_day7]; b=nhx[~nhx.first_value_by_day7]; rr=r+6
+put(wa,f'A{rr}','Primeiro resultado útil, só entre quem não criou hábito',f_b); put(wa,f'B{rr}',len(a),f_in,N0); put(wa,f'C{rr}',int(a.r.sum()),f_in,N0); put(wa,f'D{rr}',f'=C{rr}/B{rr}',fmt=PCT)
+put(wa,f'E{rr}',len(b),f_in,N0); put(wa,f'F{rr}',int(b.r.sum()),f_in,N0); put(wa,f'G{rr}',f'=F{rr}/E{rr}',fmt=PCT); put(wa,f'H{rr}',f'=D{rr}-G{rr}',fmt=PCT)
 ref['fac']=r+2
-wa.cell(row=r+7,column=1,value='Gerente de sucesso e patrocinador: a diferença do patrocinador vem de 36 usuários em 4 contas (amostra pequena). Resposta errada: quem reportou fica menos, mas o efeito é menor que o do hábito.').font=f_note
-r=r+8
+wa.cell(row=r+8,column=1,value='Gerente de sucesso e patrocinador: a diferença do patrocinador vem de 36 usuários em 4 contas (amostra pequena). Resposta errada: quem reportou fica menos, mas o efeito é menor que o do hábito.').font=f_note
+r=r+9
 rr=r
 put(wa,f'A{rr}','Média de funções por usuário: todos (contrapeso)',f_b); put(wa,f'B{rr}',float(m.features_used_count.mean()),f_in,N1); ref['funcs']=rr
 put(wa,f'A{rr+1}','Média de funções por usuário: com hábito',f_b); put(wa,f'B{rr+1}',float(m[m.h].features_used_count.mean()),f_in,N1)
@@ -141,6 +145,40 @@ for i,(lab,v,lim,fm,src) in enumerate(cps):
     rr=r+2+i; put(wa,f'A{rr}',lab,f_b); put(wa,f'B{rr}',v,fmt=fm); put(wa,f'C{rr}',lim,f_in,fm); put(wa,f'D{rr}',src)
     put(wa,f'E{rr}',f'=IF(B{rr}<C{rr},"RECUAR","dentro do limite")')
 ref['cp']=r+2
+
+# S8 contas, saídas e entrada por mês (apoia Figura 3 e seção 3 do documento)
+import pandas as pd2
+_f='/home/user/enter-case/03-dados/shift-copilot-case-data.xlsx'
+_a=pd2.read_excel(_f,sheet_name='accounts',header=3)
+_mp={'enterprise':'Enterprise','ent':'Enterprise','mm':'Mid-Market','mid market':'Mid-Market','mid-market':'Mid-Market','smb':'SMB'}
+_a['seg']=_a.segment.astype(str).str.strip().str.lower().map(_mp)
+r8=r+8; sect(wa,r8,'8. Contas, saídas e entrada por mês (apoia a comparação entre segmentos e a seção 3 do documento)',12)
+head(wa,r8+1,['Segmento','Contas','Contas em risco','Receita mensal em risco (R$)','Receita mensal total (R$)','% da receita da conta em risco','% da receita da empresa','Saídas (usuários)','Saídas em até 3 semanas de uso','% das saídas em até 3 semanas'])
+for i,sg in enumerate(SEG):
+    rr=r8+2+i; x=_a[_a.seg==sg]; ar=x[x.account_status=='at_risk']; lo=s[(s.seg==sg)&(~s.act)]
+    put(wa,f'A{rr}',sg,f_b); put(wa,f'B{rr}',len(x),f_in,N0); put(wa,f'C{rr}',len(ar),f_in,N0)
+    put(wa,f'D{rr}',int(ar.mrr_current.sum()),f_in,BRL); put(wa,f'E{rr}',int(x.mrr_current.sum()),f_in,BRL)
+    put(wa,f'F{rr}',f'=D{rr}/E{rr}',fmt=PCT); put(wa,f'G{rr}',f'=E{rr}/SUM($E${r8+2}:$E${r8+4})',fmt=PCT)
+    put(wa,f'H{rr}',len(lo),f_in,N0); put(wa,f'I{rr}',int((lo.weeks_active<=3).sum()),f_in,N0); put(wa,f'J{rr}',f'=I{rr}/H{rr}',fmt=PCT)
+ref['acc']=r8+2
+wa.cell(row=r8+5,column=1,value='Fonte das contas: aba accounts do arquivo de dados (receita mensal atual, status "at_risk"). Usuários novos por mês da Figura 3 = coluna F da seção 1 dividida por 3.').font=f_note
+rm=r8+7
+head(wa,rm,['Mês de entrada','Mid-Market','SMB','Enterprise'])
+_s=s.assign(ym=s.onb.dt.to_period('M')); tab=_s.groupby(['ym','seg']).size().unstack().fillna(0).astype(int)
+for i,(ym,row) in enumerate(tab.iterrows()):
+    rr=rm+1+i; put(wa,f'A{rr}',str(ym),f_b)
+    for j,sg in enumerate(SEG): put(wa,f'{L(2+j)}{rr}',int(row[sg]),f_in,N0)
+rl=rm+len(tab)
+wa.cell(row=rl+1,column=1,value='Usuários novos por mês e segmento (data de onboarding). O SMB caiu de 35 em mar/2025 para 4 em mai/2026; o Enterprise fechou mai/2026 com 65.').font=f_note
+rq=rl+3
+head(wa,rq,['Outros números citados no documento','Valor','Fonte'])
+oth=[('Usuários de Mid-Market que reportaram resposta errada (todos)',float(m.reported_quality_issue.mean()),PCT,'Arquivo de dados, aba seats'),
+('Enterprise: parcela de usuários com hábito (8 semanas ou mais)',float(s[(s.seg=='Enterprise')&(s.age_w>=8)].h.mean()),PCT,'Arquivo de dados, aba seats (128 de 263)'),
+('Contas pedindo citações de fonte',11,N0,'Aba feature_requests'),
+('Custo de conquistar um cliente em Mid-Market (R$)',6000,BRL,'Aba unit_economics (CAC por logo)')]
+for i,(lab,v,fm,src) in enumerate(oth):
+    rr=rq+1+i; put(wa,f'A{rr}',lab,f_b); put(wa,f'B{rr}',v,f_in,fm); put(wa,f'C{rr}',src)
+
 
 # ============ MODELO ============
 ws.column_dimensions['A'].width=70

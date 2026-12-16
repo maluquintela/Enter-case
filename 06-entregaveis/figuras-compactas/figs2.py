@@ -9,7 +9,7 @@ FS=6.8
 def clean(ax):
     for sp in ['top','right','left','bottom']: ax.spines[sp].set_visible(False)
     ax.set_xticks([]);ax.set_yticks([])
-W=3.15;H=1.8
+W=3.15;H=1.65
 # Fig 1
 segs=[('Mid-Market',64,39,'39 (R$ 85 mil/ano)','62% já saíram'),('SMB',28,20,'20 (R$ 34 mil/ano)','75% já saíram'),('Enterprise',100,22,'22 (R$ 64 mil/ano)','27% já saíram')]
 fig,ax=plt.subplots(figsize=(W,H),dpi=300);y=0
@@ -22,8 +22,8 @@ ax.set_xlim(0,175);ax.set_ylim(y+.5,.4);clean(ax)
 plt.subplots_adjust(left=.27,right=.99,top=.98,bottom=.02);plt.savefig(OUT+'f1.png');plt.close()
 # Fig 2
 fac=[('Hábito: mais de 10 ações por semana (310)',91,18,'com hábito','sem hábito'),
-('Bom primeiro resultado, sem hábito (223)',15,19,'com resultado','sem resultado'),
-('Gerente de sucesso (CSM) na conta (350)',37,39,'com CSM','sem CSM'),
+('Bom primeiro resultado, sem hábito (223)',22,16,'com resultado','sem resultado'),
+('Gerente de sucesso (CSM) na conta (310)',40,38,'com CSM','sem CSM'),
 ('Resposta errada reportada (310)',21,47,'reportaram','não reportaram')]
 fig,ax=plt.subplots(figsize=(W,H),dpi=300);y=0
 for t,a,b,la,lb in fac:
@@ -36,8 +36,8 @@ plt.subplots_adjust(left=.01,right=.99,top=.99,bottom=.01);plt.savefig(OUT+'f2.p
 # Fig 3 (5 painéis)
 cols=[('Mid-Market',PINK),('SMB',YEL),('Enterprise',GRAY)]
 rows=[('Retenção na\nsemana 8',[38.4,27.2,77.9],['38%','27%','78%']),
-('Saídas nas 4\nprimeiras semanas',[69,83,31],['69%','83%','31%']),
-('Usuários novos\npor mês',[21.5,9.2,33.2],['21,5','9,2','33,2']),
+('Saídas em até\n3 semanas',[69,83,31],['69%','83%','31%']),
+('Usuários novos\npor mês',[21.3,9.3,33.3],['21,3','9,3','33,3']),
 ('Receita mensal\nem risco',[35.1,21.6,0],['R$ 35 mil','R$ 22 mil','zero']),
 ('Perda esperada\nem 90 dias',[39,20,22],['39 usuários','20','22'])]
 fig,axs=plt.subplots(1,5,figsize=(6.5,1.55),dpi=300)
