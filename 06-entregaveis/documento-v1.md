@@ -82,12 +82,13 @@ Rosa: todos os usuários novos de Mid-Market. Depois da semana 8 a curva pratica
 
 **Indicador antecedente.** A parcela de usuários novos de Mid-Market que chegam ao hábito (mais de 10 ações por semana) até o fim da semana 3. Hoje, 28 em cada 100 (estimativa). Meta: 43 em cada 100. Aparece cinco semanas antes da retenção da semana 8.
 
-**Métricas de contrapeso.** Dois sinais de que ganhar aqui não quebrou outra coisa. O primeiro protege a entrada do usuário novo. O segundo evita que o hábito nasça em uma única função: hoje, quem tem hábito usa 6,5 funções, e quem não tem usa 3,6. Se qualquer um passar do limite, pauso os avisos proativos para os usuários novos e mantenho as telas.
+**Métricas de contrapeso.** Três sinais de que ganhar aqui não quebrou outra coisa. O primeiro protege a entrada do usuário novo. O segundo evita que o hábito nasça em uma única função: hoje, quem tem hábito usa 6,5 funções, e quem não tem usa 3,6. O terceiro garante que o SMB, que não priorizo, não piore em silêncio. Se o primeiro ou o segundo passar do limite, pauso os avisos proativos para os usuários novos e mantenho as telas. Se o terceiro passar, reabro o SMB como segundo foco.
 
 | Contrapeso | Hoje | Recuar se |
 |---|---|---|
 | Primeiro resultado útil até o dia 7 (as novas telas não atrapalham a primeira experiência) | 50 em cada 100 | abaixo de 45 em cada 100 |
 | Funções usadas por usuário novo (evita hábito estreito: rotina em uma só função) | 4,5 funções | abaixo de 4 funções |
+| Retenção do SMB na semana 8 (o segmento não piora com o foco em Mid-Market) | 27 em cada 100 | abaixo de 22 em cada 100 (leitura em seis meses) |
 
 ## 3. O que decidi NÃO perseguir (What I decided NOT to pursue)
 
